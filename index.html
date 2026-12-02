@@ -1,1103 +1,2461 @@
-<!DOCTYPE html>
-<html lang="bn" style="color-scheme: dark;">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#010102">
-<title>জীববিজ্ঞান — এইচএসসি এমসিকিউ মূল্যায়ন</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root {
-  --canvas: #010102;
-  --surface-1: #0f1011;
-  --surface-2: #141516;
-  --surface-3: #18191a;
-  --surface-4: #191a1b;
-  --hairline: #23252a;
-  --hairline-strong: #34343a;
-  --hairline-tertiary: #3e3e44;
-  --ink: #f7f8f8;
-  --ink-muted: #d0d6e0;
-  --ink-subtle: #8a8f98;
-  --ink-tertiary: #62666d;
-  --primary: #5e6ad2;
-  --primary-hover: #828fff;
-  --primary-focus: #5e69d1;
-  --on-primary: #ffffff;
-  --semantic-success: #27a644;
-  --semantic-error: #c13515;
-  --rounded-xs: 4px;
-  --rounded-sm: 6px;
-  --rounded-md: 8px;
-  --rounded-lg: 12px;
-  --rounded-pill: 9999px;
-  --space-xxs: 4px;
-  --space-xs: 8px;
-  --space-sm: 12px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-xxl: 48px;
-  --font-sans: 'Inter', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  background-color: var(--canvas);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: transparent;
-}
-
-body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  overflow-x: hidden;
-}
-
-button, input, select {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: none;
-  touch-action: manipulation;
-}
-
-button {
-  cursor: pointer;
-}
-
-:focus-visible {
-  outline: 2px solid var(--primary-focus);
-  outline-offset: 2px;
-}
-
-.tabular {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Header / Top Nav */
-.top-nav {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  height: 56px;
-  background-color: var(--canvas);
-  border-bottom: 1px solid var(--hairline);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 var(--space-lg);
-}
-
-.brand-title {
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.2px;
-  color: var(--ink);
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-}
-
-.status-badge {
-  background-color: var(--surface-2);
-  color: var(--ink-muted);
-  font-size: 12px;
-  font-weight: 500;
-  padding: 2px 10px;
-  border-radius: var(--rounded-pill);
-  border: 1px solid var(--hairline);
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-}
-
-/* Main Container */
-.container {
-  width: 100%;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: var(--space-xl) var(--space-lg) var(--space-xxl);
-  flex: 1;
-}
-
-/* Surface Panels */
-.panel {
-  background-color: var(--surface-1);
-  border: 1px solid var(--hairline);
-  border-radius: var(--rounded-lg);
-  padding: var(--space-lg);
-  margin-bottom: var(--space-lg);
-}
-
-.section-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-md);
-  margin-bottom: var(--space-md);
-}
-
-h1 {
-  font-size: clamp(24px, 3.5vw, 36px);
-  font-weight: 600;
-  letter-spacing: -0.8px;
-  line-height: 1.15;
-  color: var(--ink);
-  text-wrap: balance;
-}
-
-h2 {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.3px;
-  line-height: 1.25;
-  color: var(--ink);
-}
-
-.subhead {
-  font-size: 15px;
-  color: var(--ink-subtle);
-  max-width: 65ch;
-  margin-top: var(--space-xs);
-}
-
-/* Chapter Selector Pills & Grid */
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  margin-top: var(--space-md);
-  padding-top: var(--space-md);
-  border-top: 1px solid var(--hairline);
-}
-
-.tab-pill {
-  background-color: var(--canvas);
-  color: var(--ink-subtle);
-  border: 1px solid var(--hairline);
-  border-radius: var(--rounded-pill);
-  padding: 6px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  min-height: 36px;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
-}
-
-.tab-pill:hover {
-  background-color: var(--surface-2);
-  color: var(--ink);
-}
-
-.tab-pill[aria-pressed="true"] {
-  background-color: var(--surface-3);
-  color: var(--ink);
-  border-color: var(--hairline-strong);
-}
-
-.tab-pill .count {
-  color: var(--ink-tertiary);
-  font-size: 12px;
-}
-
-.tab-pill[aria-pressed="true"] .count {
-  color: var(--ink-muted);
-}
-
-/* Controls & Exam Bar */
-.exam-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-  background-color: var(--surface-2);
-  border: 1px solid var(--hairline);
-  border-radius: var(--rounded-lg);
-  padding: var(--space-md) var(--space-lg);
-  margin-bottom: var(--space-lg);
-}
-
-.metrics-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-lg);
-}
-
-.metric-item {
-  display: flex;
-  flex-direction: column;
-}
-
-.metric-label {
-  font-size: 12px;
-  color: var(--ink-subtle);
-}
-
-.metric-value {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-/* Progress Track */
-.progress-track {
-  width: 100%;
-  height: 4px;
-  background-color: var(--surface-4);
-  border-radius: var(--rounded-xs);
-  overflow: hidden;
-  margin-top: var(--space-sm);
-}
-
-.progress-fill {
-  height: 100%;
-  background-color: var(--primary);
-  width: 0%;
-  transform-origin: left;
-  transition: width 200ms ease;
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-xs);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.2;
-  padding: 10px 16px;
-  min-height: 40px;
-  border-radius: var(--rounded-md);
-  transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
-}
-
-.btn-primary {
-  background-color: var(--primary);
-  color: var(--on-primary);
-}
-
-.btn-primary:hover {
-  background-color: var(--primary-hover);
-}
-
-.btn-primary:active {
-  background-color: var(--primary-focus);
-}
-
-.btn-secondary {
-  background-color: var(--surface-1);
-  color: var(--ink);
-  border: 1px solid var(--hairline-strong);
-}
-
-.btn-secondary:hover {
-  background-color: var(--surface-3);
-}
-
-/* Question List */
-.question-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.question-card {
-  background-color: var(--surface-1);
-  border: 1px solid var(--hairline);
-  border-radius: var(--rounded-lg);
-  padding: var(--space-lg);
-  transition: border-color 150ms ease;
-}
-
-.question-card.answered {
-  border-color: var(--hairline-strong);
-}
-
-.question-card.correct-card {
-  border-color: var(--semantic-success);
-}
-
-.question-card.wrong-card {
-  border-color: var(--semantic-error);
-}
-
-.q-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-sm);
-  font-size: 12px;
-  color: var(--ink-subtle);
-}
-
-.q-chapter-tag {
-  background-color: var(--surface-2);
-  border: 1px solid var(--hairline);
-  padding: 2px 8px;
-  border-radius: var(--rounded-xs);
-  color: var(--ink-muted);
-}
-
-.q-stem {
-  font-size: 17px;
-  font-weight: 500;
-  color: var(--ink);
-  margin-bottom: var(--space-md);
-  line-height: 1.55;
-}
-
-.options-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-sm);
-}
-
-.option-btn {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-sm);
-  width: 100%;
-  text-align: left;
-  padding: 12px 14px;
-  min-height: 44px;
-  background-color: var(--canvas);
-  border: 1px solid var(--hairline);
-  border-radius: var(--rounded-md);
-  color: var(--ink-muted);
-  font-size: 15px;
-  line-height: 1.45;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
-}
-
-.option-btn:hover:not(:disabled) {
-  background-color: var(--surface-2);
-  border-color: var(--hairline-strong);
-  color: var(--ink);
-}
-
-.option-btn[aria-checked="true"] {
-  background-color: var(--surface-3);
-  border-color: var(--primary);
-  color: var(--ink);
-}
-
-.option-btn.is-correct {
-  background-color: rgba(39, 166, 68, 0.12);
-  border-color: var(--semantic-success);
-  color: var(--ink);
-}
-
-.option-btn.is-wrong {
-  background-color: rgba(193, 53, 21, 0.14);
-  border-color: var(--semantic-error);
-  color: var(--ink);
-}
-
-.option-key {
-  flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-  border-radius: var(--rounded-xs);
-  background-color: var(--surface-2);
-  border: 1px solid var(--hairline-strong);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-subtle);
-  margin-top: 1px;
-}
-
-.option-btn[aria-checked="true"] .option-key {
-  background-color: var(--primary);
-  border-color: var(--primary);
-  color: var(--on-primary);
-}
-
-.option-btn.is-correct .option-key {
-  background-color: var(--semantic-success);
-  border-color: var(--semantic-success);
-  color: var(--on-primary);
-}
-
-.option-btn.is-wrong .option-key {
-  background-color: var(--semantic-error);
-  border-color: var(--semantic-error);
-  color: var(--on-primary);
-}
-
-.q-reference {
-  margin-top: var(--space-md);
-  padding-top: var(--space-sm);
-  border-top: 1px solid var(--hairline);
-  font-size: 14px;
-  color: var(--ink-muted);
-  display: none;
-}
-
-.q-reference strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.submitted .q-reference {
-  display: block;
-}
-
-/* Results Summary Panel */
-.results-panel {
-  display: none;
-  background-color: var(--surface-1);
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--rounded-lg);
-  padding: var(--space-xl);
-  margin-bottom: var(--space-xl);
-}
-
-.results-panel.visible {
-  display: block;
-}
-
-.results-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-md);
-  margin: var(--space-lg) 0;
-}
-
-.stat-tile {
-  background-color: var(--surface-2);
-  border: 1px solid var(--hairline);
-  border-radius: var(--rounded-md);
-  padding: var(--space-md);
-}
-
-.stat-tile-label {
-  font-size: 13px;
-  color: var(--ink-subtle);
-  margin-bottom: var(--space-xxs);
-}
-
-.stat-tile-number {
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -0.8px;
-  color: var(--ink);
-}
-
-.chapter-breakdown {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: var(--space-md);
-  font-size: 14px;
-}
-
-.chapter-breakdown th,
-.chapter-breakdown td {
-  text-align: left;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.chapter-breakdown th {
-  color: var(--ink-subtle);
-  font-weight: 500;
-  font-size: 12px;
-}
-
-/* Sticky Bottom Action Bar */
-.bottom-bar {
-  position: sticky;
-  bottom: 0;
-  z-index: 30;
-  background-color: var(--surface-1);
-  border-top: 1px solid var(--hairline);
-  padding: var(--space-sm) var(--space-lg);
-}
-
-.bottom-bar-inner {
-  max-width: 1080px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-}
-
-footer {
-  border-top: 1px solid var(--hairline);
-  padding: var(--space-xl) var(--space-lg);
-  text-align: center;
-  font-size: 12px;
-  color: var(--ink-subtle);
-}
-
-@media (max-width: 768px) {
-  .options-grid {
-    grid-template-columns: 1fr;
-  }
-  .results-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .container {
-    padding: var(--space-lg) var(--space-md);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition: none !important;
-  }
-}
-</style>
+
+<html lang="en">
+<<!DOCTYPE html>head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#010102">
+  <title>HSC 2027 Study Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS — LINEAR DARK OPERATE SYSTEM
+       ========================================================================== */
+    :root {
+      color-scheme: dark;
+      --canvas: #010102;
+      --surface-1: #0f1011;
+      --surface-2: #141516;
+      --surface-3: #18191a;
+      --surface-4: #191a1b;
+
+      --hairline: #23252a;
+      --hairline-strong: #34343a;
+      --hairline-tertiary: #3e3e44;
+
+      --ink: #f7f8f8;
+      --ink-muted: #d0d6e0;
+      --ink-subtle: #8a8f98;
+      --ink-tertiary: #62666d;
+
+      --primary: #5e6ad2;
+      --primary-hover: #828fff;
+      --primary-focus: #5e69d1;
+      --on-primary: #ffffff;
+
+      --success: #27a644;
+      --danger: #c13515;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --radius-xs: 4px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-pill: 9999px;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    @media (pointer: fine) {
+      html {
+        overscroll-behavior: none;
+      }
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--canvas);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      top: -48px;
+      left: var(--space-4);
+      z-index: 1000;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: top 120ms ease;
+    }
+
+    .skip-link:focus-visible {
+      top: var(--space-2);
+      outline: 2px solid var(--primary-focus);
+      outline-offset: 2px;
+    }
+
+    /* Global Focus Visible */
+    :focus-visible {
+      outline: 2px solid var(--primary-focus);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       BUTTONS & INPUTS
+       ========================================================================== */
+    button {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-2);
+      color: var(--ink);
+      border-color: var(--hairline);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-3);
+      border-color: var(--hairline-strong);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--ink-muted);
+      border-color: transparent;
+      padding: 6px 10px;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .btn-success {
+      background-color: var(--surface-2);
+      color: var(--ink-muted);
+      border-color: var(--hairline);
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      border-color: var(--success);
+      color: var(--ink);
+    }
+
+    .btn-success.is-active {
+      background-color: var(--success);
+      border-color: var(--success);
+      color: var(--on-primary);
+    }
+
+    .btn-danger-outline {
+      background-color: var(--surface-2);
+      color: var(--ink-muted);
+      border-color: var(--hairline);
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      border-color: var(--danger);
+      color: var(--ink);
+    }
+
+    .btn-danger-solid {
+      background-color: var(--danger);
+      color: var(--on-primary);
+      border-color: var(--danger);
+    }
+
+    .btn-danger-solid:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+
+    .btn-icon {
+      padding: 6px 8px;
+      min-width: 32px;
+      min-height: 32px;
+    }
+
+    input[type="text"],
+    input[type="search"],
+    input[type="date"],
+    select,
+    textarea {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink);
+      background-color: var(--surface-2);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      line-height: 1.4;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    select {
+      background-color: #141516;
+      color: #f7f8f8;
+    }
+
+    input:hover,
+    select:hover,
+    textarea:hover {
+      border-color: var(--hairline-strong);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--ink-tertiary);
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       HEADER (56PX STICKY WORKSPACE BAR)
+       ========================================================================== */
+    .workspace-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      min-height: 56px;
+      background-color: var(--canvas);
+      border-bottom: 1px solid var(--hairline);
+      padding: var(--space-2) var(--space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .header-metrics {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .metric-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-subtle);
+    }
+
+    .metric-value {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .metric-sleep-btn {
+      background-color: var(--surface-1);
+      border: 1px solid var(--hairline);
+      color: var(--ink-muted);
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .metric-sleep-btn:hover {
+      border-color: var(--hairline-strong);
+      color: var(--ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & LAYOUT
+       ========================================================================== */
+    .app-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-6) var(--space-4) var(--space-8);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .operational-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    .panel {
+      background-color: var(--surface-1);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      min-width: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-subtitle {
+      font-size: 13px;
+      color: var(--ink-subtle);
+      margin-top: 2px;
+    }
+
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      min-width: 0;
+    }
+
+    /* ==========================================================================
+       ACTIVE DAY FOCUS
+       ========================================================================== */
+    .day-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .day-meta-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 500;
+      background-color: var(--surface-2);
+      color: var(--ink-muted);
+      border: 1px solid var(--hairline);
+      white-space: nowrap;
+    }
+
+    .chip-primary {
+      border-color: var(--primary);
+      color: var(--ink);
+    }
+
+    .chip-success {
+      border-color: var(--success);
+      color: var(--ink);
+    }
+
+    .chip-danger {
+      border-color: var(--danger);
+      color: var(--ink);
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .task-card {
+      background-color: var(--surface-2);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .task-card:hover {
+      border-color: var(--hairline-strong);
+    }
+
+    .task-card.is-done {
+      background-color: var(--surface-1);
+      border-color: var(--hairline);
+    }
+
+    .task-card.is-done .task-title {
+      color: var(--ink-subtle);
+      text-decoration: line-through;
+    }
+
+    .task-card.is-missed {
+      background-color: var(--surface-1);
+      border-color: var(--danger);
+    }
+
+    .task-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .task-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .task-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--ink-tertiary);
+      flex-shrink: 0;
+    }
+
+    .status-dot.done {
+      background-color: var(--success);
+    }
+
+    .status-dot.missed {
+      background-color: var(--danger);
+    }
+
+    .status-dot.pending {
+      background-color: var(--primary);
+    }
+
+    .task-title {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.45;
+      overflow-wrap: break-word;
+    }
+
+    .task-note {
+      font-size: 12px;
+      color: var(--ink-subtle);
+    }
+
+    .task-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .task-btn-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .manual-move-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .manual-move-wrap label {
+      font-size: 12px;
+      color: var(--ink-subtle);
+    }
+
+    .manual-move-wrap select {
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ==========================================================================
+       POMODORO & RESCHEDULE MODE & SUBJECT BREAKDOWN
+       ========================================================================== */
+    .pomo-display {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .pomo-time {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .pomo-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background-color: var(--surface-2);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      background-color: transparent;
+      color: var(--ink-subtle);
+      border: none;
+      padding: 6px 12px;
+      font-size: 13px;
+      border-radius: var(--radius-sm);
+    }
+
+    .segmented button.is-active {
+      background-color: var(--surface-4);
+      color: var(--ink);
+    }
+
+    .mode-desc {
+      font-size: 13px;
+      color: var(--ink-subtle);
+      line-height: 1.45;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-3);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width 200ms ease;
+    }
+
+    .progress-fill.is-complete {
+      background-color: var(--success);
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    .subject-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .subject-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .subject-track {
+      width: 100%;
+      height: 5px;
+      background-color: var(--surface-3);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .subject-fill {
+      height: 100%;
+      background-color: var(--success);
+      transition: width 200ms ease;
+    }
+
+    /* ==========================================================================
+       PROGRESS LINE PANEL
+       ========================================================================== */
+    .progress-line-controls {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .code-block {
+      background-color: var(--surface-2);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+      overflow-x: auto;
+    }
+
+    .code-block code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* ==========================================================================
+       FILTER BAR & 39-DAY SCHEDULE
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      background-color: var(--surface-1);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      background-color: transparent;
+      color: var(--ink-subtle);
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-size: 13px;
+    }
+
+    .filter-tab:hover {
+      color: var(--ink);
+      background-color: var(--surface-2);
+    }
+
+    .filter-tab.is-active {
+      background-color: var(--surface-3);
+      color: var(--ink);
+      border-color: var(--hairline-strong);
+    }
+
+    .filter-inputs {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 240px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .week-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .week-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      padding: var(--space-2) 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .week-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .week-stats {
+      font-size: 13px;
+      color: var(--ink-subtle);
+    }
+
+    .day-rows {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .day-row {
+      background-color: var(--surface-1);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    .day-row.is-active-day {
+      border-color: var(--primary);
+    }
+
+    .day-row-date {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .day-date-btn {
+      background-color: transparent;
+      border: none;
+      padding: 0;
+      justify-content: flex-start;
+      text-align: left;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .day-date-btn:hover {
+      color: var(--primary-hover);
+    }
+
+    .day-row-tasks {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      min-width: 0;
+    }
+
+    .empty-state {
+      background-color: var(--surface-1);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      text-align: center;
+      color: var(--ink-subtle);
+      font-size: 14px;
+    }
+
+    /* ==========================================================================
+       MODALS & TOAST (SHADOW ALLOWED ONLY ON FLOATING DIALOG/TOAST)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(1, 1, 2, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+      overscroll-behavior: contain;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      max-height: 90vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--space-2);
+      padding-top: var(--space-2);
+    }
+
+    .form-error {
+      font-size: 13px;
+      color: var(--danger);
+      min-height: 18px;
+    }
+
+    .toast-region {
+      position: fixed;
+      bottom: var(--space-5);
+      right: var(--space-5);
+      z-index: 120;
+      max-width: 420px;
+      width: calc(100% - 32px);
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background-color: var(--surface-3);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .toast-hidden {
+      display: none;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE (HYPRLAND HALF-SCREEN & MOBILE)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .operational-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .day-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-3);
+      }
+
+      .subject-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .workspace-header {
+        padding: var(--space-3);
+      }
+
+      .app-container {
+        padding: var(--space-4) var(--space-3) var(--space-8);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<header class="top-nav">
-  <div class="brand-title">
-    <span>জীববিজ্ঞান মূল্যায়ন</span>
-    <span class="status-badge tabular" id="nav-badge">১১৩টি প্রশ্ন</span>
-  </div>
-  <div class="nav-actions">
-    <button type="button" class="btn btn-secondary" id="shuffle-btn">প্রশ্ন এলোমেলো করুন</button>
-    <button type="button" class="btn btn-secondary" id="reset-btn">পুনরায় শুরু</button>
-  </div>
-</header>
+  <!-- TOP WORKSPACE HEADER -->
+  <header class="workspace-header">
+    <div class="header-brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1 class="brand-title">HSC 2027 Tracker</h1>
+    </div>
 
-<main class="container">
-  <section class="panel" aria-labelledby="exam-heading">
-    <div class="section-header">
-      <div>
-        <h1 id="exam-heading">অধ্যায়ভিত্তিক এমসিকিউ পরীক্ষা</h1>
-        <p class="subhead">নিচের যেকোনো একটি বা একাধিক অধ্যায় নির্বাচন করুন অথবা সব অধ্যায় একসাথে নিয়ে পরীক্ষা দিন।</p>
+    <div class="header-metrics" aria-label="Exam and sleep countdowns">
+      <div class="metric-item">
+        <span>Test Exam</span>
+        <span class="metric-value tabular" id="countdown-test">--</span>
       </div>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button type="button" class="btn btn-secondary" id="select-all-btn">সব অধ্যায় নির্বাচন</button>
+      <div class="metric-item">
+        <span>HSC</span>
+        <span class="metric-value tabular" id="countdown-hsc">--</span>
+      </div>
+      <div class="metric-item">
+        <span>Sleep Cutoff</span>
+        <span class="metric-value tabular" id="countdown-sleep">--</span>
+        <button type="button" class="metric-sleep-btn tabular" id="btn-sleep-toggle" aria-label="Change sleep cutoff time">11:00 PM</button>
       </div>
     </div>
 
-    <div class="filter-bar" id="chapter-filters" role="group" aria-label="অধ্যায় নির্বাচন"></div>
-  </section>
+    <nav class="header-actions" aria-label="Workspace actions">
+      <button type="button" class="btn-primary btn-sm" id="btn-open-add">Add Task</button>
+      <button type="button" class="btn-secondary btn-sm" id="btn-export">Export JSON</button>
+      <button type="button" class="btn-secondary btn-sm" id="btn-import">Import JSON</button>
+      <input type="file" id="import-file-input" accept="application/json,.json" class="sr-only" aria-label="Import JSON backup file">
+      <button type="button" class="btn-ghost btn-sm" id="btn-open-reset">Reset</button>
+    </nav>
+  </header>
 
-  <section class="results-panel" id="results-panel" aria-live="polite">
-    <div class="section-header">
-      <h2>পরীক্ষার ফলাফল</h2>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button type="button" class="btn btn-secondary" id="filter-wrong-btn">শুধু ভুল ও উত্তরহীন দেখুন</button>
-        <button type="button" class="btn btn-primary" id="retake-btn">নতুন করে পরীক্ষা দিন</button>
-      </div>
-    </div>
-
-    <div class="results-grid">
-      <div class="stat-tile">
-        <div class="stat-tile-label">প্রাপ্ত নম্বর</div>
-        <div class="stat-tile-number tabular" id="res-score">0 / 0</div>
-      </div>
-      <div class="stat-tile">
-        <div class="stat-tile-label">শতকরা হার</div>
-        <div class="stat-tile-number tabular" id="res-percent">0%</div>
-      </div>
-      <div class="stat-tile">
-        <div class="stat-tile-label">সঠিক ও ভুল উত্তর</div>
-        <div class="stat-tile-number tabular" id="res-cw">0 / 0</div>
-      </div>
-      <div class="stat-tile">
-        <div class="stat-tile-label">ব্যয়িত সময়</div>
-        <div class="stat-tile-number tabular" id="res-time">00:00</div>
-      </div>
-    </div>
-
-    <table class="chapter-breakdown">
-      <thead>
-        <tr>
-          <th>অধ্যায়</th>
-          <th class="tabular">মোট প্রশ্ন</th>
-          <th class="tabular">উত্তর প্রদান</th>
-          <th class="tabular">সঠিক</th>
-          <th class="tabular">শতকরা</th>
-        </tr>
-      </thead>
-      <tbody id="breakdown-body"></tbody>
-    </table>
-  </section>
-
-  <section class="exam-controls" aria-label="পরীক্ষার অগ্রগতি">
-    <div style="width: 100%;">
-      <div class="metrics-row">
-        <div class="metric-item">
-          <span class="metric-label">নির্বাচিত অধ্যায়</span>
-          <span class="metric-value tabular" id="stat-chapters">৬টি</span>
+  <main id="main-content" class="app-container">
+    <!-- TOP OPERATIONAL GRID -->
+    <section class="operational-grid" aria-label="Daily operations">
+      <!-- LEFT: ACTIVE DAY FOCUS -->
+      <div class="panel" aria-labelledby="active-day-heading">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="active-day-heading">Active Day Focus</h2>
+            <p class="panel-subtitle tabular" id="active-day-subtitle">Loading…</p>
+          </div>
+          <div class="day-nav">
+            <button type="button" class="btn-secondary btn-icon" id="btn-prev-day" aria-label="Previous day">&larr;</button>
+            <button type="button" class="btn-secondary btn-sm" id="btn-jump-today">Today</button>
+            <button type="button" class="btn-secondary btn-icon" id="btn-next-day" aria-label="Next day">&rarr;</button>
+          </div>
         </div>
-        <div class="metric-item">
-          <span class="metric-label">উত্তর প্রদান করা হয়েছে</span>
-          <span class="metric-value tabular" id="stat-progress">0 / 113</span>
+
+        <div class="day-meta-row" id="active-day-chips"></div>
+        <div class="task-list" id="active-day-tasks"></div>
+      </div>
+
+      <!-- RIGHT: POMODORO + RESCHEDULE MODE + PROGRESS -->
+      <div class="right-stack">
+        <!-- POMODORO TIMER -->
+        <div class="panel" aria-labelledby="pomo-heading">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" id="pomo-heading">Focus Timer</h2>
+              <p class="panel-subtitle tabular" id="pomo-completed-label">0 sessions completed today</p>
+            </div>
+            <div class="segmented" role="group" aria-label="Timer mode">
+              <button type="button" id="pomo-mode-focus" class="is-active">Focus 25:00</button>
+              <button type="button" id="pomo-mode-break">Break 05:00</button>
+            </div>
+          </div>
+          <div class="pomo-display">
+            <div class="pomo-time tabular" id="pomo-time">25:00</div>
+            <div class="pomo-controls">
+              <button type="button" class="btn-primary btn-sm" id="pomo-start-pause">Start</button>
+              <button type="button" class="btn-secondary btn-sm" id="pomo-reset">Reset</button>
+              <button type="button" class="btn-ghost btn-sm" id="pomo-sound-toggle" aria-pressed="true">Sound: On</button>
+            </div>
+          </div>
         </div>
-        <div class="metric-item">
-          <span class="metric-label">সময়</span>
-          <span class="metric-value tabular" id="stat-timer">00:00</span>
+
+        <!-- RESCHEDULE MODE -->
+        <div class="panel" aria-labelledby="reschedule-heading">
+          <div class="panel-header">
+            <h2 class="panel-title" id="reschedule-heading">Missed Task Engine</h2>
+            <div class="segmented" role="group" aria-label="Reschedule mode">
+              <button type="button" id="mode-buffer-first" class="is-active">Buffer-First</button>
+              <button type="button" id="mode-push-forward">Push-Forward</button>
+            </div>
+          </div>
+          <p class="mode-desc" id="reschedule-mode-desc">
+            Moves missed tasks to the next designated buffer or weekend slot without shifting your other dates.
+          </p>
+        </div>
+
+        <!-- OVERALL PROGRESS & SUBJECT BREAKDOWN -->
+        <div class="panel" aria-labelledby="progress-heading">
+          <div class="panel-header">
+            <h2 class="panel-title" id="progress-heading">Syllabus Progress</h2>
+            <span class="panel-subtitle tabular" id="overall-progress-label">0 / 0 (0%)</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="overall-progress-bar" style="width: 0%;"></div>
+          </div>
+          <div class="subject-grid" id="subject-breakdown"></div>
         </div>
       </div>
-      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
-        <div class="progress-fill" id="progress-fill"></div>
+    </section>
+
+    <!-- COPY-PASTE TUTOR PROGRESS LINE -->
+    <section class="panel" aria-labelledby="progress-line-heading">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title" id="progress-line-heading">Tutor Progress Line</h2>
+          <p class="panel-subtitle">Copy this line into a fresh chat to resume with zero context bloat.</p>
+        </div>
+        <button type="button" class="btn-primary btn-sm" id="btn-copy-progress">Copy Progress Line</button>
       </div>
-    </div>
-  </section>
 
-  <section class="question-list" id="question-list" aria-label="প্রশ্নসমূহ"></section>
-</main>
+      <div class="progress-line-controls">
+        <div class="field-group">
+          <label for="weak-spot-input">Weak Spot Note</label>
+          <input type="text" id="weak-spot-input" name="weakSpot" autocomplete="off" placeholder="e.g., River-boat angle, Projectile time of flight…">
+        </div>
+      </div>
 
-<div class="bottom-bar">
-  <div class="bottom-bar-inner">
-    <div style="font-size: 14px; color: var(--ink-muted);" class="tabular" id="bottom-status">
-      উত্তর দেওয়া হয়েছে: 0 / 113
-    </div>
-    <div style="display: flex; gap: 10px;">
-      <button type="button" class="btn btn-primary" id="submit-btn">খাতা জমা দিন ও ফলাফল দেখুন</button>
+      <div class="code-block">
+        <code id="progress-line-code" translate="no">Done: None yet. Weak: None. Next: Loading…</code>
+      </div>
+    </section>
+
+    <!-- SCHEDULE FILTER BAR -->
+    <section aria-label="Schedule filters">
+      <div class="filter-bar">
+        <div class="filter-tabs" role="tablist" aria-label="Filter tasks by status">
+          <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-tab" data-filter="pending" role="tab" aria-selected="false">Pending</button>
+          <button type="button" class="filter-tab" data-filter="done" role="tab" aria-selected="false">Done</button>
+          <button type="button" class="filter-tab" data-filter="missed" role="tab" aria-selected="false">Missed &amp; Rescheduled</button>
+          <button type="button" class="filter-tab" data-filter="catchup" id="btn-catchup-queue" role="tab" aria-selected="false" style="display: none;">Catch-Up Queue (0)</button>
+        </div>
+
+        <div class="filter-inputs">
+          <label for="filter-subject" class="sr-only">Filter by subject</label>
+          <select id="filter-subject" name="subjectFilter">
+            <option value="all">All Subjects</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Higher Math">Higher Math</option>
+            <option value="Biology">Biology</option>
+            <option value="ICT">ICT</option>
+            <option value="Bangla / Eng">Bangla / Eng</option>
+            <option value="Buffer">Buffer</option>
+          </select>
+
+          <label for="filter-search" class="sr-only">Search chapters or topics</label>
+          <input type="search" id="filter-search" name="search" autocomplete="off" placeholder="Search chapter or topic…">
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL 39-DAY SCHEDULE -->
+    <section id="schedule-container" aria-label="39-Day Study Schedule"></section>
+  </main>
+
+  <!-- ADD / EDIT TASK MODAL -->
+  <div class="modal-backdrop" id="task-modal" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="panel-title" id="task-modal-title">Add Task</h2>
+        <button type="button" class="btn-ghost btn-icon" id="btn-close-task-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <form class="modal-form" id="task-form" novalidate>
+        <input type="hidden" id="task-edit-id">
+        <div class="field-group">
+          <label for="task-date">Date</label>
+          <input type="date" id="task-date" name="date" required>
+        </div>
+        <div class="field-group">
+          <label for="task-track">Track</label>
+          <select id="task-track" name="track">
+            <option value="pcm">Main PCM Target</option>
+            <option value="safety">Safety / Secondary Target</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="task-subject">Subject</label>
+          <select id="task-subject" name="subject">
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Higher Math">Higher Math</option>
+            <option value="Biology">Biology</option>
+            <option value="ICT">ICT</option>
+            <option value="Bangla / Eng">Bangla / Eng</option>
+            <option value="Buffer">Buffer</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="task-title-input">Chapter &amp; Topic</label>
+          <input type="text" id="task-title-input" name="title" autocomplete="off" required placeholder="e.g., Phy 1st Ch. 2: River-Boat &amp; Rain-Umbrella…">
+        </div>
+        <div class="form-error" id="task-form-error" role="alert"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="btn-cancel-task-modal">Cancel</button>
+          <button type="submit" class="btn-primary" id="btn-save-task">Save Task</button>
+        </div>
+      </form>
     </div>
   </div>
-</div>
 
-<footer>
-  জীববিজ্ঞান — অধ্যায়ভিত্তিক স্টাডি নোট ও এমসিকিউ মূল্যায়ন • এইচএসসি প্রস্তুতি
-</footer>
+  <!-- RESET CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="panel-title" id="reset-modal-title">Reset Study Plan</h2>
+        <button type="button" class="btn-ghost btn-icon" id="btn-close-reset-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="mode-desc">
+        This will restore the default 39-day schedule (Dec 3, 2026 – Jan 10, 2027) and clear all completed, missed, and custom tasks. Export a JSON backup first if you want to keep your current state.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btn-cancel-reset">Cancel</button>
+        <button type="button" class="btn-danger-solid" id="btn-confirm-reset">Reset Plan</button>
+      </div>
+    </div>
+  </div>
 
-<script>
-const CHAPTERS = [
-  { id: 1, title: "১. নগ্নবীজী ও আবৃতবীজী" },
-  { id: 2, title: "২. টিস্যু ও টিস্যুতন্ত্র" },
-  { id: 3, title: "৩. উদ্ভিদ শারীরতত্ত্ব" },
-  { id: 4, title: "৪. জিনতত্ত্ব ও বিবর্তন" },
-  { id: 5, title: "৫. সমন্বয় ও নিয়ন্ত্রণ" },
-  { id: 6, title: "৬. চলন ও অঙ্গচালনা" }
-];
+  <!-- LIVE TOAST REGION -->
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div class="toast toast-hidden" id="toast-box">
+      <span id="toast-message"></span>
+      <button type="button" class="btn-secondary btn-sm" id="toast-undo-btn" style="display: none;">Undo</button>
+    </div>
+  </div>
 
-const QUESTIONS = [
-  // অধ্যায় ১: নগ্নবীজী ও আবৃতবীজী (20)
-  { id: "1-1", ch: 1, q: "নগ্নবীজী উদ্ভিদের জাইলেম ও ফ্লোয়েম টিস্যুতে যথাক্রমে কোন কোষ দুটি অনুপস্থিত?", opts: ["ভেসেল ও সঙ্গী কোষ", "ট্রাকিড ও সিভনল", "জাইলেম ফাইবার ও ফ্লোয়েম প্যারেনকাইমা", "ভেসেল ও সিভকোষ"], ans: 0, note: "নগ্নবীজী উদ্ভিদে জাইলেম টিস্যুতে ভেসেল এবং ফ্লোয়েম টিস্যুতে সঙ্গী কোষ নেই।" },
-  { id: "1-2", ch: 1, q: "নগ্নবীজী উদ্ভিদে দ্বি-নিষেক না ঘটায় নিষেকের পূর্বেই কোন ধরনের শাঁস বা সস্য উৎপন্ন হয়?", opts: ["হ্যাপ্লয়েড (n)", "ডিপ্লয়েড (2n)", "ট্রিপ্লয়েড (3n)", "পলিপ্লয়েড"], ans: 0, note: "নগ্নবীজী উদ্ভিদে দ্বি-নিষেক ঘটে না। কাজেই, নিষেকের পূর্বে হ্যাপ্লয়েড শাঁস বা সস্য উৎপন্ন হয়।" },
-  { id: "1-3", ch: 1, q: "কোনটির উপস্থিতি নগ্নবীজী উদ্ভিদের একটি আদি বৈশিষ্ট্য?", opts: ["আর্কিগোনিয়া", "দ্বি-নিষেক", "সঙ্গী কোষ", "গর্ভাশয়"], ans: 0, note: "আর্কিগোনিয়া উপস্থিতি নগ্নবীজী উদ্ভিদের একটি আদি বৈশিষ্ট্য।" },
-  { id: "1-4", ch: 1, q: "Cycas-এর শুক্রাণুর বৈশিষ্ট্য কোনটি?", opts: ["লাটিমের মতো, বহু ফ্লাজেলাবিশিষ্ট ও উদ্ভিদজগতে সবচেয়ে বড়", "গোলাকার, ফ্লাজেলাবিহীন ও ক্ষুদ্রতম", "মাকু আকৃতির ও দ্বি-ফ্লাজেলাবিশিষ্ট", "সর্পিলাকার ও ফ্লাজেলাবিহীন"], ans: 0, note: "Cycas-এর শুক্রাণু লাটিমের মতো, বহু ফ্লাজেলাবিশিষ্ট এবং উদ্ভিদজগতের মধ্যে সবচেয়ে বড়।" },
-  { id: "1-5", ch: 1, q: "কোন নগ্নবীজী উদ্ভিদে ব্যতিক্রম হিসেবে দ্বিনিষেক ঘটে?", opts: ["Ephedra", "Cycas", "Pinus", "Ginkgo"], ans: 0, note: "Ephedra নামক নগ্নবীজী উদ্ভিদের দ্বিনিষেক ঘটে।" },
-  { id: "1-6", ch: 1, q: "কোন উদ্ভিদের ফুল হয় কিন্তু ফল হয় না এবং এদেরকে পাম ফার্ন বলা হয়?", opts: ["Cycas", "Pinus", "Pteris", "Hibiscus"], ans: 0, note: "Cycas উদ্ভিদের ফুল হয় কিন্তু ফল হয় না এবং এদেরকে পাম ফার্ন বলা হয়।" },
-  { id: "1-7", ch: 1, q: "জীবন্ত জীবাশ্ম বলা হয় কোন উদ্ভিদকে এবং এদের মূল কোন প্রকৃতির?", opts: ["Cycas, কোরালয়েড মূল", "Pinus, গুচ্ছমূল", "Ephedra, ঠেশমূল", "Pteris, রাইজয়েড"], ans: 0, note: "Cycas-কে জীবন্ত জীবাশ্ম বলা হয় এবং এদের মূল কোরালয়েড প্রকৃতির।" },
-  { id: "1-8", ch: 1, q: "Cycas-এর সোরাস কোন পদ্ধতিতে তৈরি হয় এবং এদের মূল দেহ কেমন?", opts: ["যৌন পদ্ধতিতে এবং মূল দেহ স্পোরোফাইটিক", "অযৌন পদ্ধতিতে এবং মূল দেহ গ্যামেটোফাইটিক", "অঙ্গজ পদ্ধতিতে এবং মূল দেহ হ্যাপ্লয়েড", "যৌন পদ্ধতিতে এবং মূল দেহ গ্যামেটোফাইটিক"], ans: 0, note: "Cycas-এর সোরাস তৈরি হয় যৌন পদ্ধতিতে এবং এদের মূল দেহ স্পোরোফাইটিক।" },
-  { id: "1-9", ch: 1, q: "আবৃতবীজী উদ্ভিদের শস্য বা এন্ডোস্পার্ম কোন প্রকৃতির এবং কখন সৃষ্টি হয়?", opts: ["ট্রিপ্লয়েড, নিষেকের পরে", "হ্যাপ্লয়েড, নিষেকের পূর্বে", "ডিপ্লয়েড, নিষেকের পরে", "ট্রিপ্লয়েড, নিষেকের পূর্বে"], ans: 0, note: "আবৃতবীজী উদ্ভিদে দ্বি-নিষেক ঘটে। এদের শস্য বা সস্য বা এন্ডোস্পার্ম ট্রিপ্লয়েড, যা নিষেকের পরে সৃষ্টি হয়।" },
-  { id: "1-10", ch: 1, q: "গর্ভপাদ বা হাইপোগাইনাস পুষ্প (অধিগর্ভ গর্ভাশয়)-এর উদাহরণ কোনটি?", opts: ["জবা ও ধান", "লাউ ও কুমড়া", "পেয়ারা ও আপেল", "সূর্যমুখী ও ডালিয়া"], ans: 0, note: "গর্ভপাদ বা হাইপোগাইনাস পুষ্প বা অধিগর্ভ গর্ভাশয়: উদাহরণ—জবা, ধান।" },
-  { id: "1-11", ch: 1, q: "বৃতি, দলমণ্ডল এবং পুষ্পপুট (পেরিয়্যান্থ)-এর প্রতিটি সদস্যকে যথাক্রমে কী বলে?", opts: ["সেপাল, পেটাল ও টেপাল", "পেটাল, সেপাল ও টেপাল", "টেপাল, পেটাল ও সেপাল", "সেপাল, টেপাল ও পেটাল"], ans: 0, note: "বৃতির প্রতিটি সদস্যকে সেপাল, দলমণ্ডলের প্রতিটি সদস্যকে পেটাল এবং পুষ্পপুট বা পেরিয়্যান্থের প্রতিটি সদস্যকে টেপাল বলে।" },
-  { id: "1-12", ch: 1, q: "সর্বমুখ পরাগধানী এবং বৃক্কাকার পরাগধানীর উদাহরণ যথাক্রমে কোনটি?", opts: ["ধান-গম এবং জবা", "জবা এবং ধান-গম", "সরিষা এবং ধুতুরা", "মটর এবং শিম"], ans: 0, note: "সর্বমুখ পরাগধানীর উদাহরণ: ধান, গম। বৃক্কাকার পরাগধানীর উদাহরণ: জবা।" },
-  { id: "1-13", ch: 1, q: "জবা এবং ধানের অমরাবিন্যাস যথাক্রমে কোন ধরনের?", opts: ["অক্ষীয় (অ্যাক্সাইল) এবং মূলীয় (বেসাল)", "মূলীয় (বেসাল) এবং অক্ষীয় (অ্যাক্সাইল)", "প্রান্তীয় এবং বহুপ্রান্তীয়", "শীর্ষক এবং গাত্রীয়"], ans: 0, note: "জবার অমরাবিন্যাস অক্ষীয় বা অ্যাক্সাইল; ধানের অমরাবিন্যাস মূলীয় বা বেসাল।" },
-  { id: "1-14", ch: 1, q: "জবার উপবৃতি, বৃতি এবং দলমণ্ডলের এস্টিভেশন যথাক্রমে কেমন?", opts: ["ওপেন, ভালভেট এবং টুইস্টেড", "ভালভেট, টুইস্টেড এবং ইমব্রিকেট", "টুইস্টেড, ওপেন এবং কুইনকানসিয়াল", "ওপেন, ইমব্রিকেট এবং ভেক্সিলারি"], ans: 0, note: "জবার উপবৃতির এস্টিভেশন ওপেন, বৃতির এস্টিভেশন ভালভেট এবং দলমণ্ডলের এস্টিভেশন টুইস্টেড বা পাকানো।" },
-  { id: "1-15", ch: 1, q: "ধান কোন জাতীয় ফল?", opts: ["ক্যারিওঅপসিস", "ক্যাপসুল", "বেরি", "লিগিউম"], ans: 0, note: "ধান ক্যারিওঅপসিস জাতীয় ফল।" },
-  { id: "1-16", ch: 1, q: "Poaceae গোত্রের উদ্ভিদের পাতা ও পুষ্পবিন্যাস কেমন?", opts: ["পাতা লিগিউলবিশিষ্ট এবং পুষ্পবিন্যাস স্পাইকলেট", "পাতা উপপত্রযুক্ত এবং পুষ্পবিন্যাস ক্যাপিচুলাম", "পাতা যৌগিক এবং পুষ্পবিন্যাস রেসিম", "পাতা জালিকাকার এবং পুষ্পবিন্যাস সাইম"], ans: 0, note: "Poaceae গোত্রের উদ্ভিদের পাতা লিগিউলবিশিষ্ট এবং পুষ্পবিন্যাস স্পাইকলেট।" },
-  { id: "1-17", ch: 1, q: "Poaceae গোত্রের ভক্ষণযোগ্য বীজকে কী বলা হয়?", opts: ["শস্য বা সিরিয়াল", "ডাল বা পালস", "তৈলবীজ", "নাট"], ans: 0, note: "Poaceae গোত্রের ভক্ষণযোগ্য বীজ শস্য বা সিরিয়াল বলে।" },
-  { id: "1-18", ch: 1, q: "কোন উদ্ভিদটি ডায়াবেটিস রোগের জন্য উপকারী?", opts: ["ঢেঁড়স", "জবা", "ধুতুরা", "স্থলপদ্ম"], ans: 0, note: "ঢেঁড়স ডায়াবেটিস রোগের জন্য উপকারী।" },
-  { id: "1-19", ch: 1, q: "রক্ত আমাশয় ও অর্শ্বরোগের ভালো ঔষধ হিসেবে ব্যবহৃত হয় কোনটি?", opts: ["জবাফুল", "ঢেঁড়স", "ধান", "গম"], ans: 0, note: "জবাফুল রক্ত আমাশয় ও অর্শ্বরোগের ভালো ঔষধ।" },
-  { id: "1-20", ch: 1, q: "গমের বৈজ্ঞানিক নাম কী?", opts: ["Triticum aestivum", "Oryza sativa", "Zea mays", "Hibiscus rosa-sinensis"], ans: 0, note: "গমের বৈজ্ঞানিক নাম Triticum aestivum।" },
+  <script>
+    (function () {
+      'use strict';
 
-  // অধ্যায় ২: টিস্যু ও টিস্যুতন্ত্র (20)
-  { id: "2-1", ch: 2, q: "অন্তঃস্টিলীয় অঞ্চলের অংশগুলো কী কী?", opts: ["পরিচক্র বা পেরিসাইকল, মজ্জারশ্মি ও মজ্জা", "এপিব্লেমা, কর্টেক্স ও অন্তঃত্বক", "হাইপোডার্মিস, সাধারণ কর্টেক্স ও এন্ডোডার্মিস", "কিউটিকল, এপিডার্মিস ও ট্রাইকোম"], ans: 0, note: "অন্তঃস্টিলীয় অঞ্চলের অংশ—পরিচক্র বা পেরিসাইকল, মজ্জারশ্মি ও মজ্জা।" },
-  { id: "2-2", ch: 2, q: "লাউ ও কুমড়া প্রভৃতি দ্বিবীজপত্রী কাণ্ডে কোন ধরনের ভাস্কুলার বান্ডল দেখা যায়?", opts: ["সমদ্বিপার্শ্বীয়", "বদ্ধ সমপার্শ্বীয়", "অরীয় বা রেডিয়াল", "ফ্লোয়েম-কেন্দ্রিক"], ans: 0, note: "সমদ্বিপার্শ্বীয় ভাস্কুলার বান্ডল দেখা যায় দ্বিবীজপত্রী কাণ্ডে (যেমন—লাউ, কুমড়া ইত্যাদি)।" },
-  { id: "2-3", ch: 2, q: "ভুট্টার কাণ্ডে (একবীজপত্রী কাণ্ডে) কোন ধরনের ভাস্কুলার বান্ডল থাকে?", opts: ["বদ্ধ সমপার্শ্বীয়", "মুক্ত সমপার্শ্বীয়", "সমদ্বিপার্শ্বীয়", "অরীয়"], ans: 0, note: "ভুট্টার কাণ্ডের ভাস্কুলার (একবীজপত্রী কাণ্ডের) বান্ডল—বদ্ধ সমপার্শ্বীয়।" },
-  { id: "2-4", ch: 2, q: "মেটাজাইলেম কেন্দ্রের দিকে ও প্রোটোজাইলেম পরিধির দিকে থাকলে সেই জাইলেমকে কী বলে?", opts: ["এক্সার্ক", "এন্ডার্ক", "মেসার্ক", "সেন্ট্রার্ক"], ans: 0, note: "মেটাজাইলেম কেন্দ্রের দিকে ও প্রোটোজাইলেম পরিধির দিকে থাকলে জাইলেম—এক্সার্ক।" },
-  { id: "2-5", ch: 2, q: "হাইড্রোসেন্ট্রিক বা জাইলেম-কেন্দ্রিক ভাস্কুলার বান্ডল দেখা যায় কোন উদ্ভিদে?", opts: ["Pteris ও Selaginella", "Dracaena ও Yucca", "লাউ ও কুমড়া", "ভুট্টা ও ধান"], ans: 0, note: "হাইড্রোসেন্ট্রিক বা জাইলেম-কেন্দ্রিক উদ্ভিদ—Pteris, Selaginella।" },
-  { id: "2-6", ch: 2, q: "প্রোক্যাম্বিয়াম থেকে কোনগুলো সৃষ্টি হয়?", opts: ["ক্যাম্বিয়াম, জাইলেম ও ফ্লোয়েম", "এপিডার্মিস, এপিব্লেমা ও কিউটিকল", "কর্টেক্স, মজ্জা ও মজ্জারশ্মি", "পত্ররন্ধ্র, ট্রাইকোম ও শুল্ক"], ans: 0, note: "প্রোক্যাম্বিয়াম থেকে সৃষ্টি হয় ক্যাম্বিয়াম, জাইলেম ও ফ্লোয়েম।" },
-  { id: "2-7", ch: 2, q: "নিচের কোনগুলো সেকেন্ডারি ভাজক টিস্যুর উদাহরণ?", opts: ["ইন্টারফ্যাসিকুলার ক্যাম্বিয়াম, কর্ক ক্যাম্বিয়াম ও মূলের অতিরিক্ত ক্যাম্বিয়াম", "প্রোটোডার্ম, প্রোক্যাম্বিয়াম ও গ্রাউন্ড মেরিস্টেম", "ফ্যাসিকুলার ক্যাম্বিয়াম ও শীর্ষস্থ ভাজক টিস্যু", "নিবেশিত ভাজক টিস্যু ও প্রোটোডার্ম"], ans: 0, note: "সেকেন্ডারি ভাজক টিস্যুর উদাহরণ: ইন্টারফ্যাসিকুলার ক্যাম্বিয়াম, কর্ক ক্যাম্বিয়াম ও মূলের অতিরিক্ত ক্যাম্বিয়াম।" },
-  { id: "2-8", ch: 2, q: "পাতার গ্রাউন্ড টিস্যুকে কী বলা হয়?", opts: ["মেসোফিল", "স্টিলি", "পেরিসাইকল", "এপিব্লেমা"], ans: 0, note: "পাতার গ্রাউন্ড টিস্যুকে মেসোফিল বলে।" },
-  { id: "2-9", ch: 2, q: "ক্যাসপেরিয়ান স্ট্রিপের অবস্থান কোথায়?", opts: ["মূলের অন্তঃত্বকে", "কাণ্ডের বহিঃত্বকে", "পাতার মেসোফিলে", "মূলের মজ্জায়"], ans: 0, note: "ক্যাসপেরিয়ান স্ট্রিপের অবস্থান মূলের অন্তঃত্বকে।" },
-  { id: "2-10", ch: 2, q: "কোন ভাজক টিস্যু বিভাজিত হয়ে উদ্ভিদের ত্বক সৃষ্টি করে?", opts: ["প্রোটোডার্ম", "প্রোক্যাম্বিয়াম", "গ্রাউন্ড মেরিস্টেম", "কর্ক ক্যাম্বিয়াম"], ans: 0, note: "প্রোটোডার্ম নামক ভাজক টিস্যু বিভাজিত হয়ে উদ্ভিদের ত্বক সৃষ্টি করে।" },
-  { id: "2-11", ch: 2, q: "পেরিসাইকল স্তর হতে ভাস্কুলার বান্ডলসহ কেন্দ্র পর্যন্ত অংশের নাম কী?", opts: ["স্টিলি", "কর্টেক্স", "মেসোফিল", "হাইপোডার্মিস"], ans: 0, note: "পেরিসাইকল স্তর হতে ভাস্কুলার বান্ডলসহ কেন্দ্র পর্যন্ত অংশের নাম স্টিলি।" },
-  { id: "2-12", ch: 2, q: "মূলের ত্বককে কী বলা হয়?", opts: ["এপিব্লেমা", "এপিডার্মিস", "কিউটিকল", "এন্ডোডার্মিস"], ans: 0, note: "মূলের ত্বককে এপিব্লেমা বলে।" },
-  { id: "2-13", ch: 2, q: "হাইডাথোড বা পানিরন্ধ্র দেখা যায় কোন উদ্ভিদগুলোতে?", opts: ["কচু, টমেটো ও ঘাস", "আম, জাম ও কাঁঠাল", "সুন্দরী, গরান ও গেঁওয়া", "শাপলা, পদ্ম ও কচুরিপানা"], ans: 0, note: "হাইডাথোড দেখা যায় কচু, টমেটো, ঘাস ইত্যাদি উদ্ভিদে।" },
-  { id: "2-14", ch: 2, q: "বহুকোষী ট্রাইকোমকে কী বলা হয়?", opts: ["কোলেটার্স", "শুল্ক বা স্কেল", "মূলরোম", "দংশন রোম"], ans: 0, note: "বহুকোষী ট্রাইকোমকে বলা হয় কোলেটার্স।" },
-  { id: "2-15", ch: 2, q: "সকল পুষ্পক বা আবৃতবীজী উদ্ভিদের মূলে কোন ধরনের ভাস্কুলার বান্ডল থাকে?", opts: ["রেডিয়াল বা অরীয়", "সমপার্শ্বীয়", "সমদ্বিপার্শ্বীয়", "কেন্দ্রিক"], ans: 0, note: "সকল পুষ্পক বা আবৃতবীজী উদ্ভিদের মূলে রেডিয়াল ভাস্কুলার বান্ডল থাকে।" },
-  { id: "2-16", ch: 2, q: "প্লেট ভাজক টিস্যু থেকে উদ্ভিদের কোন অঙ্গ তৈরি হয়?", opts: ["পাতা", "বর্ধিষ্ণু মূল", "মজ্জা", "ভ্রূণ"], ans: 0, note: "প্লেট ভাজক টিস্যু থেকে তৈরি হয় পাতা।" },
-  { id: "2-17", ch: 2, q: "ভাস্কুলার বান্ডল সৃষ্টি হয় কোনটি থেকে?", opts: ["প্রোক্যাম্বিয়াম", "প্রোটোডার্ম", "গ্রাউন্ড মেরিস্টেম", "পেরিব্লেম"], ans: 0, note: "প্রোক্যাম্বিয়াম থেকে সৃষ্টি হয় ভাস্কুলার বান্ডল।" },
-  { id: "2-18", ch: 2, q: "কোন ভাজক টিস্যুর কারণে উদ্ভিদের আয়তন বৃদ্ধি পায়?", opts: ["মাস ভাজক টিস্যু", "প্লেট ভাজক টিস্যু", "রিব ভাজক টিস্যু", "পার্শ্বীয় ভাজক টিস্যু"], ans: 0, note: "মাস ভাজক টিস্যুর কারণে উদ্ভিদের আয়তন বৃদ্ধি পায়।" },
-  { id: "2-19", ch: 2, q: "একবীজপত্রী উদ্ভিদের মূলে জাইলেম বা ফ্লোয়েম বান্ডলের সংখ্যা কত?", opts: ["৬-এর অধিক", "২ থেকে ৪টি", "১টি", "ঠিক ৫টি"], ans: 0, note: "একবীজপত্রী উদ্ভিদের মূলে জাইলেম বা ফ্লোয়েম বান্ডলের সংখ্যা ৬-এর অধিক।" },
-  { id: "2-20", ch: 2, q: "মুক্ত সমদ্বিপার্শ্বীয় ভাস্কুলার বান্ডল কোথায় পাওয়া যায়?", opts: ["দ্বিবীজপত্রী উদ্ভিদের কাণ্ডে", "একবীজপত্রী উদ্ভিদের মূলে", "একবীজপত্রী উদ্ভিদের কাণ্ডে", "দ্বিবীজপত্রী উদ্ভিদের মূলে"], ans: 0, note: "মুক্ত সমদ্বিপার্শ্বীয় ভাস্কুলার বান্ডল পাওয়া যায় দ্বিবীজপত্রী উদ্ভিদের কাণ্ডে।" },
+      /* ========================================================================
+         CONSTANTS & SEED DATA (ALL 39 DAYS: DEC 3, 2026 – JAN 10, 2027)
+         ======================================================================== */
+      const STORAGE_KEY = 'hsc2027_tracker_v1';
+      const TEST_EXAM_DATE = '2027-02-15';
+      const HSC_EXAM_DATE = '2027-06-06';
+      const BUFFER_DATES = new Set(['2026-12-14', '2026-12-15', '2027-01-09']);
+      const HOLIDAY_DATES = new Set(['2026-12-16']);
+      const SLEEP_OPTIONS = [
+        { label: '10:00 PM', hour: 22, minute: 0 },
+        { label: '10:30 PM', hour: 22, minute: 30 },
+        { label: '11:00 PM', hour: 23, minute: 0 }
+      ];
+      const TRACKED_SUBJECTS = ['Physics', 'Chemistry', 'Higher Math', 'Biology', 'ICT', 'Bangla / Eng'];
 
-  // অধ্যায় ৩: উদ্ভিদ শারীরতত্ত্ব (20)
-  { id: "3-1", ch: 3, q: "উদ্ভিদের ১৭টি অত্যাবশ্যকীয় উপাদানের মধ্যে ম্যাক্রো মৌল ও মাইক্রো মৌল যথাক্রমে কয়টি?", opts: ["ম্যাক্রো ৯টি ও মাইক্রো ৮টি", "ম্যাক্রো ৮টি ও মাইক্রো ৯টি", "ম্যাক্রো ১০টি ও মাইক্রো ৭টি", "ম্যাক্রো ৭টি ও মাইক্রো ১০টি"], ans: 0, note: "উদ্ভিদের অত্যাবশ্যকীয় উপাদান ১৭টি; এর মধ্যে ম্যাক্রো মৌল ৯টি ও মাইক্রো মৌল ৮টি। সংকেত: Mg K Ca Fe for Nice CHOPS।" },
-  { id: "3-2", ch: 3, q: "উদ্ভিদ কর্তৃক সবচেয়ে দ্রুতগতিতে এবং সবচেয়ে ধীরগতিতে শোষিত আয়ন জোড়া যথাক্রমে কোনটি?", opts: ["দ্রুত: K⁺ ও NO₃⁻ এবং মন্থর: Ca²⁺ ও SO₄²⁻", "দ্রুত: Ca²⁺ ও SO₄²⁻ এবং মন্থর: K⁺ ও NO₃⁻", "দ্রুত: Mg²⁺ ও Cl⁻ এবং মন্থর: Na⁺ ও PO₄³⁻", "দ্রুত: Fe²⁺ ও Cu²⁺ এবং মন্থর: Zn²⁺ ও Mn²⁺"], ans: 0, note: "K⁺ ও NO₃⁻ সবচেয়ে দ্রুতগতিতে শোষিত হয় এবং Ca²⁺ ও SO₄²⁻ আয়ন সবচেয়ে মন্থর বা ধীরগতিতে শোষিত হয়।" },
-  { id: "3-3", ch: 3, q: "কোন আয়নের উপস্থিতি K (পটাশিয়াম) আয়নের শোষণকে বাধাগ্রস্ত করতে পারে?", opts: ["Ca ও Mg আয়ন", "Na ও Cl আয়ন", "Fe ও Mn আয়ন", "Zn ও Cu আয়ন"], ans: 0, note: "Ca ও Mg আয়নের উপস্থিতি K আয়নের শোষণকে বাধাগ্রস্ত করতে পারে।" },
-  { id: "3-4", ch: 3, q: "সক্রিয় লবণ পরিশোষণের সাইটোক্রোম পাম্প মতবাদটির প্রবক্তা কে?", opts: ["লুন্ডেগার্ড", "বেনেট-ক্লার্ক", "ম্যাসকার্ট", "ডিক্সন ও জলি"], ans: 0, note: "সক্রিয় লবণ পরিশোষণ মতবাদ—লুন্ডেগার্ডের মতবাদ, যা সাইটোক্রোম পাম্প মতবাদ নামে পরিচিত।" },
-  { id: "3-5", ch: 3, q: "পত্ররন্ধ্রের মাধ্যমে শতকরা কত ভাগ প্রস্বেদন ঘটে এবং পাতার প্রতি বর্গ সেন্টিমিটারে কতটি পত্ররন্ধ্র থাকতে পারে?", opts: ["৯৫–৯৮ ভাগ; ১,০০০ হতে ৬০,০০০টি", "৫০–৬০ ভাগ; ১০০ হতে ৫০০টি", "৮০–৮৫ ভাগ; ৫০০ হতে ১,০০০টি", "১–২ ভাগ; ৬০,০০০ হতে ১,০০,০০০টি"], ans: 0, note: "শতকরা ৯৫–৯৮ ভাগ প্রস্বেদন পত্ররন্ধ্রের মাধ্যমে হয়ে থাকে। পাতার প্রতি বর্গ সেন্টিমিটার এলাকায় ১,০০০ হতে ৬০,০০০ পত্ররন্ধ্র থাকতে পারে।" },
-  { id: "3-6", ch: 3, q: "আধুনিক বা প্রোটন প্রবাহ মতবাদ অনুসারে পত্ররন্ধ্র খোলা ও বন্ধের জন্য কোন আয়ন দায়ী?", opts: ["পটাশিয়াম আয়ন (K⁺)", "সোডিয়াম আয়ন (Na⁺)", "ক্যালসিয়াম আয়ন (Ca²⁺)", "ম্যাগনেসিয়াম আয়ন (Mg²⁺)"], ans: 0, note: "আধুনিক বা প্রোটন প্রবাহ মতবাদ অনুসারে পত্ররন্ধ্র খোলা ও বন্ধের জন্য পটাশিয়াম আয়নকে দায়ী করা হয়।" },
-  { id: "3-7", ch: 3, q: "সালোকসংশ্লেষণে ১ অণু হেক্সোজ শর্করা প্রস্তুত করতে কত অণু CO₂, H₂O ও প্রোটন কণা প্রয়োজন এবং কত অণু O₂ তৈরি হয়?", opts: ["৬ অণু CO₂, ১২ অণু H₂O, ৫০–৬০টি প্রোটন এবং ৬ অণু O₂", "৬ অণু CO₂, ৬ অণু H₂O, ২০–৩০টি প্রোটন এবং ১২ অণু O₂", "১২ অণু CO₂, ৬ অণু H₂O, ৫০–৬০টি প্রোটন এবং ৬ অণু O₂", "১ অণু CO₂, ২ অণু H₂O, ১০টি প্রোটন এবং ১ অণু O₂"], ans: 0, note: "সালোকসংশ্লেষণ প্রক্রিয়ায় ১ অণু হেক্সোজ শর্করা প্রস্তুত করতে ৬ অণু CO₂ ও ১২ অণু H₂O প্রয়োজন পড়ে এবং ৫০–৬০ প্রোটন কণা ব্যবহৃত হয় এবং ৬ অণু অক্সিজেন তৈরি হয়।" },
-  { id: "3-8", ch: 3, q: "সালোকসংশ্লেষণের সময় কোন আলো বেশি ব্যবহৃত হয় এবং একক আলো হিসেবে কোন আলোতে সালোকসংশ্লেষণ সবচেয়ে বেশি হয়?", opts: ["বেগুনি-নীল ও কমলা-লাল আলো; একক হিসেবে লাল আলোতে", "সবুজ ও হলুদ আলো; একক হিসেবে সবুজ আলোতে", "আসমানী ও সবুজ আলো; একক হিসেবে নীল আলোতে", "হলুদ ও বেগুনি আলো; একক হিসেবে হলুদ আলোতে"], ans: 0, note: "সালোকসংশ্লেষণের সময় বেগুনি-নীল ও কমলা-লাল আলো বেশি ব্যবহৃত হয়। একক আলো হিসেবে লাল আলোতে সালোকসংশ্লেষণ বেশি হয়।" },
-  { id: "3-9", ch: 3, q: "ক্যালভিন চক্রের (C₃ চক্র) প্রথম স্থায়ী পদার্থ কোনটি এবং C₃ উদ্ভিদের উদাহরণ কোনগুলো?", opts: ["৩-ফসফোগ্লিসারিক অ্যাসিড; আম, জাম, ধান, পাট", "অক্সালো অ্যাসিটিক অ্যাসিড; ইক্ষু, ভুট্টা, সরগম", "পাইরুভিক অ্যাসিড; গম, যব, ভুট্টা", "ম্যালিক অ্যাসিড; আনারস, ফণীমনসা"], ans: 0, note: "৩-ফসফোগ্লিসারিক অ্যাসিড ক্যালভিন চক্রের প্রথম স্থায়ী পদার্থ। অধিকাংশ উদ্ভিদ C₃ উদ্ভিদ; যেমন—আম, জাম, ধান, পাট।" },
-  { id: "3-10", ch: 3, q: "C₄ উদ্ভিদে প্রথম স্থায়ী পদার্থ কোনটি এবং নিচের কোনগুলো C₄ উদ্ভিদ?", opts: ["৪ কার্বনবিশিষ্ট অক্সালো অ্যাসিটিক অ্যাসিড; ইক্ষু, ভুট্টা, সরগম, ক্র্যাব ঘাস, মিলেট, কাউন, চিনা", "৩ কার্বনবিশিষ্ট ফসফোগ্লিসারিক অ্যাসিড; আম, জাম, ধান, পাট", "৫ কার্বনবিশিষ্ট রাইবুলোজ বিসফসফেট; গম, আলু, পাট", "৬ কার্বনবিশিষ্ট সাইট্রিক অ্যাসিড; লেবু, কমলা, আম"], ans: 0, note: "যেসব উদ্ভিদে প্রথম স্থায়ী পদার্থ হিসেবে ৪ কার্বনবিশিষ্ট অক্সালো অ্যাসিটিক অ্যাসিড উৎপন্ন হয়, সেসব উদ্ভিদকে C₄ উদ্ভিদ বলে। যেমন—ইক্ষু, ভুট্টা, সরগম, ক্র্যাব ঘাস, মিলেট, কাউন, চিনা।" },
-  { id: "3-11", ch: 3, q: "সবাত ও অবাত শ্বসনের প্রথম ধাপ কোনটি এবং এটি কোষের কোথায় ঘটে?", opts: ["গ্লাইকোলাইসিস, সাইটোপ্লাজমে", "ক্রেবস চক্র, মাইটোকন্ড্রিয়ায়", "অ্যাসিটাইল কো-এ সৃষ্টি, নিউক্লিয়াসে", "ইলেকট্রন প্রবাহ তন্ত্র, প্লাস্টিডে"], ans: 0, note: "সবাত ও অবাত শ্বসনের প্রথম ধাপ গ্লাইকোলাইসিস, যা কোষের সাইটোপ্লাজমে ঘটে।" },
-  { id: "3-12", ch: 3, q: "কোষের কোন অঙ্গাণুতে উৎপন্ন হওয়া কোন উপাদানটিকে 'জৈব মুদ্রা' বলা হয়?", opts: ["মাইটোকন্ড্রিয়ায় উৎপন্ন ATP-কে", "রাইবোজোমে উৎপন্ন প্রোটিনকে", "ক্লোরোপ্লাস্টে উৎপন্ন গ্লুকোজকে", "নিউক্লিয়াসে উৎপন্ন RNA-কে"], ans: 0, note: "ATP-কে জৈব মুদ্রা বলা হয়, যা মাইটোকন্ড্রিয়ায় উৎপন্ন হয়।" },
-  { id: "3-13", ch: 3, q: "অবাত শ্বসনে গ্লুকোজ ভেঙে কী উৎপন্ন হয়?", opts: ["কার্বন ডাই-অক্সাইড ও ইথাইল অ্যালকোহল", "পানি ও অক্সিজেন", "অ্যাসিটাইল কো-এ ও পানি", "সাইট্রিক অ্যাসিড ও অক্সিজেন"], ans: 0, note: "অবাত শ্বসনে গ্লুকোজ ভেঙে কার্বন ডাই-অক্সাইড ও ইথাইল অ্যালকোহল উৎপন্ন হয়।" },
-  { id: "3-14", ch: 3, q: "গ্লাইকোলাইসিস ও ক্রেবস চক্রকে সংযোগকারী উপাদান কোনটি?", opts: ["অ্যাসিটাইল কো-এ", "ফসফোগ্লিসারিক অ্যাসিড", "অক্সালো অ্যাসিটিক অ্যাসিড", "সাইট্রিক অ্যাসিড"], ans: 0, note: "অ্যাসিটাইল কো-এ গ্লাইকোলাইসিস ও ক্রেবস চক্রকে সংযোগ করে।" },
-  { id: "3-15", ch: 3, q: "শ্বসনে অক্সিজেনের উপস্থিতিতে ADP হতে ATP তৈরির প্রক্রিয়াকে কী বলে?", opts: ["অক্সিডেটিভ ফসফরাইলেশন", "ফটোফসফরাইলেশন", "গ্লাইকোলাইসিস", "ফার্মেন্টেশন"], ans: 0, note: "শ্বসনে অক্সিজেনের উপস্থিতিতে ADP হতে ATP তৈরির প্রক্রিয়াকে অক্সিডেটিভ ফসফরাইলেশন বলে।" },
-  { id: "3-16", ch: 3, q: "শ্বসনের কোন ধাপে অক্সিজেন ব্যবহৃত হয়?", opts: ["ইলেকট্রন ট্রান্সপোর্ট তন্ত্র", "গ্লাইকোলাইসিস", "অ্যাসিটাইল কো-এ সৃষ্টি", "ক্রেবস চক্র"], ans: 0, note: "শ্বসনের ইলেকট্রন ট্রান্সপোর্ট তন্ত্র ধাপে অক্সিজেন ব্যবহৃত হয়।" },
-  { id: "3-17", ch: 3, q: "ফার্মেন্টেশন প্রক্রিয়ায় কোন এনজাইমটি সবচেয়ে বেশি ক্রিয়াশীল হয়?", opts: ["জাইমেজ", "ক্যাটালেজ", "অ্যামাইলেজ", "রুবিস্কো"], ans: 0, note: "ফার্মেন্টেশন প্রক্রিয়ায় জাইমেজ এনজাইমটি সবচেয়ে বেশি ক্রিয়াশীল হয়।" },
-  { id: "3-18", ch: 3, q: "সবাত শ্বসনে এক অণু গ্লুকোজ জারিত হয়ে মোট কতটি ATP উৎপন্ন করে?", opts: ["৩৬টি ATP", "২টি ATP", "৮টি ATP", "২৪টি ATP"], ans: 0, note: "সবাত শ্বসনে এক অণু গ্লুকোজ জারিত হয়ে ৩৬টি ATP উৎপন্ন করে।" },
-  { id: "3-19", ch: 3, q: "গ্লাইকোলাইসিস প্রক্রিয়ায় ব্যয়িত শক্তির পরিমাণ কত?", opts: ["২ অণু ATP", "৪ অণু ATP", "৬ অণু ATP", "৮ অণু ATP"], ans: 0, note: "গ্লাইকোলাইসিস প্রক্রিয়ায় ব্যয়িত শক্তি ২ অণু ATP।" },
-  { id: "3-20", ch: 3, q: "সবাত ও অবাত শ্বসনের অভিন্ন ধাপে (গ্লাইকোলাইসিসে) মোট কত অণু ATP উৎপন্ন হয়?", opts: ["৮ অণু ATP", "২ অণু ATP", "৩৬ অণু ATP", "১৮ অণু ATP"], ans: 0, note: "সবাত ও অবাত শ্বসনের অভিন্ন ধাপে মোট ৮ অণু ATP উৎপন্ন হয়।" },
+      const WEEKS = [
+        { id: 1, title: 'Week 1 — Launchpad: Vector, Calculus Kit & Dynamics', start: '2026-12-03', end: '2026-12-12' },
+        { id: 2, title: 'Week 2 — Mechanics Sweep & Gas Laws Cluster', start: '2026-12-13', end: '2026-12-19' },
+        { id: 3, title: 'Week 3 — Heat, Chemical Change & Atomic Cluster', start: '2026-12-20', end: '2026-12-26' },
+        { id: 4, title: 'Week 4 — Modern Physics, Bonding & Electricity Cluster', start: '2026-12-27', end: '2027-01-02' },
+        { id: 5, title: 'Week 5 — Electrochemistry, Coordinate Geometry & Checkpoint', start: '2027-01-03', end: '2027-01-10' }
+      ];
 
-  // অধ্যায় ৪: জিনতত্ত্ব ও বিবর্তন (10)
-  { id: "4-1", ch: 4, q: "বংশগতিবিদ্যার জনক গ্রেগর জোহান মেন্ডেল কত প্রকার মটরশুঁটি উদ্ভিদ নিয়ে এবং কয় জোড়া বিপরীতধর্মী বৈশিষ্ট্য নির্বাচন করে গবেষণা করেন?", opts: ["৩৪ প্রকার মটরশুঁটি ও ৭ জোড়া বৈশিষ্ট্য", "৭ প্রকার মটরশুঁটি ও ৩৪ জোড়া বৈশিষ্ট্য", "১৪ প্রকার মটরশুঁটি ও ৭ জোড়া বৈশিষ্ট্য", "২৩ প্রকার মটরশুঁটি ও ১০ জোড়া বৈশিষ্ট্য"], ans: 0, note: "অস্ট্রিয়াবাসী বংশগতিবিদ্যার জনক গ্রেগর জোহান মেন্ডেল ৩৪ প্রকার মটরশুঁটি উদ্ভিদ নিয়ে ৭ জোড়া বিপরীতধর্মী বৈশিষ্ট্য নির্বাচন করে গবেষণা করেন।" },
-  { id: "4-2", ch: 4, q: "মেন্ডেলের প্রথম সূত্রের অপর নাম কী?", opts: ["জননকোষ বিশুদ্ধতার সূত্র, পৃথকীকরণের সূত্র বা মনোহাইব্রিড ক্রসের সূত্র", "স্বাধীনভাবে বিন্যাসের সূত্র বা ডাইহাইব্রিড ক্রসের সূত্র", "প্রকট এপিস্ট্যাসিসের সূত্র", "পরিপূরক জিনের সূত্র"], ans: 0, note: "মেন্ডেলের প্রথম সূত্রকে জননকোষ বিশুদ্ধতার সূত্র, পৃথকীকরণের সূত্র বা মনোহাইব্রিড ক্রসের সূত্রও বলা হয়।" },
-  { id: "4-3", ch: 4, q: "মেন্ডেলের প্রথম সূত্রের ফিনোটাইপ ও জিনোটাইপ অনুপাত যথাক্রমে কত?", opts: ["ফিনোটাইপ ৩:১ এবং জিনোটাইপ ১:২:১", "ফিনোটাইপ ১:২:১ এবং জিনোটাইপ ৩:১", "ফিনোটাইপ ৯:৩:৩:১ এবং জিনোটাইপ ১:২:১", "ফিনোটাইপ ২:১ এবং জিনোটাইপ ৩:১"], ans: 0, note: "মেন্ডেলের প্রথম সূত্রের ফিনোটাইপ অনুপাত ৩:১ এবং জিনোটাইপ অনুপাত ১:২:১।" },
-  { id: "4-4", ch: 4, q: "মেন্ডেলের দ্বিতীয় সূত্রের অপর নাম এবং ফিনোটাইপ অনুপাত কোনটি?", opts: ["স্বাধীনভাবে বিন্যাস বা ডাইহাইব্রিড ক্রসের সূত্র; অনুপাত ৯:৩:৩:১", "পৃথকীকরণের সূত্র; অনুপাত ৩:১", "জননকোষ বিশুদ্ধতার সূত্র; অনুপাত ৯:৭", "লিথাল জিনের সূত্র; অনুপাত ১৩:৩"], ans: 0, note: "মেন্ডেলের দ্বিতীয় সূত্রকে স্বাধীনভাবে বিন্যাস বা সঞ্চারণের সূত্র, ডাইহাইব্রিড ক্রসের সূত্রও বলা হয়। এর ফিনোটাইপ অনুপাত ৯:৩:৩:১।" },
-  { id: "4-5", ch: 4, q: "অসম্পূর্ণ প্রকটতা ও সমপ্রকটতার ফলে মেন্ডেলের প্রথম সূত্রের পরিবর্তিত ফিনোটাইপ ও জিনোটাইপ অনুপাত কত হয়?", opts: ["উভয়ই ১:২:১", "ফিনোটাইপ ২:১ ও জিনোটাইপ ১:২:১", "উভয়ই ৩:১", "ফিনোটাইপ ৯:৭ ও জিনোটাইপ ১:২:১"], ans: 0, note: "অসম্পূর্ণ প্রকটতা ও সমপ্রকটতার ফলে মেন্ডেলের প্রথম সূত্রের ফিনোটাইপ অনুপাত ৩:১-এর পরিবর্তে ১:২:১ হয় এবং জিনোটাইপ অনুপাতও ১:২:১।" },
-  { id: "4-6", ch: 4, q: "লিথাল জিনের কারণে মেন্ডেলের প্রথম সূত্রের ফিনোটাইপ অনুপাত ৩:১-এর পরিবর্তে কত হয়?", opts: ["২:১", "১:২:১", "১৩:৩", "৯:৭"], ans: 0, note: "লিথাল জিনের কারণে মেন্ডেলের প্রথম সূত্রের ফিনোটাইপ অনুপাত ৩:১-এর পরিবর্তে ২:১ হয়।" },
-  { id: "4-7", ch: 4, q: "পরিপূরক জিনের ফলে মেন্ডেলের দ্বিতীয় সূত্রের ফিনোটাইপ অনুপাত পরিবর্তিত হয়ে কত হয়?", opts: ["৯:৭", "১৩:৩", "২:১", "১:২:১"], ans: 0, note: "পরিপূরক জিনের ফলে দ্বিতীয় সূত্রের ফিনোটাইপ অনুপাত পরিবর্তিত হয়ে ৯:৭ হয়।" },
-  { id: "4-8", ch: 4, q: "প্রকট এপিস্ট্যাসিসের কারণে মেন্ডেলের দ্বিতীয় সূত্রের F₂ জনুতে ফিনোটাইপিক অনুপাত কত হয়?", opts: ["১৩:৩", "৯:৭", "৯:৩:৩:১", "২:১"], ans: 0, note: "প্রকট এপিস্ট্যাসিসের কারণে মেন্ডেলের দ্বিতীয় সূত্রের F₂ জনুতে ফিনোটাইপিক অনুপাত ৯:৩:৩:১-এর পরিবর্তে ১৩:৩ হয়।" },
-  { id: "4-9", ch: 4, q: "দ্বৈত প্রচ্ছন্ন এপিস্ট্যাসিসের কারণে মেন্ডেলের দ্বিতীয় সূত্রের F₂ জনুতে ফিনোটাইপিক অনুপাত কত হয়?", opts: ["৯:৭", "১৩:৩", "৩:১", "১:২:১"], ans: 0, note: "দ্বৈত প্রচ্ছন্ন এপিস্ট্যাসিসের কারণে মেন্ডেলের দ্বিতীয় সূত্রের F₂ জনুতে ফিনোটাইপিক অনুপাত ৯:৩:৩:১-এর পরিবর্তে ৯:৭ হয়।" },
-  { id: "4-10", ch: 4, q: "মিথালিজমে ফিনোটাইপিক ও জিনোটাইপিক অনুপাত কত?", opts: ["৩:১", "২:১", "৯:৭", "১৩:৩"], ans: 0, note: "মিথালিজমে ফিনোটাইপিক ও জিনোটাইপিক অনুপাত ৩:১।" },
+      const SEED_DAYS = [
+        // Week 1
+        { date: '2026-12-03', dayType: 'College', pcm: ['Physics', 'Phy 1st Ch. 2 (Vector): Lesson 1 set + Lesson 2 (River-Boat & Rain-Umbrella)'], safety: ['Higher Math', 'Calculus Mini-Kit Pt. 1: Basic differentiation rules'] },
+        { date: '2026-12-04', dayType: 'Weekend', pcm: ['Physics', 'Phy 1st Ch. 2 (Vector): Dot & Cross product, Gradient/Divergence/Curl'], safety: ['Higher Math', 'Calculus Mini-Kit Pt. 2: Basic integration rules'] },
+        { date: '2026-12-05', dayType: 'Weekend', pcm: ['Higher Math', 'Twin Sweep -> HM 1st Ch. 2 (Vector) + Phy Vector Board CQs'], safety: ['ICT', 'ICT Ch. 3 Pt. 1: Number System conversions'] },
+        { date: '2026-12-06', dayType: 'College', pcm: ['Physics', 'Phy 1st Ch. 3 (Dynamics): Motion equations & velocity-time graphs'], safety: ['Biology', 'Bio 1st Ch. 1: Cell & organelles Pt. 1'] },
+        { date: '2026-12-07', dayType: 'College', pcm: ['Physics', 'Phy 1st Ch. 3 (Dynamics): Projectile motion'], safety: ['ICT', 'ICT Ch. 3 Pt. 2: Logic Gates (unlocks Phy 2nd Ch. 10)'] },
+        { date: '2026-12-08', dayType: 'College', pcm: ['Higher Math', 'HM 1st Ch. 1 (Matrix & Det.): Matrix algebra & Inverse Matrix'], safety: ['Biology', 'Bio 1st Ch. 1: DNA, RNA & Transcription'] },
+        { date: '2026-12-09', dayType: 'College', pcm: ['Higher Math', 'HM 1st Ch. 1: Determinants & Cramer\'s Rule'], safety: ['Bangla / Eng', 'Bangla 1st / Eng: 2 prose pieces + Modifiers'] },
+        { date: '2026-12-10', dayType: 'College', pcm: ['Physics', 'Phy 1st Ch. 4 (Newtonian): Momentum, Impulse & Collisions'], safety: ['Biology', 'Bio 1st Ch. 2: Cell Division (Mitosis & Meiosis)'] },
+        { date: '2026-12-11', dayType: 'Weekend', pcm: ['Physics', 'Phy 1st Ch. 4: Torque, Moment of Inertia, Banking of Roads + Ch. 3-4 Board CQs'], safety: ['Biology', 'Bio 1st Ch. 2: Crossing over & MCQ skim'] },
+        { date: '2026-12-12', dayType: 'Weekend', pcm: ['Higher Math', 'Twin Sweep -> HM 2nd Ch. 8 (Statics): Force resolution & Lami\'s Theorem'], safety: ['Physics', 'Mini-Test: 2 timed CQs + 25 MCQs from Week 1'] },
 
-  // অধ্যায় ৫: সমন্বয় ও নিয়ন্ত্রণ (13)
-  { id: "5-1", ch: 5, q: "কেন্দ্রীয় স্নায়ুতন্ত্রের প্রধান দুটি অংশ কী কী?", opts: ["মস্তিষ্ক ও সুষুম্নাকাণ্ড", "করোটিক স্নায়ু ও সুষুম্না স্নায়ু", "সেরিব্রাম ও সেরিবেলাম", "নিউরন ও নিউরোগ্লিয়া"], ans: 0, note: "কেন্দ্রীয় স্নায়ুতন্ত্রের প্রধান দুটি অংশ—মস্তিষ্ক ও সুষুম্নাকাণ্ড।" },
-  { id: "5-2", ch: 5, q: "কোন বিবরের মাধ্যমে মস্তিষ্ক সুষুম্নাকাণ্ডের সঙ্গে মিলিত হয়?", opts: ["ফোরামেন ম্যাগনাম", "অবটুরেটর ফোরামেন", "ভেন্ট্রিকল", "অ্যাসিটাবুলাম"], ans: 0, note: "ফোরামেন ম্যাগনাম নামক বিবরে মস্তিষ্ক সুষুম্নাকাণ্ডের সঙ্গে মিলিত হয়।" },
-  { id: "5-3", ch: 5, q: "সমগ্র মস্তিষ্ক ও সুষুম্নাকাণ্ড তিনটি তন্তুময় আবরণ দ্বারা গঠিত কোন ঝিল্লি দ্বারা আবৃত থাকে?", opts: ["মেনিনজেস", "পেরিকার্ডিয়াম", "প্লুরা", "পেরিঅস্টিয়াম"], ans: 0, note: "সমগ্র মস্তিষ্ক ও সুষুম্নাকাণ্ড তিনটি তন্তুময় আবরণ দ্বারা গঠিত মেনিনজেস নামক ঝিল্লি দ্বারা আবৃত থাকে।" },
-  { id: "5-4", ch: 5, q: "প্রান্তীয় স্নায়ুতন্ত্র কী কী নিয়ে গঠিত?", opts: ["১২ জোড়া করোটিক স্নায়ু, ৩১ জোড়া সুষুম্নাস্নায়ু এবং স্বয়ংক্রিয় স্নায়ুতন্ত্র", "মস্তিষ্ক এবং সুষুম্নাকাণ্ড", "৩১ জোড়া করোটিক স্নায়ু এবং ১২ জোড়া সুষুম্নাস্নায়ু", "সেরিব্রাম, থ্যালামাস এবং হাইপোথ্যালামাস"], ans: 0, note: "মস্তিষ্ক থেকে উৎপন্ন ১২ জোড়া করোটিক স্নায়ু, সুষুম্নাকাণ্ড থেকে উৎপন্ন ৩১ জোড়া সুষুম্নাস্নায়ু এবং স্বয়ংক্রিয় স্নায়ুতন্ত্র নিয়ে প্রান্তীয় স্নায়ুতন্ত্র গঠিত।" },
-  { id: "5-5", ch: 5, q: "স্নায়ুকলা ভ্রূণের কোন স্তর থেকে উৎপন্ন হয় এবং কী কী কোষ নিয়ে গঠিত?", opts: ["ভ্রূণীয় এক্টোডার্ম; নিউরন ও নিউরোগ্লিয়া", "ভ্রূণীয় মেসোডার্ম; মায়োব্লাস্ট ও অস্টিওব্লাস্ট", "ভ্রূণীয় এন্ডোডার্ম; কনড্রোসাইট ও নিউরন", "ভ্রূণীয় মেসোডার্ম; নিউরন ও এপিথেলিয়াল কোষ"], ans: 0, note: "স্নায়ুকলা ভ্রূণীয় এক্টোডার্ম থেকে উৎপন্ন হয়, যা অসংখ্য স্নায়ুকোষ বা নিউরন ও কিছু সংখ্যক নিউরোগ্লিয়া নিয়ে গঠিত।" },
-  { id: "5-6", ch: 5, q: "মানুষের মস্তিষ্কে নিউরন এবং নিউরোগ্লিয়া কোষের সংখ্যা যথাক্রমে প্রায় কত?", opts: ["১০০ বিলিয়ন (১ লক্ষ কোটি) নিউরন এবং ১ বিলিয়ন (১০০ কোটি) নিউরোগ্লিয়া", "১ বিলিয়ন নিউরন এবং ১০০ বিলিয়ন নিউরোগ্লিয়া", "১০ মিলিয়ন নিউরন এবং ১ মিলিয়ন নিউরোগ্লিয়া", "৫০ বিলিয়ন নিউরন এবং ৫০ বিলিয়ন নিউরোগ্লিয়া"], ans: 0, note: "মস্তিষ্কে প্রায় ১০০ বিলিয়ন (১ লক্ষ কোটি) নিউরন এবং ১ বিলিয়ন (১০০ কোটি) নিউরোগ্লিয়া কোষ থাকে।" },
-  { id: "5-7", ch: 5, q: "মানুষের মস্তিষ্কের সর্ববৃহৎ অংশ কোনটি এবং এটি মস্তিষ্কের ওজনের প্রায় কত শতাংশ?", opts: ["সেরিব্রাম, প্রায় ৮০%", "সেরিবেলাম, প্রায় ৫০%", "পনস, প্রায় ৩০%", "হাইপোথ্যালামাস, প্রায় ৬০%"], ans: 0, note: "সেরিব্রাম মানুষের মস্তিষ্কের সর্ববৃহৎ অংশ (মস্তিষ্কের ওজনের প্রায় ৮০%-ই সেরিব্রাম)।" },
-  { id: "5-8", ch: 5, q: "অগ্রমস্তিষ্কের প্রধান তিনটি অংশ কী কী যার কাজ ছন্দের মাধ্যমে পাঠ্যবই থেকে অনুশীলন করতে হয়?", opts: ["সেরিব্রাম, থ্যালামাস ও হাইপোথ্যালামাস", "সেরিবেলাম, পনস ও মেডুলা অবলংগাটা", "মেনিনজেস, ভেন্ট্রিকল ও সুষুম্নাকাণ্ড", "করপোরা কোয়াড্রিজেমিনা ও সেরিব্রাল পেডাঙ্কল"], ans: 0, note: "সেরিব্রাম, থ্যালামাস ও হাইপোথ্যালামাসের কাজ বই থেকে পড়তে হবে। (ছন্দ লিখে দেওয়া হয়েছে।)" },
-  { id: "5-9", ch: 5, q: "অগ্রমস্তিষ্ক ও পশ্চাৎ মস্তিষ্কের মাঝখানে সংযোগকারী কোন অংশটির কাজ পাঠ্যবই থেকে পড়তে নির্দেশ দেওয়া হয়েছে?", opts: ["মধ্যমস্তিষ্ক", "সুষুম্নাকাণ্ড", "করোটিক স্নায়ু", "ফোরামেন ম্যাগনাম"], ans: 0, note: "মধ্যমস্তিষ্কের কাজ বই থেকে পড়তে হবে।" },
-  { id: "5-10", ch: 5, q: "পশ্চাৎ মস্তিষ্কের প্রধান তিনটি অংশ কী কী যাদের কাজ পাঠ্যবই থেকে পড়তে হবে?", opts: ["সেরিবেলাম, পনস ও মেডুলা অবলংগাটা", "সেরিব্রাম, থ্যালামাস ও হাইপোথ্যালামাস", "মেনিনজেস, নিউরন ও নিউরোগ্লিয়া", "অ্যাটলাস, অ্যাক্সিস ও স্যাক্রাম"], ans: 0, note: "সেরিবেলাম, পনস ও মেডুলা অবলংগাটার কাজ বই থেকে পড়তে হবে।" },
-  { id: "5-11", ch: 5, q: "মস্তিষ্কের তরলপূর্ণ গহ্বরকে কী বলে এবং মস্তিষ্কে এদের সংখ্যা কয়টি?", opts: ["ভেন্ট্রিকল, মোট ৪টি", "ফোরামেন, মোট ২টি", "সাইনাস, মোট ৬টি", "মেনিনজেস, মোট ৩টি"], ans: 0, note: "মস্তিষ্কের তরলপূর্ণ গহ্বরকে ভেন্ট্রিকল বলে। মস্তিষ্কে মোট ৪টি ভেন্ট্রিকল থাকে।" },
-  { id: "5-12", ch: 5, q: "প্রধানত কোন ব্যাকটেরিয়া দ্বারা মেনিনজেস আক্রান্ত হলে মেনিনজাইটিস রোগ হয়?", opts: ["Neisseria meningitidis", "Mycobacterium tuberculosis", "Vibrio cholerae", "Salmonella typhi"], ans: 0, note: "ব্যাকটেরিয়া (প্রধানত Neisseria meningitidis) দ্বারা মেনিনজেস আক্রান্ত হলে মেনিনজাইটিস বলে।" },
-  { id: "5-13", ch: 5, q: "মস্তিষ্ক থেকে উৎপন্ন করোটিক স্নায়ুর সংখ্যা কয় জোড়া যার নাম, প্রকৃতি ও কাজ পাঠ্যবই থেকে পড়তে হবে?", opts: ["১২ জোড়া", "৩১ জোড়া", "১০ জোড়া", "২৪ জোড়া"], ans: 0, note: "১২ জোড়া করোটিক স্নায়ুর নাম, প্রকৃতি ও কাজ বই থেকে পড়তে হবে।" },
+        // Week 2
+        { date: '2026-12-13', dayType: 'College', pcm: ['Higher Math', 'HM 2nd Ch. 8 (Statics): Parallel forces & equilibrium'], safety: ['ICT', 'ICT Ch. 4: HTML structure, tags & tables'] },
+        { date: '2026-12-14', dayType: 'College', buffer: true, pcm: ['Higher Math', 'Twin Sweep -> HM 2nd Ch. 9 (Motion in a Plane): Straight-line & vertical motion'], safety: ['Buffer', 'Light day / Catch-up buffer slot'] },
+        { date: '2026-12-15', dayType: 'College', buffer: true, pcm: ['Higher Math', 'HM 2nd Ch. 9: Projectile motion math (uses Phy Ch. 3)'], safety: ['Buffer', 'Light day / Catch-up buffer slot'] },
+        { date: '2026-12-16', dayType: 'Holiday', pcm: ['Physics', 'Phy 1st Ch. 5 (Work, Energy & Power): Full chapter + Board CQs'], safety: ['ICT', 'ICT Ch. 4: Hyperlinks, images & board CQs'] },
+        { date: '2026-12-17', dayType: 'College', pcm: ['Physics', 'Phy 1st Ch. 10 (Ideal Gas): Gas laws, PV=nRT, c_rms & kinetic energy'], safety: ['Biology', 'Bio 1st Ch. 7: Gymnosperm & Angiosperm (Poaceae/Malvaceae)'] },
+        { date: '2026-12-18', dayType: 'Weekend', pcm: ['Physics', 'Phy 1st Ch. 10: Dew point & Humidity + Twin Sweep -> Chem 2nd Ch. 1 Pt. 1'], safety: ['Biology', 'Bio 1st Ch. 7: Floral formula & diagrams'] },
+        { date: '2026-12-19', dayType: 'Weekend', pcm: ['Chemistry', 'Chem 2nd Ch. 1 (Environmental): Acid-Base, BOD/COD/DO + Gas Board CQs'], safety: ['Bangla / Eng', 'Bangla / Eng: Summary & Application formats'] },
 
-  // অধ্যায় ৬: চলন ও অঙ্গচালনা (30)
-  { id: "6-1", ch: 6, q: "মানব কঙ্কালতন্ত্রে মোট অস্থি, অক্ষীয় কঙ্কালের অস্থি এবং উপাঙ্গিক কঙ্কালের অস্থির সংখ্যা যথাক্রমে কত?", opts: ["মোট ২০৬টি; অক্ষীয় ৮০টি এবং উপাঙ্গিক ১২৬টি", "মোট ২০৬টি; অক্ষীয় ১২৬টি এবং উপাঙ্গিক ৮০টি", "মোট ২০০টি; অক্ষীয় ৭০টি এবং উপাঙ্গিক ১৩০টি", "মোট ২০৮টি; অক্ষীয় ৮২টি এবং উপাঙ্গিক ১২৬টি"], ans: 0, note: "মানব কঙ্কালতন্ত্রে অস্থির সংখ্যা ২০৬। এর মধ্যে অক্ষীয় কঙ্কালে ৮০টি এবং উপাঙ্গিক কঙ্কালে ১২৬টি।" },
-  { id: "6-2", ch: 6, q: "করোটিতে মোট অস্থি, করোটিকায় অস্থির সংখ্যা ও ধরন এবং কোন দুটি অস্থি ২টি করে থাকে?", opts: ["করোটিতে ২৯টি, করোটিকায় ৮টি (৬ ধরনের); টেমপোরাল ও প্যারাইটাল ২টি করে", "করোটিতে ২২টি, করোটিকায় ১৪টি (৮ ধরনের); ফ্রন্টাল ও অক্সিপিটাল ২টি করে", "করোটিতে ২৯টি, করোটিকায় ৬টি (৮ ধরনের); স্ফেনয়েড ও এথময়েড ২টি করে", "করোটিতে ২৬টি, করোটিকায় ৮টি (৪ ধরনের); ম্যাক্সিলা ও ম্যান্ডিবল ২টি করে"], ans: 0, note: "করোটিতে অস্থির সংখ্যা ২৯। এর মধ্যে করোটিকায় ৮টি, কিন্তু ৬ ধরনের—ফ্রন্টাল, প্যারাইটাল, টেমপোরাল, অক্সিপিটাল, স্ফেনয়েড ও এথময়েড। টেমপোরাল ও প্যারাইটাল সংখ্যায় ২টি করে।" },
-  { id: "6-3", ch: 6, q: "মুখমণ্ডলে অস্থির সংখ্যা ও ধরন কতটি এবং কোন দুটি অস্থি ১টি করে থাকে?", opts: ["সংখ্যা ১৪টি, ধরন ৮টি; ম্যান্ডিবল ও ভোমার ১টি করে", "সংখ্যা ৮টি, ধরন ৬টি; ম্যাক্সিলা ও জাইগোম্যাটিক ১টি করে", "সংখ্যা ১৪টি, ধরন ৬টি; ন্যাসাল ও ল্যাক্রিমাল ১টি করে", "সংখ্যা ১২টি, ধরন ৮টি; প্যালেটাইন ও ভোমার ১টি করে"], ans: 0, note: "মুখমণ্ডলে অস্থির সংখ্যা ১৪টি, কিন্তু ধরন ৮টি—ম্যাক্সিলা, ম্যান্ডিবল, জাইগোম্যাটিক, ন্যাসাল, ল্যাক্রিমাল, ভোমার, প্যালেটাইন, ইনফিরিয়র ন্যাসাল কঙ্কা। এর মধ্যে ম্যান্ডিবল ও ভোমার ১টি করে।" },
-  { id: "6-4", ch: 6, q: "কর্ণাস্থি ৩টির নাম কী কী এবং মানবদেহের ক্ষুদ্রতম অস্থি কোনটি?", opts: ["ম্যালিয়াস, ইনকাস ও স্টেপিস; ক্ষুদ্রতম স্টেপিস", "ম্যালিয়াস, ইনকাস ও স্টেপিস; ক্ষুদ্রতম ম্যালিয়াস", "ইলিয়াম, ইশ্চিয়াম ও পিউবিস; ক্ষুদ্রতম পিউবিস", "ফ্রন্টাল, প্যারাইটাল ও টেমপোরাল; ক্ষুদ্রতম ইনকাস"], ans: 0, note: "কর্ণাস্থি ৩টি—ম্যালিয়াস, ইনকাস ও স্টেপিস। এর মধ্যে স্টেপিস মানবদেহের ক্ষুদ্রতম অস্থি।" },
-  { id: "6-5", ch: 6, q: "মানুষের মেরুদণ্ডে অস্থির সংখ্যা এবং কশেরুকার সংখ্যা যথাক্রমে কতটি?", opts: ["অস্থি ২৬টি, কশেরুকা ৩৩টি", "অস্থি ৩৩টি, কশেরুকা ২৬টি", "অস্থি ২৫টি, কশেরুকা ৩৭টি", "অস্থি ২৯টি, কশেরুকা ৩১টি"], ans: 0, note: "মেরুদণ্ডে অস্থির সংখ্যা ২৬টি, কিন্তু কশেরুকা ৩৩টি।" },
-  { id: "6-6", ch: 6, q: "প্রতি পাশের কোন তিনটি অস্থি মিলিত হয়ে একটি করে নিতম্বাস্থি / হিপবোন / ইনোমিনেট গঠন করে?", opts: ["ইলিয়াম, ইশ্চিয়াম ও পিউবিস", "স্ক্যাপুলা, ক্ল্যাভিকল ও হিউমেরাস", "ফিমার, টিবিয়া ও ফিবুলা", "ম্যালিয়াস, ইনকাস ও স্টেপিস"], ans: 0, note: "প্রতি পাশের ইলিয়াম, ইশ্চিয়াম ও পিউবিস অস্থিগুলো মিলিত হয়ে একটি করে নিতম্বাস্থি/হিপবোন/ইনোমিনেট গঠন করে।" },
-  { id: "6-7", ch: 6, q: "মানবদেহের দীর্ঘতম অস্থি কোনটি এবং প্যাটেলা কোথায় অবস্থিত?", opts: ["দীর্ঘতম অস্থি ফিমার এবং প্যাটেলা পায়ের অস্থি", "দীর্ঘতম অস্থি হিউমেরাস এবং প্যাটেলা হাতের অস্থি", "দীর্ঘতম অস্থি টিবিয়া এবং প্যাটেলা করোটির অস্থি", "দীর্ঘতম অস্থি রেডিয়াস এবং প্যাটেলা বক্ষপিঞ্জরের অস্থি"], ans: 0, note: "মানবদেহের দীর্ঘতম অস্থি ফিমার। প্যাটেলা পায়ের অস্থি।" },
-  { id: "6-8", ch: 6, q: "বক্ষপিঞ্জরের নিজস্ব অস্থির সংখ্যা এবং সমগ্র বক্ষপিঞ্জর গঠনকারী মোট অস্থির সংখ্যা যথাক্রমে কত?", opts: ["২৫টি এবং ৩৭টি", "২৪টি এবং ২৬টি", "২৬টি এবং ৩৩টি", "১২টি এবং ২৫টি"], ans: 0, note: "বক্ষপিঞ্জরের অস্থির সংখ্যা ২৫টি, কিন্তু বক্ষপিঞ্জর গঠন করে ৩৭টি অস্থি।" },
-  { id: "6-9", ch: 6, q: "বক্ষ-অস্থিচক্রের অস্থি কোনগুলো এবং ক্ল্যাভিকলকে মেয়েদের ও ছেলেদের ক্ষেত্রে কী বলা হয়?", opts: ["স্ক্যাপুলা ও ক্ল্যাভিকল; মেয়েদের বিউটি বোন এবং ছেলেদের কলার বোন", "ইলিয়াম ও ইশ্চিয়াম; মেয়েদের কলার বোন এবং ছেলেদের বিউটি বোন", "স্টার্নাম ও পর্শুকা; উভয়ের ক্ষেত্রে বিউটি বোন", "হিউমেরাস ও স্ক্যাপুলা; উভয়ের ক্ষেত্রে শোল্ডার ব্লেড"], ans: 0, note: "বক্ষ-অস্থিচক্রের অস্থি স্ক্যাপুলা ও ক্ল্যাভিকল। ক্ল্যাভিকলকে মেয়েদের ক্ষেত্রে বিউটি বোন এবং ছেলেদের ক্ষেত্রে কলার বোন বলে।" },
-  { id: "6-10", ch: 6, q: "শ্রোণি-অস্থিচক্রে ইশ্চিয়াম ও পিউবিসের মাঝে অবস্থিত বড় ছিদ্রপথটির নাম কী?", opts: ["অবটুরেটর ফোরামেন", "ফোরামেন ম্যাগনাম", "অ্যাসিটাবুলাম", "গ্লিনয়েড গহ্বর"], ans: 0, note: "শ্রোণি-অস্থিচক্রে ইশ্চিয়াম ও পিউবিসের মাঝে অবটুরেটর ফোরামেন নামে একটি বড় ছিদ্রপথ রয়েছে।" },
-  { id: "6-11", ch: 6, q: "ইলিয়াম, ইশ্চিয়াম ও পিউবিসের সংযোগস্থলে অবস্থিত কোন অগভীর গর্তে ফিমারের মস্তক আটকানো থাকে?", opts: ["অ্যাসিটাবুলাম", "গ্লিনয়েড গহ্বর", "অবটুরেটর ফোরামেন", "হ্যাভারসিয়ান নালি"], ans: 0, note: "ইলিয়াম, ইশ্চিয়াম ও পিউবিসের সংযোগস্থলে অ্যাসিটাবুলাম নামক অগভীর গর্ত থাকে। এতে ফিমারের মস্তক আটকানো থাকে।" },
-  { id: "6-12", ch: 6, q: "মেরুদণ্ডের ১ম ও ২য় অস্থির নাম যথাক্রমে কী?", opts: ["১ম অস্থি অ্যাটলাস এবং ২য় অস্থি অ্যাক্সিস", "১ম অস্থি অ্যাক্সিস এবং ২য় অস্থি অ্যাটলাস", "১ম অস্থি স্যাক্রাল এবং ২য় অস্থি কক্কিস", "১ম অস্থি থোরাসিক এবং ২য় অস্থি লাম্বার"], ans: 0, note: "মেরুদণ্ডের ১ম অস্থি অ্যাটলাস বা ১ম গ্রীবাদেশীয় কশেরুকা এবং ২য় অস্থি অ্যাক্সিস।" },
-  { id: "6-13", ch: 6, q: "বক্ষ-অস্থিচক্রের সরু প্রান্তে অবস্থিত কোন গহ্বরে হিউমেরাসের মস্তক সংযুক্ত থাকে?", opts: ["গ্লিনয়েড গহ্বর", "অ্যাসিটাবুলাম", "ফোরামেন ম্যাগনাম", "সাইনোভিয়াল গহ্বর"], ans: 0, note: "বক্ষ-অস্থিচক্রের সরু প্রান্তে গ্লিনয়েড গহ্বর নামে একটি সংযোগী অবতল থাকে, যাতে হিউমেরাসের মস্তক সংযুক্ত থাকে।" },
-  { id: "6-14", ch: 6, q: "মেরুদণ্ডের ২৬টি অস্থির অঞ্চলভিত্তিক সঠিক বিন্যাস কোনটি?", opts: ["সারভাইক্যাল ৭, থোরাসিক ১২, লাম্বার ৫, স্যাক্রাল ১ ও কক্কিস ১", "সারভাইক্যাল ১২, থোরাসিক ৭, লাম্বার ৫, স্যাক্রাল ১ ও কক্কিস ১", "সারভাইক্যাল ৭, থোরাসিক ১০, লাম্বার ৭, স্যাক্রাল ১ ও কক্কিস ১", "সারভাইক্যাল ৫, থোরাসিক ১২, লাম্বার ৭, স্যাক্রাল ১ ও কক্কিস ১"], ans: 0, note: "মেরুদণ্ডে অস্থির সংখ্যা ২৬। এর মধ্যে সারভাইক্যাল বা গ্রীবাদেশীয় ৭, থোরাসিক বা বক্ষদেশীয় ১২, লাম্বার বা উদরদেশীয় ৫, স্যাক্রাল ১ এবং কক্কিস ১।" },
-  { id: "6-15", ch: 6, q: "অস্থির গাঠনিক ও কার্যিক একক, অস্থির আবরণ এবং অস্থি শক্ত হওয়ার কারণ যথাক্রমে কী?", opts: ["হ্যাভারসিয়ানতন্ত্র (অস্টিয়ন), পেরিঅস্টিয়াম আবরণ ও ক্যালসিয়াম লবণ", "কনড্রিন, পেরিকন্ড্রিয়াম আবরণ ও ফসফরাস লবণ", "মায়োফাইব্রিল, সারকোলেমা আবরণ ও অ্যাকটিন প্রোটিন", "ল্যাকুনা, এন্ডোঅস্টিয়াম আবরণ ও পটাশিয়াম লবণ"], ans: 0, note: "অস্থির গাঠনিক ও কার্যিক একক হ্যাভারসিয়ানতন্ত্র বা অস্টিয়ন। পেরিঅস্টিয়াম নামক পাতলা আবরণ দ্বারা সমগ্র অস্থি আবৃত থাকে। অস্থির মাতৃকায় ক্যালসিয়াম লবণের উপস্থিতির কারণে অস্থি শক্ত প্রকৃতির হয়।" },
-  { id: "6-16", ch: 6, q: "তরুণাস্থির মাতৃকা কী দ্বারা গঠিত এবং এর আবরণের নাম কী?", opts: ["মাতৃকা কনড্রিন ও আবরণ পেরিকন্ড্রিয়াম", "মাতৃকা অস্টিয়ন ও আবরণ পেরিঅস্টিয়াম", "মাতৃকা সারকোপ্লাজম ও আবরণ সারকোলেমা", "মাতৃকা মায়োসিন ও আবরণ মেনিনজেস"], ans: 0, note: "তরুণাস্থির মাতৃকা কনড্রিন নামক পদার্থে গঠিত এবং পেরিকন্ড্রিয়াম নামক পাতলা আবরণে আবৃত।" },
-  { id: "6-17", ch: 6, q: "স্বচ্ছ বা হায়ালিন তরুণাস্থি কোথায় পাওয়া যায়?", opts: ["নাক, স্বরযন্ত্র, শ্বাসনালি, পর্শুকার প্রান্তভাগ ও মেরুদণ্ডীয় ভ্রূণীয় কঙ্কালে", "বহিঃকর্ণ বা পিনা, আলজিহ্বা ও ইউস্টেশিয়ান নালিতে", "কশেরুকার সংযোগস্থল এবং অস্থি ও টেন্ডনের সংযোগস্থলে", "হিউমেরাস ও ফিমারের মস্তকে"], ans: 0, note: "স্বচ্ছ বা হায়ালিন তরুণাস্থি নাক, স্বরযন্ত্র, শ্বাসনালি, পর্শুকার প্রান্তভাগ, অস্থিসন্ধিস্থল, সকল মেরুদণ্ডীয় ভ্রূণীয় কঙ্কাল ইত্যাদিতে বিদ্যমান।" },
-  { id: "6-18", ch: 6, q: "স্থিতিস্থাপক বা পীততন্তুময় তরুণাস্থি কোথায় বিদ্যমান?", opts: ["বহিঃকর্ণ বা পিনা, নাসিকার অগ্রভাগ, আলজিহ্বা ও ইউস্টেশিয়ান নালিতে", "শ্বাসনালি ও পর্শুকার প্রান্তভাগে", "হিউমেরাস ও ফিমারের মস্তকে", "কশেরুকার সংযোগস্থলে"], ans: 0, note: "স্থিতিস্থাপক বা পীততন্তুময় তরুণাস্থি বহিঃকর্ণ বা পিনা, নাসিকার অগ্রভাগ, আলজিহ্বা, ইউস্টেশিয়ান নালি ইত্যাদিতে বিদ্যমান।" },
-  { id: "6-19", ch: 6, q: "শ্বেত তন্তুময় তরুণাস্থি কোথায় দেখা যায়?", opts: ["কশেরুকার সংযোগস্থল এবং অস্থি ও টেন্ডনের সংযোগস্থলে", "বহিঃকর্ণ বা পিনা এবং আলজিহ্বায়", "নাক, স্বরযন্ত্র ও শ্বাসনালিতে", "হিউমেরাস ও ফিমারের মস্তকে"], ans: 0, note: "শ্বেত তন্তুময় তরুণাস্থি কশেরুকার সংযোগস্থল, অস্থি ও টেন্ডনের সংযোগস্থল ইত্যাদিতে বিদ্যমান।" },
-  { id: "6-20", ch: 6, q: "চুনময় বা ক্যালসিফাইড তরুণাস্থি কোথায় বিদ্যমান?", opts: ["হিউমেরাস ও ফিমারের মস্তকে", "পর্শুকার প্রান্তভাগে ও শ্বাসনালিতে", "বহিঃকর্ণ ও ইউস্টেশিয়ান নালিতে", "কশেরুকার সংযোগস্থলে"], ans: 0, note: "চুনময় বা ক্যালসিফাইড তরুণাস্থি হিউমেরাস ও ফিমারের মস্তকে বিদ্যমান।" },
-  { id: "6-21", ch: 6, q: "পেশিকলার আদিকোষ, আবরণ, সাইটোপ্লাজম এবং প্রোটিন ফিলামেন্ট দুটির নাম যথাক্রমে কী?", opts: ["মায়োব্লাস্ট, সারকোলেমা, সারকোপ্লাজম এবং অ্যাকটিন ও মায়োসিন", "অস্টিওব্লাস্ট, পেরিঅস্টিয়াম, এন্ডোপ্লাজম এবং কোলাজেন ও ইলাস্টিন", "কনড্রোব্লাস্ট, পেরিকন্ড্রিয়াম, সাইটোসল এবং অ্যালবুমিন ও গ্লোবিউলিন", "মায়োফাইব্রিল, নিউরিলেমা, অ্যাক্সোপ্লাজম এবং অ্যাকটিন ও টিউবিউলিন"], ans: 0, note: "পেশিকলার একক হলো পেশিকোষ বা পেশিতন্তু, যা মায়োব্লাস্ট নামক আদিকোষ থেকে সৃষ্টি হয়। পেশিকোষের আবরণকে সারকোলেমা এবং সাইটোপ্লাজমকে সারকোপ্লাজম বলা হয়, যা অ্যাকটিন ও মায়োসিন নামক প্রোটিন ফিলামেন্ট দ্বারা গঠিত।" },
-  { id: "6-22", ch: 6, q: "অনৈচ্ছিক পেশির ধীর ও দীর্ঘস্থায়ী সংকোচন ও প্রসারণকে কী বলে?", opts: ["পেরিস্ট্যালসিস", "প্যারালাইসিস", "টেনাস", "মেটাস্ট্যাসিস"], ans: 0, note: "অনৈচ্ছিক পেশির সংকোচন ও প্রসারণ ধীর ও দীর্ঘস্থায়ী; একে পেরিস্ট্যালসিস বলে।" },
-  { id: "6-23", ch: 6, q: "হৃদপেশির প্রধান বৈশিষ্ট্য কোনটি?", opts: ["ইন্টারক্যালেটেড ডিস্ক", "হ্যাভারসিয়ান নালি", "ক্যাসপেরিয়ান স্ট্রিপ", "ভেন্ট্রিকল"], ans: 0, note: "ইন্টারক্যালেটেড ডিস্ক হৃদপেশির প্রধান বৈশিষ্ট্য।" },
-  { id: "6-24", ch: 6, q: "মানবদেহে ঐচ্ছিক পেশির সংখ্যা কয়টি?", opts: ["৬৫৬টি", "২০৬টি", "৬৩৯টি", "৫০০টি"], ans: 0, note: "মানবদেহে ঐচ্ছিক পেশির সংখ্যা ৬৫৬টি।" },
-  { id: "6-25", ch: 6, q: "পেশি অস্থির সঙ্গে কীসের দ্বারা যুক্ত থাকে?", opts: ["কন্ডরা বা টেন্ডন", "লিগামেন্ট", "পেরিঅস্টিয়াম", "সারকোলেমা"], ans: 0, note: "পেশি অস্থির সঙ্গে কন্ডরা বা টেন্ডন দ্বারা যুক্ত থাকে।" },
-  { id: "6-26", ch: 6, q: "একটি সন্ধিতে কমপক্ষে কয়টি পেশি থাকে এবং সন্ধি ভাঁজ ও সোজা করতে কোন পেশি কাজ করে?", opts: ["কমপক্ষে ২টি; বাইসেপস (ফ্লেক্সর) ভাঁজ করে ও ট্রাইসেপস (এক্সটেনসর) সোজা করে", "কমপক্ষে ১টি; ট্রাইসেপস ভাঁজ করে ও বাইসেপস সোজা করে", "কমপক্ষে ৪টি; ডেল্টয়েড ভাঁজ করে ও পেক্টোরালিস সোজা করে", "কমপক্ষে ৩টি; কোয়াড্রিসেপস ভাঁজ করে ও হ্যামস্ট্রিং সোজা করে"], ans: 0, note: "কমপক্ষে দুটি পেশি একটি সন্ধিতে থাকে। বাইসেপস বা ফ্লেক্সর পেশি সন্ধি ভাঁজ করে এবং ট্রাইসেপস বা এক্সটেনসর পেশি সন্ধিকে আবার সোজা করে।" },
-  { id: "6-27", ch: 6, q: "লিভারের মূলনীতি কোনটি?", opts: ["বল × বলবাহুর দৈর্ঘ্য = ভার × ভারবাহুর দৈর্ঘ্য", "বল × ভারবাহুর দৈর্ঘ্য = ভার × বলবাহুর দৈর্ঘ্য", "বল + বলবাহুর দৈর্ঘ্য = ভার + ভারবাহুর দৈর্ঘ্য", "বল ÷ বলবাহুর দৈর্ঘ্য = ভার ÷ ভারবাহুর দৈর্ঘ্য"], ans: 0, note: "লিভারের মূলনীতি: বল × বলবাহুর দৈর্ঘ্য = ভার × ভারবাহুর দৈর্ঘ্য।" },
-  { id: "6-28", ch: 6, q: "প্রথম, দ্বিতীয় ও তৃতীয় শ্রেণির লিভারের উদাহরণ যথাক্রমে কোনটি?", opts: ["মাথা ও ঘাড়ের সংযোগস্থল, পায়ের আঙুলের ডগায় দাঁড়ানো এবং হাতের কনুই", "হাতের কনুই, মাথা ও ঘাড়ের সংযোগস্থল এবং পায়ের আঙুলের ডগায় দাঁড়ানো", "পায়ের আঙুলের ডগায় দাঁড়ানো, হাতের কনুই এবং মাথা ও ঘাড়ের সংযোগস্থল", "হাঁটুর সন্ধি, কোমরের সন্ধি এবং কাঁধের সন্ধি"], ans: 0, note: "প্রথম শ্রেণির লিভারের উদাহরণ—মাথা ও ঘাড়ের সংযোগস্থলের অস্থি। দ্বিতীয় শ্রেণির লিভারের উদাহরণ—পায়ের আঙুলের ডগায় দাঁড়ালে সৃষ্টি হয়। তৃতীয় শ্রেণির লিভারের উদাহরণ—হাতের কনুইয়ে অবস্থিত।" },
-  { id: "6-29", ch: 6, q: "হাঁটু প্রসারণ এবং হাঁটু সন্ধি বক্রকরণে যথাক্রমে কোন পেশি ভূমিকা রাখে?", opts: ["কোয়াড্রিসেপস পেশি প্রসারণে এবং হ্যামস্ট্রিং পেশি বক্রকরণে", "হ্যামস্ট্রিং পেশি প্রসারণে এবং কোয়াড্রিসেপস পেশি বক্রকরণে", "বাইসেপস পেশি প্রসারণে এবং ট্রাইসেপস পেশি বক্রকরণে", "গ্যাস্ট্রোকনেমিয়াস প্রসারণে এবং সোলিয়াস বক্রকরণে"], ans: 0, note: "উরুর সামনের দিকের দেহের সবচেয়ে মজবুত ও বক্র পেশি হলো কোয়াড্রিসেপস পেশি, যা হাঁটু প্রসারণে ভূমিকা রাখে; হ্যামস্ট্রিং পেশি হাঁটু সন্ধি বক্রকরণে সহায়তা করে।" },
-  { id: "6-30", ch: 6, q: "মচকানো বা চমকানো চিকিৎসায় প্রাথমিক চারটি কাজ একত্রে কী নামে পরিচিত?", opts: ["RICE", "FAST", "ABCD", "CARE"], ans: 0, note: "চমকানো চিকিৎসায় চারটি কাজ RICE নামে পরিচিত।" }
-];
+        // Week 3
+        { date: '2026-12-20', dayType: 'College', pcm: ['Physics', 'Phy 2nd Ch. 1 (Thermodynamics): 1st Law, Isothermal & Adiabatic work'], safety: ['Biology', 'Bio 1st Ch. 9: Plant Physiology (Photosynthesis Pt. 1)'] },
+        { date: '2026-12-21', dayType: 'College', pcm: ['Physics', 'Phy 2nd Ch. 1: Carnot Engine, Efficiency & Entropy'], safety: ['ICT', 'ICT Ch. 5 Pt. 1: Algorithms, Flowcharts & C basics'] },
+        { date: '2026-12-22', dayType: 'College', pcm: ['Chemistry', 'Twin Sweep -> Chem 1st Ch. 4 (Chemical Change): Kp, Kc, Ostwald & Le Chatelier'], safety: ['Biology', 'Bio 1st Ch. 9: Respiration & Glycolysis/Krebs'] },
+        { date: '2026-12-23', dayType: 'College', pcm: ['Chemistry', 'Chem 1st Ch. 4: pH, Buffer & Thermochemistry (Hess\'s Law)'], safety: ['Bangla / Eng', 'Eng Grammar: Right form of verbs & Connectors'] },
+        { date: '2026-12-24', dayType: 'College', pcm: ['Chemistry', 'Chem 1st Ch. 2 (Qualitative Chem): Bohr Model, Rydberg & Hydrogen Spectrum'], safety: ['Biology', 'Bio 2nd Ch. 1: Animal Diversity (Major phyla)'] },
+        { date: '2026-12-25', dayType: 'Weekend', pcm: ['Chemistry', 'Chem 1st Ch. 2: Quantum numbers, Ksp, Kip & precipitation math'], safety: ['Biology', 'Bio 2nd Ch. 1: Vertebrate classes & MCQ table'] },
+        { date: '2026-12-26', dayType: 'Weekend', pcm: ['Physics', 'Twin Sweep -> Phy 2nd Ch. 9 (Atomic & Nuclear): Bohr math + Radioactivity/Half-life'], safety: ['Chemistry', 'Mini-Test: 2 timed CQs + 25 MCQs (Gas, Thermo, Chem Ch. 4)'] },
 
-const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-const OPT_KEYS = ['ক', 'খ', 'গ', 'ঘ'];
+        // Week 4
+        { date: '2026-12-27', dayType: 'College', pcm: ['Physics', 'Twin Sweep -> Phy 2nd Ch. 8 (Modern Physics): Relativity (Time, Length, Mass)'], safety: ['ICT', 'ICT Ch. 5 Pt. 2: C if-else & Loops (for, while)'] },
+        { date: '2026-12-28', dayType: 'College', pcm: ['Physics', 'Phy 2nd Ch. 8: Photoelectric Effect, Compton & de Broglie'], safety: ['Biology', 'Bio 2nd Ch. 3: Human Digestion & Enzymes'] },
+        { date: '2026-12-29', dayType: 'College', pcm: ['Chemistry', 'Chem 1st Ch. 3 (Periodic & Bonding): Periodic trends & Fajans\' Rules'], safety: ['Biology', 'Bio 2nd Ch. 4: Blood composition & clotting'] },
+        { date: '2026-12-30', dayType: 'College', pcm: ['Chemistry', 'Chem 1st Ch. 3: Hybridization, VSEPR & H-bonding'], safety: ['Bangla / Eng', 'Bangla 1st / Eng: 2 poems + Completing sentences'] },
+        { date: '2026-12-31', dayType: 'College', pcm: ['Physics', 'Bonus Twin -> Phy 1st Ch. 6 (Gravitation): g variation, Escape Velocity & Satellites'], safety: ['Biology', 'Bio 2nd Ch. 4: Heart & Cardiac Cycle'] },
+        { date: '2027-01-01', dayType: 'Weekend', pcm: ['Physics', 'Twin Sweep -> Phy 2nd Ch. 2 (Static Electricity): Coulomb, Field, Potential, Gauss & Capacitors'], safety: ['ICT', 'ICT Ch. 1: Quick MCQ skim (AI, VR, Robotics, Cryosurgery)'] },
+        { date: '2027-01-02', dayType: 'Weekend', pcm: ['Physics', 'Phy 2nd Ch. 3 (Current Electricity): Ohm, Shunt, Kirchhoff & Wheatstone + Ch. 2-3 Board CQs'], safety: ['ICT', 'ICT Ch. 2: Networking topologies, Media & Protocols'] },
 
-function toBn(num) {
-  return String(num).replace(/\d/g, d => BN_DIGITS[d]);
-}
+        // Week 5
+        { date: '2027-01-03', dayType: 'College', pcm: ['Chemistry', 'Chem 2nd Ch. 3 (Quantitative Chem): Molarity, Titration & Limiting Reactant'], safety: ['Biology', 'Bio 2nd Ch. 5: Breathing mechanism & Gas transport'] },
+        { date: '2027-01-04', dayType: 'College', pcm: ['Chemistry', 'Chem 2nd Ch. 3: Redox balancing & Iodometry/Permanganometry'], safety: ['Biology', 'Bio 2nd Ch. 11: Mendel\'s 1st & 2nd Law + Ratios'] },
+        { date: '2027-01-05', dayType: 'College', pcm: ['Chemistry', 'Twin Sweep -> Chem 2nd Ch. 4 (Electrochemistry): Faraday\'s 1st & 2nd Laws'], safety: ['Biology', 'Bio 2nd Ch. 11: Sex-linked traits & Blood groups'] },
+        { date: '2027-01-06', dayType: 'College', pcm: ['Chemistry', 'Chem 2nd Ch. 4: Nernst Equation, Cell EMF & Spontaneity'], safety: ['Bangla / Eng', 'Bangla 2nd: Spelling/Pronunciation rules + Report writing'] },
+        { date: '2027-01-07', dayType: 'College', pcm: ['Higher Math', 'HM 1st Ch. 3 (Straight Lines): Slope, Line equations & Perpendicular distance'], safety: ['ICT', 'ICT Ch. 6: Database keys, RDBMS & basic SQL'] },
+        { date: '2027-01-08', dayType: 'Weekend', pcm: ['Higher Math', 'HM 1st Ch. 4 (Circle): Equations, Tangents & Chord math + HM Ch. 3 Board CQs'], safety: ['Bangla / Eng', 'Bangla / Eng: Timed Paragraph & Letter practice'] },
+        { date: '2027-01-09', dayType: 'Weekend', buffer: true, pcm: ['Physics', 'Bonus Twin -> Phy 2nd Ch. 10 (Semiconductor): Diode, Transistor & Logic Gates'], safety: ['Buffer', 'Catch-Up Buffer: Finish any skipped topics from Weeks 1-5'] },
+        { date: '2027-01-10', dayType: 'College', pcm: ['Chemistry', 'Phase 1 Checkpoint: Cross-check finished chapters with college Test Exam suggestion list'], safety: ['Physics', 'Full Timed Test: Write 1 complete 3-hour past board paper'] }
+      ];
 
-function formatTime(sec) {
-  const m = String(Math.floor(sec / 60)).padStart(2, '0');
-  const s = String(sec % 60).padStart(2, '0');
-  return `${toBn(m)}:${toBn(s)}`;
-}
+      /* ========================================================================
+         DATE & FORMAT UTILITIES (Intl.*)
+         ======================================================================== */
+      const dateFmtShort = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      const dateFmtFull = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
+      const numFmt = new Intl.NumberFormat('en-US');
 
-// Application State
-let selectedChapters = new Set(CHAPTERS.map(c => c.id));
-let activeQuestions = [];
-let userAnswers = {};
-let isSubmitted = false;
-let showOnlyMistakes = false;
-let elapsedSeconds = 0;
-let timerInterval = null;
+      function parseIsoDate(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
 
-// Deterministic option shuffle per exam build
-function prepareQuestions(shouldShuffleOrder = false) {
-  let filtered = QUESTIONS.filter(q => selectedChapters.has(q.ch)).map(q => {
-    const indexedOpts = q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans }));
-    // Shuffle options using Fisher-Yates
-    for (let i = indexedOpts.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [indexedOpts[i], indexedOpts[j]] = [indexedOpts[j], indexedOpts[i]];
-    }
-    return {
-      ...q,
-      shuffledOpts: indexedOpts,
-      correctIndex: indexedOpts.findIndex(o => o.isCorrect)
-    };
-  });
+      function toIsoDate(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
 
-  if (shouldShuffleOrder) {
-    for (let i = filtered.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
-    }
-  }
-  activeQuestions = filtered;
-}
+      function addDaysIso(iso, days) {
+        const dt = parseIsoDate(iso);
+        dt.setDate(dt.getDate() + days);
+        return toIsoDate(dt);
+      }
 
-function startTimer() {
-  clearInterval(timerInterval);
-  elapsedSeconds = 0;
-  document.getElementById('stat-timer').textContent = formatTime(0);
-  timerInterval = setInterval(() => {
-    if (!isSubmitted) {
-      elapsedSeconds++;
-      document.getElementById('stat-timer').textContent = formatTime(elapsedSeconds);
-    }
-  }, 1000);
-}
+      function getTodayIso() {
+        return toIsoDate(new Date());
+      }
 
-function renderChapterFilters() {
-  const container = document.getElementById('chapter-filters');
-  container.innerHTML = '';
+      function formatShortDate(iso) {
+        return dateFmtShort.format(parseIsoDate(iso));
+      }
 
-  CHAPTERS.forEach(ch => {
-    const count = QUESTIONS.filter(q => q.ch === ch.id).length;
-    const isPressed = selectedChapters.has(ch.id);
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'tab-pill';
-    btn.setAttribute('aria-pressed', String(isPressed));
-    btn.innerHTML = `<span>${ch.title}</span><span class="count tabular">(${toBn(count)})</span>`;
-    btn.addEventListener('click', () => {
-      if (selectedChapters.has(ch.id)) {
-        if (selectedChapters.size > 1) {
-          selectedChapters.delete(ch.id);
+      function formatFullDate(iso) {
+        return dateFmtFull.format(parseIsoDate(iso));
+      }
+
+      function getDayType(iso) {
+        if (HOLIDAY_DATES.has(iso)) return 'Holiday';
+        const day = parseIsoDate(iso).getDay(); // 5 = Fri, 6 = Sat
+        if (day === 5 || day === 6) return 'Weekend';
+        return 'College';
+      }
+
+      function generateId(prefix) {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      /* ========================================================================
+         STATE MANAGEMENT
+         ======================================================================== */
+      function buildDefaultTasks() {
+        const tasks = [];
+        SEED_DAYS.forEach((d, idx) => {
+          tasks.push({
+            id: `seed_${idx}_pcm`,
+            originalDate: d.date,
+            currentDate: d.date,
+            track: 'pcm',
+            subject: d.pcm[0],
+            title: d.pcm[1],
+            status: 'pending',
+            rescheduledFrom: null,
+            movedToDate: null,
+            linkedCloneId: null,
+            sourceMissedId: null
+          });
+          tasks.push({
+            id: `seed_${idx}_safety`,
+            originalDate: d.date,
+            currentDate: d.date,
+            track: 'safety',
+            subject: d.safety[0],
+            title: d.safety[1],
+            status: 'pending',
+            rescheduledFrom: null,
+            movedToDate: null,
+            linkedCloneId: null,
+            sourceMissedId: null
+          });
+        });
+        return tasks;
+      }
+
+      function defaultActiveDate() {
+        const today = getTodayIso();
+        if (today >= '2026-12-03' && today <= '2027-01-10') return today;
+        return '2026-12-03';
+      }
+
+      function createDefaultState() {
+        return {
+          version: 1,
+          tasks: buildDefaultTasks(),
+          rescheduleMode: 'buffer-first', // 'buffer-first' | 'push-forward'
+          weakSpotNote: '',
+          sleepCutoffIndex: 2, // 11:00 PM
+          pomodoroDate: getTodayIso(),
+          pomodoroCount: 0,
+          pomodoroSound: true
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.tasks)) return createDefaultState();
+          const base = createDefaultState();
+          const merged = { ...base, ...parsed };
+          if (merged.pomodoroDate !== getTodayIso()) {
+            merged.pomodoroDate = getTodayIso();
+            merged.pomodoroCount = 0;
+          }
+          return merged;
+        } catch (err) {
+          return createDefaultState();
         }
-      } else {
-        selectedChapters.add(ch.id);
       }
-      resetExam(false);
-    });
-    container.appendChild(btn);
-  });
-}
 
-function updateProgressUI() {
-  const total = activeQuestions.length;
-  const answered = Object.keys(userAnswers).length;
-  const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      let state = loadState();
+      let activeDate = defaultActiveDate();
+      let filterStatus = 'all';
+      let filterSubject = 'all';
+      let filterSearch = '';
+      let undoSnapshot = null;
+      let toastTimer = null;
 
-  document.getElementById('nav-badge').textContent = `${toBn(total)}টি প্রশ্ন`;
-  document.getElementById('stat-chapters').textContent = `${toBn(selectedChapters.size)}টি`;
-  document.getElementById('stat-progress').textContent = `${toBn(answered)} / ${toBn(total)}`;
-  document.getElementById('bottom-status').textContent = `উত্তর দেওয়া হয়েছে: ${toBn(answered)} / ${toBn(total)}`;
-
-  const fill = document.getElementById('progress-fill');
-  const wrap = document.getElementById('progress-bar-wrap');
-  fill.style.width = `${pct}%`;
-  wrap.setAttribute('aria-valuenow', String(pct));
-}
-
-function renderQuestions() {
-  const list = document.getElementById('question-list');
-  list.innerHTML = '';
-  list.classList.toggle('submitted', isSubmitted);
-
-  activeQuestions.forEach((q, idx) => {
-    const userChoice = userAnswers[q.id];
-    const isCorrect = userChoice === q.correctIndex;
-
-    if (isSubmitted && showOnlyMistakes && isCorrect) {
-      return;
-    }
-
-    const card = document.createElement('article');
-    card.className = 'question-card';
-    if (userChoice !== undefined && !isSubmitted) card.classList.add('answered');
-    if (isSubmitted) {
-      card.classList.add(isCorrect ? 'correct-card' : 'wrong-card');
-    }
-
-    const chapterObj = CHAPTERS.find(c => c.id === q.ch);
-
-    let optionsHTML = '';
-    q.shuffledOpts.forEach((opt, oIdx) => {
-      const checked = userChoice === oIdx;
-      let stateClass = '';
-      if (isSubmitted) {
-        if (oIdx === q.correctIndex) stateClass = 'is-correct';
-        else if (checked && oIdx !== q.correctIndex) stateClass = 'is-wrong';
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('Could not save to localStorage. Storage may be full.', false);
+        }
       }
-      optionsHTML += `
-        <button
-          type="button"
-          class="option-btn ${stateClass}"
-          role="radio"
-          aria-checked="${checked}"
-          data-qid="${q.id}"
-          data-oidx="${oIdx}"
-          ${isSubmitted ? 'disabled' : ''}
-        >
-          <span class="option-key">${OPT_KEYS[oIdx]}</span>
-          <span>${opt.text}</span>
-        </button>
-      `;
-    });
 
-    card.innerHTML = `
-      <div class="q-meta">
-        <span class="tabular">প্রশ্ন ${toBn(idx + 1)}</span>
-        <span class="q-chapter-tag">${chapterObj.title}</span>
-      </div>
-      <div class="q-stem">${q.q}</div>
-      <div class="options-grid" role="radiogroup" aria-label="প্রশ্ন ${toBn(idx + 1)} বিকল্পসমূহ">
-        ${optionsHTML}
-      </div>
-      <div class="q-reference">
-        <strong>মূল নোট:</strong> ${q.note}
-      </div>
-    `;
+      /* ========================================================================
+         TOAST & UNDO
+         ======================================================================== */
+      const toastBox = document.getElementById('toast-box');
+      const toastMsg = document.getElementById('toast-message');
+      const toastUndoBtn = document.getElementById('toast-undo-btn');
 
-    list.appendChild(card);
-  });
+      function showToast(message, allowUndo) {
+        toastMsg.textContent = message;
+        toastUndoBtn.style.display = allowUndo && undoSnapshot ? 'inline-flex' : 'none';
+        toastBox.classList.remove('toast-hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBox.classList.add('toast-hidden');
+        }, 6500);
+      }
 
-  list.querySelectorAll('.option-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (isSubmitted) return;
-      const qid = btn.getAttribute('data-qid');
-      const oidx = Number(btn.getAttribute('data-oidx'));
-      userAnswers[qid] = oidx;
-
-      const parentCard = btn.closest('.question-card');
-      parentCard.classList.add('answered');
-      parentCard.querySelectorAll('.option-btn').forEach((b, i) => {
-        b.setAttribute('aria-checked', String(i === oidx));
+      toastUndoBtn.addEventListener('click', () => {
+        if (!undoSnapshot) return;
+        state = JSON.parse(undoSnapshot);
+        undoSnapshot = null;
+        saveState();
+        renderAll();
+        showToast('Previous state restored.', false);
       });
-      updateProgressUI();
-    });
-  });
-}
 
-function submitExam() {
-  if (isSubmitted) return;
-  isSubmitted = true;
-  clearInterval(timerInterval);
+      /* ========================================================================
+         AUTO-RESCHEDULING ENGINE (BUFFER-FIRST & PUSH-FORWARD)
+         ======================================================================== */
+      function getAllCandidateDates(afterIso) {
+        const dates = [];
+        let cursor = addDaysIso(afterIso, 1);
+        const limit = '2027-01-20';
+        while (cursor <= limit) {
+          dates.push(cursor);
+          cursor = addDaysIso(cursor, 1);
+        }
+        return dates;
+      }
 
-  const total = activeQuestions.length;
-  let correctCount = 0;
-  let wrongCount = 0;
+      function countRescheduledOnDate(iso) {
+        return state.tasks.filter(t => t.currentDate === iso && t.rescheduledFrom && t.status !== 'missed').length;
+      }
 
-  activeQuestions.forEach(q => {
-    const u = userAnswers[q.id];
-    if (u === q.correctIndex) correctCount++;
-    else if (u !== undefined) wrongCount++;
-  });
+      function findBufferFirstTarget(afterIso) {
+        const candidates = getAllCandidateDates(afterIso);
+        const cap = 2;
 
-  const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+        // Priority 1: Designated buffer days
+        for (const d of candidates) {
+          if (BUFFER_DATES.has(d) && countRescheduledOnDate(d) < cap) return d;
+        }
+        // Priority 2: Weekends & Holidays
+        for (const d of candidates) {
+          const type = getDayType(d);
+          if ((type === 'Weekend' || type === 'Holiday') && countRescheduledOnDate(d) < cap) return d;
+        }
+        // Priority 3: Any future day with fewest rescheduled tasks (< cap)
+        const open = candidates
+          .map(d => ({ date: d, count: countRescheduledOnDate(d) }))
+          .filter(x => x.count < cap)
+          .sort((a, b) => a.count - b.count || a.date.localeCompare(b.date));
+        if (open.length > 0) return open[0].date;
 
-  document.getElementById('res-score').textContent = `${toBn(correctCount)} / ${toBn(total)}`;
-  document.getElementById('res-percent').textContent = `${toBn(pct)}%`;
-  document.getElementById('res-cw').textContent = `${toBn(correctCount)} / ${toBn(wrongCount)}`;
-  document.getElementById('res-time').textContent = formatTime(elapsedSeconds);
+        // Fallback: Jan 20
+        return '2027-01-20';
+      }
 
-  const tbody = document.getElementById('breakdown-body');
-  tbody.innerHTML = '';
+      function handleMissTask(taskId) {
+        const task = state.tasks.find(t => t.id === taskId);
+        if (!task || task.status === 'missed') return;
 
-  CHAPTERS.filter(c => selectedChapters.has(c.id)).forEach(ch => {
-    const chQs = activeQuestions.filter(q => q.ch === ch.id);
-    const chAnswered = chQs.filter(q => userAnswers[q.id] !== undefined).length;
-    const chCorrect = chQs.filter(q => userAnswers[q.id] === q.correctIndex).length;
-    const chPct = chQs.length > 0 ? Math.round((chCorrect / chQs.length) * 100) : 0;
+        undoSnapshot = JSON.stringify(state);
 
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${ch.title}</td>
-      <td class="tabular">${toBn(chQs.length)}</td>
-      <td class="tabular">${toBn(chAnswered)}</td>
-      <td class="tabular">${toBn(chCorrect)}</td>
-      <td class="tabular">${toBn(chPct)}%</td>
-    `;
-    tbody.appendChild(tr);
-  });
+        if (state.rescheduleMode === 'buffer-first') {
+          const targetDate = findBufferFirstTarget(task.currentDate);
+          const cloneId = generateId('resched');
 
-  document.getElementById('results-panel').classList.add('visible');
-  document.getElementById('submit-btn').textContent = 'ফলাফল প্রকাশিত হয়েছে';
-  document.getElementById('submit-btn').disabled = true;
+          task.status = 'missed';
+          task.movedToDate = targetDate;
+          task.linkedCloneId = cloneId;
 
-  renderQuestions();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+          state.tasks.push({
+            id: cloneId,
+            originalDate: task.originalDate,
+            currentDate: targetDate,
+            track: task.track,
+            subject: task.subject,
+            title: task.title,
+            status: 'pending',
+            rescheduledFrom: task.currentDate,
+            movedToDate: null,
+            linkedCloneId: null,
+            sourceMissedId: task.id
+          });
 
-function resetExam(shuffleOrder = false) {
-  isSubmitted = false;
-  showOnlyMistakes = false;
-  userAnswers = {};
-  document.getElementById('results-panel').classList.remove('visible');
-  document.getElementById('filter-wrong-btn').textContent = 'শুধু ভুল ও উত্তরহীন দেখুন';
-  const submitBtn = document.getElementById('submit-btn');
-  submitBtn.textContent = 'খাতা জমা দিন ও ফলাফল দেখুন';
-  submitBtn.disabled = false;
+          saveState();
+          renderAll();
+          showToast(`Missed task moved to ${formatShortDate(targetDate)} (Buffer-First).`, true);
+        } else {
+          // Push-Forward: mark current slot missed, cascade this task and subsequent pending tasks on same track by +1 day
+          const track = task.track;
+          const startDate = task.currentDate;
+          const nextDate = addDaysIso(startDate, 1);
 
-  renderChapterFilters();
-  prepareQuestions(shuffleOrder);
-  updateProgressUI();
-  renderQuestions();
-  startTimer();
-}
+          // Collect all pending tasks on this track strictly after startDate, sorted descending so dates shift cleanly
+          const subsequent = state.tasks
+            .filter(t => t.track === track && t.status === 'pending' && t.currentDate > startDate && t.id !== task.id)
+            .sort((a, b) => b.currentDate.localeCompare(a.currentDate));
 
-// Event Listeners
-document.getElementById('select-all-btn').addEventListener('click', () => {
-  selectedChapters = new Set(CHAPTERS.map(c => c.id));
-  resetExam(false);
-});
+          subsequent.forEach(t => {
+            t.currentDate = addDaysIso(t.currentDate, 1);
+          });
 
-document.getElementById('shuffle-btn').addEventListener('click', () => {
-  resetExam(true);
-});
+          const cloneId = generateId('push');
+          task.status = 'missed';
+          task.movedToDate = nextDate;
+          task.linkedCloneId = cloneId;
 
-document.getElementById('reset-btn').addEventListener('click', () => {
-  resetExam(false);
-});
+          state.tasks.push({
+            id: cloneId,
+            originalDate: task.originalDate,
+            currentDate: nextDate,
+            track: task.track,
+            subject: task.subject,
+            title: task.title,
+            status: 'pending',
+            rescheduledFrom: startDate,
+            movedToDate: null,
+            linkedCloneId: null,
+            sourceMissedId: task.id
+          });
 
-document.getElementById('retake-btn').addEventListener('click', () => {
-  resetExam(false);
-});
+          saveState();
+          renderAll();
+          showToast(`Pushed forward to ${formatShortDate(nextDate)} (+1 day cascade).`, true);
+        }
+      }
 
-document.getElementById('submit-btn').addEventListener('click', submitExam);
+      function handleToggleDone(taskId) {
+        const task = state.tasks.find(t => t.id === taskId);
+        if (!task) return;
 
-document.getElementById('filter-wrong-btn').addEventListener('click', (e) => {
-  showOnlyMistakes = !showOnlyMistakes;
-  e.currentTarget.textContent = showOnlyMistakes ? 'সব প্রশ্ন দেখুন' : 'শুধু ভুল ও উত্তরহীন দেখুন';
-  renderQuestions();
-});
+        undoSnapshot = JSON.stringify(state);
 
-// Initialize
-resetExam(false);
-</script>
+        if (task.status === 'done') {
+          task.status = 'pending';
+        } else {
+          // If restoring from missed directly to done, remove linked clone cleanly
+          if (task.status === 'missed' && task.linkedCloneId) {
+            state.tasks = state.tasks.filter(t => t.id !== task.linkedCloneId);
+            task.linkedCloneId = null;
+            task.movedToDate = null;
+          }
+          task.status = 'done';
+        }
+
+        saveState();
+        renderAll();
+      }
+
+      function handleRestoreMissed(taskId) {
+        const task = state.tasks.find(t => t.id === taskId);
+        if (!task || task.status !== 'missed') return;
+
+        undoSnapshot = JSON.stringify(state);
+
+        if (task.linkedCloneId) {
+          state.tasks = state.tasks.filter(t => t.id !== task.linkedCloneId);
+          task.linkedCloneId = null;
+        }
+        task.movedToDate = null;
+        task.status = 'pending';
+
+        saveState();
+        renderAll();
+        showToast(`Restored task to ${formatShortDate(task.currentDate)}.`, true);
+      }
+
+      function handleManualMove(taskId, newDate) {
+        const task = state.tasks.find(t => t.id === taskId);
+        if (!task || !newDate || task.currentDate === newDate) return;
+
+        undoSnapshot = JSON.stringify(state);
+        task.currentDate = newDate;
+
+        // Keep source missed task's movedToDate in sync
+        if (task.sourceMissedId) {
+          const src = state.tasks.find(t => t.id === task.sourceMissedId);
+          if (src) src.movedToDate = newDate;
+        }
+
+        saveState();
+        renderAll();
+        showToast(`Moved catch-up task to ${formatShortDate(newDate)}.`, true);
+      }
+
+      /* ========================================================================
+         COUNTDOWNS (HEADER)
+         ======================================================================== */
+      function updateCountdowns() {
+        const now = new Date();
+        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+        const testDate = parseIsoDate(TEST_EXAM_DATE);
+        const hscDate = parseIsoDate(HSC_EXAM_DATE);
+
+        const daysToTest = Math.max(0, Math.ceil((testDate - todayStart) / 86400000));
+        const daysToHsc = Math.max(0, Math.ceil((hscDate - todayStart) / 86400000));
+
+        document.getElementById('countdown-test').textContent = `${numFmt.format(daysToTest)}d`;
+        document.getElementById('countdown-hsc').textContent = `${numFmt.format(daysToHsc)}d`;
+
+        const sleepCfg = SLEEP_OPTIONS[state.sleepCutoffIndex] || SLEEP_OPTIONS[2];
+        document.getElementById('btn-sleep-toggle').textContent = sleepCfg.label;
+
+        const targetSleep = new Date(now.getFullYear(), now.getMonth(), now.getDate(), sleepCfg.hour, sleepCfg.minute, 0);
+        if (targetSleep <= now) {
+          targetSleep.setDate(targetSleep.getDate() + 1);
+        }
+        const diffMs = targetSleep - now;
+        const hrs = Math.floor(diffMs / 3600000);
+        const mins = Math.floor((diffMs % 3600000) / 60000);
+        document.getElementById('countdown-sleep').textContent = `${hrs}h ${String(mins).padStart(2, '0')}m`;
+      }
+
+      /* ========================================================================
+         POMODORO TIMER (25 / 5 WITH OPTIONAL WEB AUDIO BEEP)
+         ======================================================================== */
+      let pomoMode = 'focus'; // 'focus' | 'break'
+      let pomoSecondsLeft = 25 * 60;
+      let pomoInterval = null;
+
+      function playBeep() {
+        if (!state.pomodoroSound) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 660;
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.35);
+        } catch (err) {
+          // Audio blocked or unsupported
+        }
+      }
+
+      function renderPomodoro() {
+        const mins = Math.floor(pomoSecondsLeft / 60);
+        const secs = pomoSecondsLeft % 60;
+        document.getElementById('pomo-time').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        document.getElementById('pomo-start-pause').textContent = pomoInterval ? 'Pause' : 'Start';
+        document.getElementById('pomo-mode-focus').classList.toggle('is-active', pomoMode === 'focus');
+        document.getElementById('pomo-mode-break').classList.toggle('is-active', pomoMode === 'break');
+        document.getElementById('pomo-completed-label').textContent =
+          `${numFmt.format(state.pomodoroCount)} ${state.pomodoroCount === 1 ? 'session' : 'sessions'} completed today`;
+        const soundBtn = document.getElementById('pomo-sound-toggle');
+        soundBtn.textContent = state.pomodoroSound ? 'Sound: On' : 'Sound: Off';
+        soundBtn.setAttribute('aria-pressed', String(state.pomodoroSound));
+      }
+
+      function stopPomodoro() {
+        if (pomoInterval) {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+        }
+      }
+
+      document.getElementById('pomo-start-pause').addEventListener('click', () => {
+        if (pomoInterval) {
+          stopPomodoro();
+          renderPomodoro();
+          return;
+        }
+        pomoInterval = setInterval(() => {
+          pomoSecondsLeft -= 1;
+          if (pomoSecondsLeft <= 0) {
+            stopPomodoro();
+            playBeep();
+            if (pomoMode === 'focus') {
+              state.pomodoroCount += 1;
+              state.pomodoroDate = getTodayIso();
+              saveState();
+              showToast('Focus session complete. Take a 5-minute break.', false);
+              pomoMode = 'break';
+              pomoSecondsLeft = 5 * 60;
+            } else {
+              showToast('Break finished. Ready for the next focus block.', false);
+              pomoMode = 'focus';
+              pomoSecondsLeft = 25 * 60;
+            }
+          }
+          renderPomodoro();
+        }, 1000);
+        renderPomodoro();
+      });
+
+      document.getElementById('pomo-reset').addEventListener('click', () => {
+        stopPomodoro();
+        pomoSecondsLeft = pomoMode === 'focus' ? 25 * 60 : 5 * 60;
+        renderPomodoro();
+      });
+
+      document.getElementById('pomo-mode-focus').addEventListener('click', () => {
+        stopPomodoro();
+        pomoMode = 'focus';
+        pomoSecondsLeft = 25 * 60;
+        renderPomodoro();
+      });
+
+      document.getElementById('pomo-mode-break').addEventListener('click', () => {
+        stopPomodoro();
+        pomoMode = 'break';
+        pomoSecondsLeft = 5 * 60;
+        renderPomodoro();
+      });
+
+      document.getElementById('pomo-sound-toggle').addEventListener('click', () => {
+        state.pomodoroSound = !state.pomodoroSound;
+        saveState();
+        renderPomodoro();
+      });
+
+      /* ========================================================================
+         RENDER HELPERS
+         ======================================================================== */
+      function createTaskCard(task) {
+        const card = document.createElement('article');
+        card.className = `task-card${task.status === 'done' ? ' is-done' : ''}${task.status === 'missed' ? ' is-missed' : ''}`;
+
+        const top = document.createElement('div');
+        top.className = 'task-top';
+
+        const info = document.createElement('div');
+        info.className = 'task-info';
+
+        const badges = document.createElement('div');
+        badges.className = 'task-badges';
+
+        const dot = document.createElement('span');
+        dot.className = `status-dot ${task.status}`;
+        dot.setAttribute('aria-hidden', 'true');
+        badges.appendChild(dot);
+
+        const trackChip = document.createElement('span');
+        trackChip.className = `chip${task.track === 'pcm' ? ' chip-primary' : ''}`;
+        trackChip.textContent = task.track === 'pcm' ? 'Main PCM' : 'Safety';
+        badges.appendChild(trackChip);
+
+        const subjChip = document.createElement('span');
+        subjChip.className = 'chip';
+        subjChip.textContent = task.subject;
+        badges.appendChild(subjChip);
+
+        if (task.rescheduledFrom) {
+          const reschedChip = document.createElement('span');
+          reschedChip.className = 'chip chip-danger';
+          reschedChip.textContent = `Rescheduled from ${formatShortDate(task.rescheduledFrom)}`;
+          badges.appendChild(reschedChip);
+        }
+
+        const titleEl = document.createElement('p');
+        titleEl.className = 'task-title';
+        titleEl.textContent = task.title;
+
+        info.appendChild(badges);
+        info.appendChild(titleEl);
+
+        if (task.status === 'missed' && task.movedToDate) {
+          const note = document.createElement('p');
+          note.className = 'task-note';
+          note.textContent = `Moved to ${formatShortDate(task.movedToDate)}`;
+          info.appendChild(note);
+        }
+
+        top.appendChild(info);
+        card.appendChild(top);
+
+        // Actions row
+        const actions = document.createElement('div');
+        actions.className = 'task-actions';
+
+        const btnGroup = document.createElement('div');
+        btnGroup.className = 'task-btn-group';
+
+        const doneBtn = document.createElement('button');
+        doneBtn.type = 'button';
+        doneBtn.className = `btn-success${task.status === 'done' ? ' is-active' : ''}`;
+        doneBtn.textContent = task.status === 'done' ? 'Done' : 'Mark Done';
+        doneBtn.addEventListener('click', () => handleToggleDone(task.id));
+        btnGroup.appendChild(doneBtn);
+
+        if (task.status === 'missed') {
+          const restoreBtn = document.createElement('button');
+          restoreBtn.type = 'button';
+          restoreBtn.className = 'btn-secondary btn-sm';
+          restoreBtn.textContent = 'Restore';
+          restoreBtn.addEventListener('click', () => handleRestoreMissed(task.id));
+          btnGroup.appendChild(restoreBtn);
+        } else if (task.status === 'pending') {
+          const missBtn = document.createElement('button');
+          missBtn.type = 'button';
+          missBtn.className = 'btn-danger-outline';
+          missBtn.textContent = 'Miss';
+          missBtn.addEventListener('click', () => handleMissTask(task.id));
+          btnGroup.appendChild(missBtn);
+        }
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'btn-ghost btn-sm';
+        editBtn.textContent = 'Edit';
+        editBtn.addEventListener('click', () => openTaskModal(task));
+        btnGroup.appendChild(editBtn);
+
+        actions.appendChild(btnGroup);
+
+        // Manual date selector for rescheduled tasks
+        if (task.rescheduledFrom && task.status === 'pending') {
+          const moveWrap = document.createElement('div');
+          moveWrap.className = 'manual-move-wrap';
+
+          const moveLabel = document.createElement('label');
+          const selectId = `move_${task.id}`;
+          moveLabel.htmlFor = selectId;
+          moveLabel.textContent = 'Move to';
+
+          const moveSelect = document.createElement('select');
+          moveSelect.id = selectId;
+          const allDates = getAllCandidateDates('2026-12-02');
+          allDates.forEach(iso => {
+            const opt = document.createElement('option');
+            opt.value = iso;
+            opt.textContent = formatShortDate(iso);
+            if (iso === task.currentDate) opt.selected = true;
+            moveSelect.appendChild(opt);
+          });
+          moveSelect.addEventListener('change', (e) => handleManualMove(task.id, e.target.value));
+
+          moveWrap.appendChild(moveLabel);
+          moveWrap.appendChild(moveSelect);
+          actions.appendChild(moveWrap);
+        }
+
+        card.appendChild(actions);
+        return card;
+      }
+
+      function renderActiveDay() {
+        document.getElementById('active-day-subtitle').textContent = formatFullDate(activeDate);
+
+        const chipsWrap = document.getElementById('active-day-chips');
+        chipsWrap.innerHTML = '';
+
+        const typeChip = document.createElement('span');
+        typeChip.className = 'chip';
+        typeChip.textContent = getDayType(activeDate);
+        chipsWrap.appendChild(typeChip);
+
+        if (BUFFER_DATES.has(activeDate)) {
+          const bufChip = document.createElement('span');
+          bufChip.className = 'chip chip-primary';
+          bufChip.textContent = 'Catch-Up Buffer Day';
+          chipsWrap.appendChild(bufChip);
+        }
+
+        const dayTasks = state.tasks.filter(t => t.currentDate === activeDate);
+        const doneCount = dayTasks.filter(t => t.status === 'done').length;
+        const countChip = document.createElement('span');
+        countChip.className = 'chip tabular';
+        countChip.textContent = `${doneCount} / ${dayTasks.length} Done`;
+        chipsWrap.appendChild(countChip);
+
+        const listEl = document.getElementById('active-day-tasks');
+        listEl.innerHTML = '';
+
+        if (dayTasks.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = 'No tasks scheduled for this date. Use Add Task to assign one.';
+          listEl.appendChild(empty);
+          return;
+        }
+
+        // Order: Main PCM first, Safety second, Rescheduled catch-ups after
+        const ordered = [...dayTasks].sort((a, b) => {
+          const aR = a.rescheduledFrom ? 1 : 0;
+          const bR = b.rescheduledFrom ? 1 : 0;
+          if (aR !== bR) return aR - bR;
+          if (a.track !== b.track) return a.track === 'pcm' ? -1 : 1;
+          return 0;
+        });
+
+        ordered.forEach(t => listEl.appendChild(createTaskCard(t)));
+      }
+
+      function renderRescheduleMode() {
+        const isBuffer = state.rescheduleMode === 'buffer-first';
+        document.getElementById('mode-buffer-first').classList.toggle('is-active', isBuffer);
+        document.getElementById('mode-push-forward').classList.toggle('is-active', !isBuffer);
+        document.getElementById('reschedule-mode-desc').textContent = isBuffer
+          ? 'Moves missed tasks to the next designated buffer or weekend slot without shifting your other dates.'
+          : 'Moves the missed task to tomorrow and shifts subsequent pending tasks on the same track forward by 1 day.';
+      }
+
+      function renderProgress() {
+        // Count active tasks (exclude missed originals that have a rescheduled clone so totals stay accurate)
+        const activeTasks = state.tasks.filter(t => t.status !== 'missed');
+        const doneTasks = activeTasks.filter(t => t.status === 'done');
+        const total = activeTasks.length;
+        const done = doneTasks.length;
+        const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+        document.getElementById('overall-progress-label').textContent =
+          `${numFmt.format(done)} / ${numFmt.format(total)} (${pct}%)`;
+        const bar = document.getElementById('overall-progress-bar');
+        bar.style.width = `${pct}%`;
+        bar.classList.toggle('is-complete', pct === 100 && total > 0);
+
+        const grid = document.getElementById('subject-breakdown');
+        grid.innerHTML = '';
+
+        TRACKED_SUBJECTS.forEach(subj => {
+          const subjTasks = activeTasks.filter(t => t.subject === subj);
+          const subjDone = subjTasks.filter(t => t.status === 'done').length;
+          const subjTotal = subjTasks.length;
+          const subjPct = subjTotal === 0 ? 0 : Math.round((subjDone / subjTotal) * 100);
+
+          const row = document.createElement('div');
+          row.className = 'subject-row';
+
+          const head = document.createElement('div');
+          head.className = 'subject-row-head';
+          const nameSpan = document.createElement('span');
+          nameSpan.textContent = subj;
+          const statSpan = document.createElement('span');
+          statSpan.className = 'tabular';
+          statSpan.textContent = `${subjDone} / ${subjTotal}`;
+          head.appendChild(nameSpan);
+          head.appendChild(statSpan);
+
+          const track = document.createElement('div');
+          track.className = 'subject-track';
+          const fill = document.createElement('div');
+          fill.className = 'subject-fill';
+          fill.style.width = `${subjPct}%`;
+          track.appendChild(fill);
+
+          row.appendChild(head);
+          row.appendChild(track);
+          grid.appendChild(row);
+        });
+      }
+
+      function renderProgressLine() {
+        const doneTasks = state.tasks
+          .filter(t => t.status === 'done')
+          .sort((a, b) => b.currentDate.localeCompare(a.currentDate))
+          .slice(0, 3);
+
+        const doneText = doneTasks.length > 0
+          ? doneTasks.map(t => `${t.subject}: ${t.title.split(':')[0]}`).join('; ')
+          : 'None yet';
+
+        const missedTasks = state.tasks.filter(t => t.status === 'missed');
+        const autoWeak = missedTasks.length > 0
+          ? missedTasks.slice(-2).map(t => t.title.split(':')[0]).join(', ')
+          : 'None';
+
+        const weakText = state.weakSpotNote.trim() ? state.weakSpotNote.trim() : autoWeak;
+
+        const nextPcm = state.tasks
+          .filter(t => t.track === 'pcm' && t.status === 'pending')
+          .sort((a, b) => a.currentDate.localeCompare(b.currentDate))[0];
+
+        const nextText = nextPcm
+          ? `${nextPcm.title} (${formatShortDate(nextPcm.currentDate)})`
+          : 'All PCM tasks completed';
+
+        const line = `Done: ${doneText}. Weak: ${weakText}. Next: ${nextText}.`;
+        document.getElementById('progress-line-code').textContent = line;
+      }
+
+      function renderSchedule() {
+        const catchUpCount = state.tasks.filter(t => t.rescheduledFrom && t.status === 'pending').length;
+        const catchUpBtn = document.getElementById('btn-catchup-queue');
+        if (catchUpCount > 0) {
+          catchUpBtn.style.display = 'inline-flex';
+          catchUpBtn.textContent = `Catch-Up Queue (${catchUpCount})`;
+        } else {
+          catchUpBtn.style.display = 'none';
+          if (filterStatus === 'catchup') {
+            filterStatus = 'all';
+            syncFilterTabs();
+          }
+        }
+
+        const container = document.getElementById('schedule-container');
+        container.innerHTML = '';
+
+        const query = filterSearch.trim().toLowerCase();
+        const filteredTasks = state.tasks.filter(t => {
+          if (filterStatus === 'pending' && t.status !== 'pending') return false;
+          if (filterStatus === 'done' && t.status !== 'done') return false;
+          if (filterStatus === 'missed' && !(t.status === 'missed' || t.rescheduledFrom)) return false;
+          if (filterStatus === 'catchup' && !(t.rescheduledFrom && t.status === 'pending')) return false;
+          if (filterSubject !== 'all' && t.subject !== filterSubject) return false;
+          if (query && !(`${t.title} ${t.subject} ${t.currentDate}`.toLowerCase().includes(query))) return false;
+          return true;
+        });
+
+        if (filteredTasks.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = 'No tasks match your current filters.';
+          container.appendChild(empty);
+          return;
+        }
+
+        // Group by date
+        const byDate = new Map();
+        filteredTasks.forEach(t => {
+          if (!byDate.has(t.currentDate)) byDate.set(t.currentDate, []);
+          byDate.get(t.currentDate).push(t);
+        });
+
+        const allDatesSorted = Array.from(byDate.keys()).sort();
+
+        // Build Week groups + optional Extended Catch-Up Week (Jan 11+)
+        const groups = WEEKS.map(w => ({
+          title: w.title,
+          dates: allDatesSorted.filter(d => d >= w.start && d <= w.end)
+        }));
+
+        const overflowDates = allDatesSorted.filter(d => d > '2027-01-10' || d < '2026-12-03');
+        if (overflowDates.length > 0) {
+          groups.push({
+            title: 'Extended Catch-Up & Custom Dates',
+            dates: overflowDates
+          });
+        }
+
+        groups.forEach(g => {
+          if (g.dates.length === 0) return;
+
+          const sec = document.createElement('section');
+          sec.className = 'week-section';
+
+          const wTasks = g.dates.flatMap(d => byDate.get(d)).filter(t => t.status !== 'missed');
+          const wDone = wTasks.filter(t => t.status === 'done').length;
+
+          const header = document.createElement('div');
+          header.className = 'week-header';
+          const h3 = document.createElement('h3');
+          h3.className = 'week-title';
+          h3.textContent = g.title;
+          const stats = document.createElement('span');
+          stats.className = 'week-stats tabular';
+          stats.textContent = `${wDone} / ${wTasks.length} completed`;
+          header.appendChild(h3);
+          header.appendChild(stats);
+          sec.appendChild(header);
+
+          const rowsWrap = document.createElement('div');
+          rowsWrap.className = 'day-rows';
+
+          g.dates.forEach(iso => {
+            const row = document.createElement('div');
+            row.className = `day-row${iso === activeDate ? ' is-active-day' : ''}`;
+
+            const dateCol = document.createElement('div');
+            dateCol.className = 'day-row-date';
+
+            const dateBtn = document.createElement('button');
+            dateBtn.type = 'button';
+            dateBtn.className = 'day-date-btn tabular';
+            dateBtn.textContent = formatShortDate(iso);
+            dateBtn.addEventListener('click', () => {
+              activeDate = iso;
+              renderAll();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            dateCol.appendChild(dateBtn);
+
+            const chipWrap = document.createElement('div');
+            chipWrap.className = 'day-meta-row';
+            const typeChip = document.createElement('span');
+            typeChip.className = 'chip';
+            typeChip.textContent = getDayType(iso);
+            chipWrap.appendChild(typeChip);
+
+            if (BUFFER_DATES.has(iso)) {
+              const bChip = document.createElement('span');
+              bChip.className = 'chip chip-primary';
+              bChip.textContent = 'Buffer';
+              chipWrap.appendChild(bChip);
+            }
+            dateCol.appendChild(chipWrap);
+
+            const tasksCol = document.createElement('div');
+            tasksCol.className = 'day-row-tasks';
+            const dayTasks = byDate.get(iso).sort((a, b) => {
+              const aR = a.rescheduledFrom ? 1 : 0;
+              const bR = b.rescheduledFrom ? 1 : 0;
+              if (aR !== bR) return aR - bR;
+              return a.track === 'pcm' ? -1 : 1;
+            });
+            dayTasks.forEach(t => tasksCol.appendChild(createTaskCard(t)));
+
+            row.appendChild(dateCol);
+            row.appendChild(tasksCol);
+            rowsWrap.appendChild(row);
+          });
+
+          sec.appendChild(rowsWrap);
+          container.appendChild(sec);
+        });
+      }
+
+      function syncFilterTabs() {
+        document.querySelectorAll('.filter-tab').forEach(btn => {
+          const active = btn.dataset.filter === filterStatus;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+      }
+
+      function renderAll() {
+        updateCountdowns();
+        renderActiveDay();
+        renderPomodoro();
+        renderRescheduleMode();
+        renderProgress();
+        renderProgressLine();
+        renderSchedule();
+      }
+
+      /* ========================================================================
+         EVENT LISTENERS — NAVIGATION, FILTERS, COPY, SLEEP
+         ======================================================================== */
+      document.getElementById('btn-prev-day').addEventListener('click', () => {
+        activeDate = addDaysIso(activeDate, -1);
+        renderAll();
+      });
+
+      document.getElementById('btn-next-day').addEventListener('click', () => {
+        activeDate = addDaysIso(activeDate, 1);
+        renderAll();
+      });
+
+      document.getElementById('btn-jump-today').addEventListener('click', () => {
+        activeDate = defaultActiveDate();
+        renderAll();
+      });
+
+      document.getElementById('btn-sleep-toggle').addEventListener('click', () => {
+        state.sleepCutoffIndex = (state.sleepCutoffIndex + 1) % SLEEP_OPTIONS.length;
+        saveState();
+        updateCountdowns();
+      });
+
+      document.getElementById('mode-buffer-first').addEventListener('click', () => {
+        state.rescheduleMode = 'buffer-first';
+        saveState();
+        renderRescheduleMode();
+      });
+
+      document.getElementById('mode-push-forward').addEventListener('click', () => {
+        state.rescheduleMode = 'push-forward';
+        saveState();
+        renderRescheduleMode();
+      });
+
+      const weakInput = document.getElementById('weak-spot-input');
+      weakInput.value = state.weakSpotNote || '';
+      weakInput.addEventListener('input', (e) => {
+        state.weakSpotNote = e.target.value;
+        saveState();
+        renderProgressLine();
+      });
+
+      document.getElementById('btn-copy-progress').addEventListener('click', () => {
+        const text = document.getElementById('progress-line-code').textContent;
+        const copyFallback = () => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Progress Line copied to clipboard.', false);
+          } catch (err) {
+            showToast('Copy failed. Select the code block manually.', false);
+          }
+          document.body.removeChild(ta);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast('Progress Line copied to clipboard.', false))
+            .catch(copyFallback);
+        } else {
+          copyFallback();
+        }
+      });
+
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterStatus = btn.dataset.filter;
+          syncFilterTabs();
+          renderSchedule();
+        });
+      });
+
+      document.getElementById('filter-subject').addEventListener('change', (e) => {
+        filterSubject = e.target.value;
+        renderSchedule();
+      });
+
+      document.getElementById('filter-search').addEventListener('input', (e) => {
+        filterSearch = e.target.value;
+        renderSchedule();
+      });
+
+      /* ========================================================================
+         MODALS: ADD / EDIT TASK & RESET CONFIRMATION
+         ======================================================================== */
+      const taskModal = document.getElementById('task-modal');
+      const taskForm = document.getElementById('task-form');
+      const taskError = document.getElementById('task-form-error');
+
+      function openTaskModal(existingTask) {
+        taskError.textContent = '';
+        if (existingTask) {
+          document.getElementById('task-modal-title').textContent = 'Edit Task';
+          document.getElementById('task-edit-id').value = existingTask.id;
+          document.getElementById('task-date').value = existingTask.currentDate;
+          document.getElementById('task-track').value = existingTask.track;
+          document.getElementById('task-subject').value = existingTask.subject;
+          document.getElementById('task-title-input').value = existingTask.title;
+        } else {
+          document.getElementById('task-modal-title').textContent = 'Add Task';
+          document.getElementById('task-edit-id').value = '';
+          document.getElementById('task-date').value = activeDate;
+          document.getElementById('task-track').value = 'pcm';
+          document.getElementById('task-subject').value = 'Physics';
+          document.getElementById('task-title-input').value = '';
+        }
+        taskModal.classList.add('is-open');
+        document.getElementById('task-title-input').focus();
+      }
+
+      function closeTaskModal() {
+        taskModal.classList.remove('is-open');
+      }
+
+      document.getElementById('btn-open-add').addEventListener('click', () => openTaskModal(null));
+      document.getElementById('btn-close-task-modal').addEventListener('click', closeTaskModal);
+      document.getElementById('btn-cancel-task-modal').addEventListener('click', closeTaskModal);
+
+      taskForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('task-edit-id').value;
+        const dateVal = document.getElementById('task-date').value;
+        const trackVal = document.getElementById('task-track').value;
+        const subjVal = document.getElementById('task-subject').value;
+        const titleVal = document.getElementById('task-title-input').value.trim();
+
+        if (!dateVal) {
+          taskError.textContent = 'Select a valid date.';
+          return;
+        }
+        if (!titleVal) {
+          taskError.textContent = 'Enter a chapter or topic description.';
+          return;
+        }
+
+        undoSnapshot = JSON.stringify(state);
+
+        if (editId) {
+          const target = state.tasks.find(t => t.id === editId);
+          if (target) {
+            target.currentDate = dateVal;
+            target.track = trackVal;
+            target.subject = subjVal;
+            target.title = titleVal;
+          }
+          showToast('Task updated.', true);
+        } else {
+          state.tasks.push({
+            id: generateId('custom'),
+            originalDate: dateVal,
+            currentDate: dateVal,
+            track: trackVal,
+            subject: subjVal,
+            title: titleVal,
+            status: 'pending',
+            rescheduledFrom: null,
+            movedToDate: null,
+            linkedCloneId: null,
+            sourceMissedId: null
+          });
+          showToast(`Task added to ${formatShortDate(dateVal)}.`, true);
+        }
+
+        saveState();
+        closeTaskModal();
+        renderAll();
+      });
+
+      // Reset Modal
+      const resetModal = document.getElementById('reset-modal');
+      function openResetModal() { resetModal.classList.add('is-open'); }
+      function closeResetModal() { resetModal.classList.remove('is-open'); }
+
+      document.getElementById('btn-open-reset').addEventListener('click', openResetModal);
+      document.getElementById('btn-close-reset-modal').addEventListener('click', closeResetModal);
+      document.getElementById('btn-cancel-reset').addEventListener('click', closeResetModal);
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        undoSnapshot = JSON.stringify(state);
+        state = createDefaultState();
+        weakInput.value = '';
+        saveState();
+        closeResetModal();
+        renderAll();
+        showToast('Study plan reset to default 39-day schedule.', true);
+      });
+
+      // Close modals on Escape or backdrop click
+      [taskModal, resetModal].forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.remove('is-open');
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeTaskModal();
+          closeResetModal();
+        }
+      });
+
+      /* ========================================================================
+         EXPORT & IMPORT JSON
+         ======================================================================== */
+      document.getElementById('btn-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `hsc-2027-tracker-${getTodayIso()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('JSON backup exported.', false);
+      });
+
+      const importInput = document.getElementById('import-file-input');
+      document.getElementById('btn-import').addEventListener('click', () => {
+        importInput.value = '';
+        importInput.click();
+      });
+
+      importInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || !Array.isArray(parsed.tasks)) {
+              showToast('Invalid backup file: missing tasks array.', false);
+              return;
+            }
+            undoSnapshot = JSON.stringify(state);
+            state = { ...createDefaultState(), ...parsed };
+            weakInput.value = state.weakSpotNote || '';
+            saveState();
+            renderAll();
+            showToast('Backup imported successfully.', true);
+          } catch (err) {
+            showToast('Could not parse JSON file. Check file format.', false);
+          }
+        };
+        reader.readAsText(file);
+      });
+
+    
+      renderAll();
+      setInterval(updateCountdowns, 30000);
+    })();
+  </script>
 </body>
 </html>
