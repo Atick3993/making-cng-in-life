@@ -1,63 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#010102">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#010102" />
   <title>HSC 2027 Study Tracker</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    /* ==========================================================================
-       DESIGN TOKENS — LINEAR DARK OPERATE SYSTEM
-       ========================================================================== */
     :root {
-      color-scheme: dark;
       --canvas: #010102;
       --surface-1: #0f1011;
       --surface-2: #141516;
       --surface-3: #18191a;
       --surface-4: #191a1b;
-
       --hairline: #23252a;
       --hairline-strong: #34343a;
       --hairline-tertiary: #3e3e44;
-
       --ink: #f7f8f8;
       --ink-muted: #d0d6e0;
       --ink-subtle: #8a8f98;
       --ink-tertiary: #62666d;
-
       --primary: #5e6ad2;
       --primary-hover: #828fff;
       --primary-focus: #5e69d1;
       --on-primary: #ffffff;
-
       --success: #27a644;
-      --danger: #c13515;
-
+      --warn: #d9822b;
+      --danger: #e5484d;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-      --radius-xs: 4px;
-      --radius-sm: 6px;
-      --radius-md: 8px;
-      --radius-lg: 12px;
-      --radius-pill: 9999px;
-
-      --space-1: 4px;
-      --space-2: 8px;
-      --space-3: 12px;
-      --space-4: 16px;
-      --space-5: 20px;
-      --space-6: 24px;
-      --space-8: 32px;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --r-xs: 4px;
+      --r-sm: 6px;
+      --r-md: 8px;
+      --r-lg: 12px;
+      --r-pill: 9999px;
     }
 
-    /* ==========================================================================
-       RESET & BASE
-       ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
     }
@@ -80,230 +61,131 @@
 
     body {
       margin: 0;
-      min-height: 100vh;
       background-color: var(--canvas);
       color: var(--ink);
+      min-height: 100vh;
       overflow-x: hidden;
     }
 
-    h1, h2, h3, h4 {
-      margin: 0;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      text-wrap: balance;
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 8px 14px;
+      border-radius: var(--r-md);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary-focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: var(--r-md);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+      padding: 8px 14px;
+      min-height: 36px;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-1);
+      color: var(--ink);
+      border-color: var(--hairline);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-2);
+      border-color: var(--hairline-strong);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--ink-subtle);
+      border-color: transparent;
+      padding: 6px 10px;
+      min-height: 32px;
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--surface-2);
       color: var(--ink);
     }
 
-    p {
-      margin: 0;
+    .btn-danger {
+      background-color: var(--surface-1);
+      color: var(--danger);
+      border-color: var(--hairline);
+    }
+
+    .btn-danger:hover {
+      background-color: var(--surface-2);
+      border-color: var(--danger);
     }
 
     .tabular {
       font-variant-numeric: tabular-nums;
     }
 
-    /* Skip Link */
-    .skip-link {
-      position: absolute;
-      top: -48px;
-      left: var(--space-4);
-      z-index: 1000;
-      background-color: var(--primary);
-      color: var(--on-primary);
-      padding: var(--space-2) var(--space-4);
-      border-radius: var(--radius-md);
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: top 120ms ease;
-    }
-
-    .skip-link:focus-visible {
-      top: var(--space-2);
-      outline: 2px solid var(--primary-focus);
-      outline-offset: 2px;
-    }
-
-    /* Global Focus Visible */
-    :focus-visible {
-      outline: 2px solid var(--primary-focus);
-      outline-offset: 2px;
-    }
-
-    /* ==========================================================================
-       BUTTONS & INPUTS
-       ========================================================================== */
-    button {
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1.2;
-      cursor: pointer;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-      border-radius: var(--radius-md);
-      border: 1px solid transparent;
-      padding: 8px 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background-color: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background-color: var(--primary-hover);
-      border-color: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background-color: var(--surface-2);
-      color: var(--ink);
-      border-color: var(--hairline);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background-color: var(--surface-3);
-      border-color: var(--hairline-strong);
-    }
-
-    .btn-ghost {
-      background-color: transparent;
-      color: var(--ink-muted);
-      border-color: transparent;
-      padding: 6px 10px;
-    }
-
-    .btn-ghost:hover:not(:disabled) {
-      background-color: var(--surface-2);
-      color: var(--ink);
-    }
-
-    .btn-success {
-      background-color: var(--surface-2);
-      color: var(--ink-muted);
-      border-color: var(--hairline);
-      padding: 6px 12px;
-      font-size: 13px;
-    }
-
-    .btn-success:hover:not(:disabled) {
-      border-color: var(--success);
-      color: var(--ink);
-    }
-
-    .btn-success.is-active {
-      background-color: var(--success);
-      border-color: var(--success);
-      color: var(--on-primary);
-    }
-
-    .btn-danger-outline {
-      background-color: var(--surface-2);
-      color: var(--ink-muted);
-      border-color: var(--hairline);
-      padding: 6px 12px;
-      font-size: 13px;
-    }
-
-    .btn-danger-outline:hover:not(:disabled) {
-      border-color: var(--danger);
-      color: var(--ink);
-    }
-
-    .btn-danger-solid {
-      background-color: var(--danger);
-      color: var(--on-primary);
-      border-color: var(--danger);
-    }
-
-    .btn-danger-solid:hover:not(:disabled) {
-      opacity: 0.9;
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 13px;
-    }
-
-    .btn-icon {
-      padding: 6px 8px;
-      min-width: 32px;
-      min-height: 32px;
-    }
-
-    input[type="text"],
-    input[type="search"],
-    input[type="date"],
-    select,
-    textarea {
-      font-family: var(--font-sans);
-      font-size: 14px;
-      color: var(--ink);
-      background-color: var(--surface-2);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-md);
-      padding: 8px 12px;
-      line-height: 1.4;
-      transition: border-color 140ms ease, background-color 140ms ease;
-    }
-
-    select {
-      background-color: #141516;
-      color: #f7f8f8;
-    }
-
-    input:hover,
-    select:hover,
-    textarea:hover {
-      border-color: var(--hairline-strong);
-    }
-
-    input::placeholder,
-    textarea::placeholder {
-      color: var(--ink-tertiary);
-    }
-
-    label {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-muted);
-    }
-
-    /* ==========================================================================
-       HEADER (56PX STICKY WORKSPACE BAR)
-       ========================================================================== */
-    .workspace-header {
+    /* Top Bar */
+    .top-bar {
       position: sticky;
       top: 0;
       z-index: 40;
-      min-height: 56px;
       background-color: var(--canvas);
       border-bottom: 1px solid var(--hairline);
-      padding: var(--space-2) var(--space-4);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-4);
-      flex-wrap: wrap;
     }
 
-    .header-brand {
+    .top-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-group {
       display: flex;
       align-items: center;
-      gap: var(--space-3);
-      min-width: 0;
+      gap: 12px;
     }
 
     .brand-mark {
@@ -314,700 +196,631 @@
       flex-shrink: 0;
     }
 
-    .brand-title {
-      font-size: 15px;
+    .app-title {
+      margin: 0;
+      font-size: 18px;
       font-weight: 600;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
+      letter-spacing: -0.3px;
+      color: var(--ink);
     }
 
-    .header-metrics {
-      display: flex;
-      align-items: center;
-      gap: var(--space-4);
-      flex-wrap: wrap;
-    }
-
-    .metric-item {
-      display: flex;
+    .phase-pill {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 13px;
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      background-color: var(--surface-2);
+      border: 1px solid var(--hairline);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .countdown-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .stat-chip {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 6px 12px;
+      background-color: var(--surface-1);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+    }
+
+    .stat-label {
+      font-size: 12px;
       color: var(--ink-subtle);
     }
 
-    .metric-value {
-      color: var(--ink);
+    .stat-val {
+      font-size: 14px;
       font-weight: 600;
+      color: var(--ink);
     }
 
-    .metric-sub {
-      font-size: 12px;
+    .stat-sub {
+      font-size: 11px;
       color: var(--ink-tertiary);
     }
 
-    .metric-sleep-btn {
-      background-color: var(--surface-1);
-      border: 1px solid var(--hairline);
-      color: var(--ink-muted);
-      padding: 4px 8px;
-      font-size: 12px;
-      border-radius: var(--radius-sm);
-    }
-
-    .metric-sleep-btn:hover {
-      border-color: var(--hairline-strong);
+    .sleep-select {
+      background-color: var(--surface-2);
       color: var(--ink);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-xs);
+      font-size: 12px;
+      padding: 2px 6px;
     }
 
-    .header-actions {
+    .top-actions {
       display: flex;
-      align-items: center;
-      gap: var(--space-2);
       flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    /* ==========================================================================
-       MAIN CONTAINER & LAYOUT
-       ========================================================================== */
-    .app-container {
+    /* Main Layout */
+    .container {
       max-width: 1280px;
       margin: 0 auto;
-      padding: var(--space-6) var(--space-4) var(--space-8);
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: var(--space-6);
+      gap: 24px;
     }
 
-    .operational-grid {
+    .dashboard-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: var(--space-4);
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
       align-items: start;
+    }
+
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
     .panel {
       background-color: var(--surface-1);
       border: 1px solid var(--hairline);
-      border-radius: var(--radius-lg);
-      padding: var(--space-5);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-      min-width: 0;
+      border-radius: var(--r-lg);
+      padding: 20px;
     }
 
     .panel-header {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: var(--space-3);
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
     .panel-title {
-      font-size: 18px;
+      margin: 0;
+      font-size: 16px;
       font-weight: 600;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.2px;
+      color: var(--ink);
     }
 
-    .panel-subtitle {
+    .panel-meta {
       font-size: 13px;
       color: var(--ink-subtle);
-      margin-top: 2px;
+      margin: 0;
     }
 
-    .right-stack {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-      min-width: 0;
-    }
-
-    /* ==========================================================================
-       ACTIVE DAY FOCUS
-       ========================================================================== */
+    /* Active Day Focus */
     .day-nav {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      flex-wrap: wrap;
-    }
-
-    .day-meta-row {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      flex-wrap: wrap;
-    }
-
-    .chip {
       display: inline-flex;
       align-items: center;
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      font-size: 12px;
-      font-weight: 500;
+      gap: 4px;
       background-color: var(--surface-2);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      padding: 2px;
+    }
+
+    .day-nav button {
+      min-height: 28px;
+      padding: 4px 10px;
+      font-size: 12px;
+      background: transparent;
       color: var(--ink-muted);
-      border: 1px solid var(--hairline);
-      white-space: nowrap;
     }
 
-    .chip-primary {
-      border-color: var(--primary);
+    .day-nav button:hover {
+      background-color: var(--surface-3);
       color: var(--ink);
     }
 
-    .chip-success {
-      border-color: var(--success);
+    .active-date-heading {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      margin: 0 0 4px 0;
       color: var(--ink);
     }
 
-    .chip-danger {
-      border-color: var(--danger);
-      color: var(--ink);
-    }
-
-    .task-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-    }
-
-    .task-card {
-      background-color: var(--surface-2);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-md);
-      padding: var(--space-4);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-      transition: border-color 140ms ease, background-color 140ms ease;
-    }
-
-    .task-card:hover {
-      border-color: var(--hairline-strong);
-    }
-
-    .task-card.is-done {
-      background-color: var(--surface-1);
-      border-color: var(--hairline);
-    }
-
-    .task-card.is-done .task-title {
+    .active-schedule-note {
+      font-size: 13px;
       color: var(--ink-subtle);
-      text-decoration: line-through;
+      margin: 0 0 16px 0;
     }
 
-    .task-card.is-missed {
-      background-color: var(--surface-1);
-      border-color: var(--danger);
-    }
-
-    .task-top {
+    /* Focus Timer */
+    .timer-row {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: var(--space-3);
-    }
-
-    .task-info {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .task-badges {
-      display: flex;
-      align-items: center;
-      gap: 6px;
       flex-wrap: wrap;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: var(--radius-pill);
-      background-color: var(--ink-tertiary);
-      flex-shrink: 0;
-    }
-
-    .status-dot.done {
-      background-color: var(--success);
-    }
-
-    .status-dot.missed {
-      background-color: var(--danger);
-    }
-
-    .status-dot.pending {
-      background-color: var(--primary);
-    }
-
-    .task-title {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1.45;
-      overflow-wrap: break-word;
-    }
-
-    .task-note {
-      font-size: 12px;
-      color: var(--ink-subtle);
-    }
-
-    .task-actions {
-      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-2);
-      flex-wrap: wrap;
-      padding-top: var(--space-2);
-      border-top: 1px solid var(--hairline);
+      gap: 16px;
     }
 
-    .task-btn-group {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      flex-wrap: wrap;
-    }
-
-    .manual-move-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .manual-move-wrap label {
-      font-size: 12px;
-      color: var(--ink-subtle);
-    }
-
-    .manual-move-wrap select {
-      padding: 4px 8px;
-      font-size: 12px;
-      border-radius: var(--radius-sm);
-    }
-
-    /* ==========================================================================
-       POMODORO & RESCHEDULE MODE & SUBJECT BREAKDOWN
-       ========================================================================== */
-    .pomo-display {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: var(--space-3);
-      flex-wrap: wrap;
-    }
-
-    .pomo-time {
+    .timer-display {
       font-size: 40px;
       font-weight: 600;
-      letter-spacing: -0.03em;
+      letter-spacing: -1px;
       line-height: 1.1;
       color: var(--ink);
     }
 
-    .pomo-controls {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      flex-wrap: wrap;
-    }
-
-    .segmented {
+    .mode-pills {
       display: inline-flex;
-      background-color: var(--surface-2);
+      background-color: var(--canvas);
       border: 1px solid var(--hairline);
-      border-radius: var(--radius-md);
-      padding: 2px;
+      border-radius: var(--r-pill);
+      padding: 3px;
       gap: 2px;
     }
 
-    .segmented button {
-      background-color: transparent;
+    .mode-pill {
+      border-radius: var(--r-pill);
+      padding: 5px 12px;
+      min-height: 28px;
+      font-size: 12px;
+      font-weight: 500;
+      background: transparent;
       color: var(--ink-subtle);
-      border: none;
-      padding: 6px 12px;
-      font-size: 13px;
-      border-radius: var(--radius-sm);
     }
 
-    .segmented button.is-active {
-      background-color: var(--surface-4);
+    .mode-pill[aria-pressed="true"] {
+      background-color: var(--surface-2);
       color: var(--ink);
     }
 
-    .mode-desc {
-      font-size: 13px;
-      color: var(--ink-subtle);
-      line-height: 1.45;
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* Progress Bar */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
     }
 
     .progress-track {
       width: 100%;
       height: 8px;
       background-color: var(--surface-3);
-      border-radius: var(--radius-pill);
+      border-radius: var(--r-pill);
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
       background-color: var(--primary);
-      transition: width 200ms ease;
+      border-radius: var(--r-pill);
+      width: 0%;
+      transition: width 220ms ease;
     }
 
-    .progress-fill.is-complete {
-      background-color: var(--success);
-    }
-
-    .subject-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-3);
-    }
-
-    .subject-row {
+    .subject-breakdown {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .subject-row-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-
-    .subject-track {
-      width: 100%;
-      height: 5px;
-      background-color: var(--surface-3);
-      border-radius: var(--radius-pill);
-      overflow: hidden;
-    }
-
-    .subject-fill {
-      height: 100%;
-      background-color: var(--success);
-      transition: width 200ms ease;
-    }
-
-    /* ==========================================================================
-       PROGRESS LINE PANEL
-       ========================================================================== */
-    .progress-line-controls {
-      display: flex;
-      align-items: flex-end;
-      gap: var(--space-3);
       flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
     }
 
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .code-block {
+    .mini-stat {
+      font-size: 12px;
+      color: var(--ink-subtle);
       background-color: var(--surface-2);
       border: 1px solid var(--hairline);
-      border-radius: var(--radius-md);
-      padding: var(--space-3) var(--space-4);
-      overflow-x: auto;
+      border-radius: var(--r-xs);
+      padding: 3px 8px;
     }
 
-    .code-block code {
+    /* Tutor Progress Line */
+    .progress-code-box {
+      margin: 12px 0;
+      padding: 10px 12px;
+      background-color: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
       font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--ink-muted);
+      font-size: 12px;
       line-height: 1.5;
+      color: var(--ink-muted);
+      overflow-x: auto;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    /* ==========================================================================
-       FILTER BAR & 39-DAY SCHEDULE
-       ========================================================================== */
+    .weak-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Inputs & Filters */
+    .field-input, .field-select {
+      background-color: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      font-size: 14px;
+      padding: 8px 12px;
+      min-height: 38px;
+      width: 100%;
+    }
+
+    .field-input::placeholder {
+      color: var(--ink-tertiary);
+    }
+
     .filter-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-3);
-      flex-wrap: wrap;
-      background-color: var(--surface-1);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-lg);
-      padding: var(--space-3) var(--space-4);
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hairline);
     }
 
     .filter-tabs {
       display: flex;
-      align-items: center;
-      gap: 6px;
       flex-wrap: wrap;
+      gap: 6px;
     }
 
     .filter-tab {
-      background-color: transparent;
+      background-color: var(--surface-1);
       color: var(--ink-subtle);
-      border: 1px solid transparent;
-      border-radius: var(--radius-pill);
-      padding: 6px 14px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-pill);
+      padding: 6px 12px;
+      min-height: 32px;
       font-size: 13px;
     }
 
-    .filter-tab:hover {
-      color: var(--ink);
-      background-color: var(--surface-2);
-    }
-
-    .filter-tab.is-active {
+    .filter-tab[aria-pressed="true"] {
       background-color: var(--surface-3);
       color: var(--ink);
       border-color: var(--hairline-strong);
     }
 
-    .filter-inputs {
+    .filter-controls {
       display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       align-items: center;
-      gap: var(--space-2);
-      flex-wrap: wrap;
-      flex: 1;
-      justify-content: flex-end;
-      min-width: 240px;
     }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+    .filter-controls .field-select {
+      width: auto;
+      min-width: 160px;
     }
 
-    .week-section {
+    .filter-controls .field-input {
+      width: auto;
+      min-width: 220px;
+    }
+
+    /* Task Cards & Schedule */
+    .schedule-list {
       display: flex;
       flex-direction: column;
-      gap: var(--space-3);
+      gap: 16px;
     }
 
-    .week-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: var(--space-3);
-      flex-wrap: wrap;
-      padding: var(--space-2) 0;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .week-title {
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    .week-stats {
-      font-size: 13px;
-      color: var(--ink-subtle);
-    }
-
-    .day-rows {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-    }
-
-    .day-row {
+    .day-group {
       background-color: var(--surface-1);
       border: 1px solid var(--hairline);
-      border-radius: var(--radius-lg);
-      padding: var(--space-4);
-      display: grid;
-      grid-template-columns: 168px minmax(0, 1fr);
-      gap: var(--space-4);
-      align-items: start;
+      border-radius: var(--r-lg);
+      padding: 16px 20px;
     }
 
-    .day-row.is-active-day {
+    .day-group.is-today {
       border-color: var(--primary);
     }
 
-    .day-row-date {
+    .day-group-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .day-group-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .today-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .phase-tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      background-color: var(--surface-3);
+      color: var(--ink-subtle);
+      border: 1px solid var(--hairline);
+    }
+
+    .task-items {
       display: flex;
       flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+    }
+
+    .task-card:hover {
+      border-color: var(--hairline-strong);
+      background-color: var(--surface-3);
+    }
+
+    .task-card.is-done {
+      opacity: 0.72;
+    }
+
+    .task-card.is-done .task-text {
+      text-decoration: line-through;
+      color: var(--ink-subtle);
+    }
+
+    .task-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1 1 320px;
+    }
+
+    .task-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
     }
 
-    .day-date-btn {
-      background-color: transparent;
-      border: none;
-      padding: 0;
-      justify-content: flex-start;
-      text-align: left;
+    .badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: var(--r-xs);
+      background-color: var(--surface-4);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink-muted);
+    }
+
+    .badge-project {
+      border-color: var(--primary);
       color: var(--ink);
+    }
+
+    .badge-rescheduled {
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+
+    .badge-done {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .task-text {
+      margin: 0;
       font-size: 14px;
+      font-weight: 400;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .task-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-check {
+      background-color: var(--surface-1);
+      color: var(--ink);
+      border-color: var(--hairline-strong);
+      padding: 6px 12px;
+      min-height: 32px;
+      font-size: 13px;
+    }
+
+    .btn-check:hover {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .btn-check[aria-pressed="true"] {
+      background-color: var(--success);
+      border-color: var(--success);
+      color: #010102;
       font-weight: 600;
     }
 
-    .day-date-btn:hover {
-      color: var(--primary-hover);
-    }
-
-    .day-row-tasks {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-      min-width: 0;
-    }
-
-    .empty-state {
+    .btn-miss {
       background-color: var(--surface-1);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-lg);
-      padding: var(--space-6);
-      text-align: center;
       color: var(--ink-subtle);
-      font-size: 14px;
+      border-color: var(--hairline);
+      padding: 6px 12px;
+      min-height: 32px;
+      font-size: 13px;
     }
 
-    /* ==========================================================================
-       MODALS & TOAST (SHADOW ALLOWED ONLY ON FLOATING DIALOG/TOAST)
-       ========================================================================== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background-color: rgba(1, 1, 2, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-4);
-      overscroll-behavior: contain;
+    .btn-miss:hover {
+      border-color: var(--warn);
+      color: var(--warn);
     }
 
-    .modal-backdrop.is-open {
-      display: flex;
+    .move-select {
+      background-color: var(--surface-1);
+      color: var(--ink-muted);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      font-size: 12px;
+      padding: 4px 8px;
+      min-height: 32px;
     }
 
-    .modal-dialog {
-      width: 100%;
-      max-width: 480px;
-      background-color: var(--surface-2);
+    /* Modals */
+    dialog {
+      background-color: var(--surface-1);
+      color: var(--ink);
       border: 1px solid var(--hairline-strong);
-      border-radius: var(--radius-lg);
-      padding: var(--space-5);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-      max-height: 90vh;
-      overflow-y: auto;
+      border-radius: var(--r-lg);
+      padding: 24px;
+      width: min(480px, calc(100vw - 32px));
       overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background-color: rgba(0, 0, 0, 0.75);
     }
 
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-3);
+      margin-bottom: 16px;
     }
 
-    .modal-form {
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .form-grid {
       display: flex;
       flex-direction: column;
-      gap: var(--space-3);
+      gap: 14px;
     }
 
-    .modal-actions {
+    .field-label {
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .modal-footer {
+      display: flex;
       justify-content: flex-end;
-      gap: var(--space-2);
-      padding-top: var(--space-2);
+      gap: 8px;
+      margin-top: 20px;
     }
 
-    .form-error {
-      font-size: 13px;
-      color: var(--danger);
-      min-height: 18px;
-    }
-
-    .toast-region {
-      position: fixed;
-      bottom: var(--space-5);
-      right: var(--space-5);
-      z-index: 120;
-      max-width: 420px;
-      width: calc(100% - 32px);
-      pointer-events: none;
-    }
-
+    /* Toast */
     .toast {
-      pointer-events: auto;
-      background-color: var(--surface-3);
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background-color: var(--surface-2);
+      color: var(--ink);
       border: 1px solid var(--hairline-strong);
-      border-radius: var(--radius-md);
-      padding: var(--space-3) var(--space-4);
+      border-radius: var(--r-md);
+      padding: 12px 16px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      gap: 12px;
       font-size: 13px;
-      color: var(--ink);
     }
 
-    .toast-hidden {
+    .toast[hidden] {
       display: none;
     }
 
-    /* ==========================================================================
-       RESPONSIVE (HYPRLAND HALF-SCREEN & MOBILE)
-       ========================================================================== */
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background-color: var(--surface-1);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      color: var(--ink-subtle);
+      font-size: 14px;
+    }
+
     @media (max-width: 960px) {
-      .operational-grid {
+      .dashboard-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 680px) {
-      .day-row {
-        grid-template-columns: 1fr;
-        gap: var(--space-3);
+    @media (max-width: 600px) {
+      .top-bar-inner, .container {
+        padding-left: 16px;
+        padding-right: 16px;
       }
-
-      .subject-grid {
-        grid-template-columns: 1fr;
+      .timer-display {
+        font-size: 32px;
       }
-
-      .workspace-header {
-        padding: var(--space-3);
-      }
-
-      .app-container {
-        padding: var(--space-4) var(--space-3) var(--space-8);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
+      .filter-controls .field-input,
+      .filter-controls .field-select {
+        width: 100%;
       }
     }
   </style>
@@ -1015,1444 +828,1142 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- TOP WORKSPACE HEADER -->
-  <header class="workspace-header">
-    <div class="header-brand">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <h1 class="brand-title">HSC 2027 Tracker</h1>
-    </div>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1 class="app-title">HSC 2027 Tracker</h1>
+        <span id="phase-indicator" class="phase-pill">Phase 1: Science Fair + College</span>
+      </div>
 
-    <div class="header-metrics" aria-label="Exam and sleep countdowns">
-      <div class="metric-item">
-        <span>Test Exam</span>
-        <span class="metric-value tabular" id="countdown-test">--</span>
-        <span class="metric-sub tabular">Jan 15, 2027</span>
+      <div class="countdown-strip tabular" aria-label="Exam and sleep countdowns">
+        <div class="stat-chip">
+          <span class="stat-label">Test Exam</span>
+          <span id="test-countdown" class="stat-val">--</span>
+          <span class="stat-sub">Jan 15, 2027</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">HSC Board</span>
+          <span id="hsc-countdown" class="stat-val">--</span>
+          <span class="stat-sub">Jun 6, 2027</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">Sleep Cutoff</span>
+          <span id="sleep-countdown" class="stat-val">--</span>
+          <label for="sleep-time-select" class="sr-only" style="position:absolute;left:-9999px;">Sleep cutoff time</label>
+          <select id="sleep-time-select" class="sleep-select" aria-label="Sleep cutoff time">
+            <option value="22:00">10:00 PM</option>
+            <option value="22:30">10:30 PM</option>
+            <option value="23:00" selected>11:00 PM</option>
+          </select>
+        </div>
       </div>
-      <div class="metric-item">
-        <span>HSC</span>
-        <span class="metric-value tabular" id="countdown-hsc">--</span>
-        <span class="metric-sub tabular">Jun 6, 2027</span>
-      </div>
-      <div class="metric-item">
-        <span>Sleep Cutoff</span>
-        <span class="metric-value tabular" id="countdown-sleep">--</span>
-        <button type="button" class="metric-sleep-btn tabular" id="btn-sleep-toggle" aria-label="Change sleep cutoff time">11:00 PM</button>
+
+      <div class="top-actions">
+        <button type="button" id="open-add-btn" class="btn-primary">Add Task</button>
+        <button type="button" id="export-btn" class="btn-secondary">Export JSON</button>
+        <button type="button" id="import-btn" class="btn-secondary">Import JSON</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden />
+        <button type="button" id="open-reset-btn" class="btn-ghost">Reset</button>
       </div>
     </div>
-
-    <nav class="header-actions" aria-label="Workspace actions">
-      <button type="button" class="btn-primary btn-sm" id="btn-open-add">Add Task</button>
-      <button type="button" class="btn-secondary btn-sm" id="btn-export">Export JSON</button>
-      <button type="button" class="btn-secondary btn-sm" id="btn-import">Import JSON</button>
-      <input type="file" id="import-file-input" accept="application/json,.json" class="sr-only" aria-label="Import JSON backup file">
-      <button type="button" class="btn-ghost btn-sm" id="btn-open-reset">Reset</button>
-    </nav>
   </header>
 
-  <main id="main-content" class="app-container">
-    <!-- TOP OPERATIONAL GRID -->
-    <section class="operational-grid" aria-label="Daily operations">
-      <!-- LEFT: ACTIVE DAY FOCUS -->
-      <div class="panel" aria-labelledby="active-day-heading">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title" id="active-day-heading">Active Day Focus</h2>
-            <p class="panel-subtitle tabular" id="active-day-subtitle">Loading…</p>
+  <main id="main-content" class="container">
+    <section class="dashboard-grid" aria-label="Daily focus and study controls">
+      <div class="stack-col">
+        <!-- Active Day Focus -->
+        <article class="panel" aria-labelledby="active-day-heading">
+          <div class="panel-header">
+            <h2 id="active-day-heading" class="panel-title">Active Day Focus</h2>
+            <div class="day-nav" role="group" aria-label="Navigate days">
+              <button type="button" id="prev-day-btn" aria-label="Previous day">&larr;</button>
+              <button type="button" id="today-day-btn">Today</button>
+              <button type="button" id="next-day-btn" aria-label="Next day">&rarr;</button>
+            </div>
           </div>
-          <div class="day-nav">
-            <button type="button" class="btn-secondary btn-icon" id="btn-prev-day" aria-label="Previous day">&larr;</button>
-            <button type="button" class="btn-secondary btn-sm" id="btn-jump-today">Today</button>
-            <button type="button" class="btn-secondary btn-icon" id="btn-next-day" aria-label="Next day">&rarr;</button>
-          </div>
-        </div>
+          <h3 id="active-date-title" class="active-date-heading tabular">Loading…</h3>
+          <p id="active-schedule-hint" class="active-schedule-note"></p>
+          <div id="active-day-tasks" class="task-items"></div>
+        </article>
 
-        <div class="day-meta-row" id="active-day-chips"></div>
-        <div class="task-list" id="active-day-tasks"></div>
+        <!-- Syllabus Progress -->
+        <article class="panel" aria-labelledby="progress-heading">
+          <div class="progress-header">
+            <h2 id="progress-heading" class="panel-title">Test Exam Sprint Progress</h2>
+            <span id="progress-summary" class="stat-val tabular">0 / 0 (0%)</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <div id="subject-breakdown" class="subject-breakdown tabular"></div>
+        </article>
       </div>
 
-      <!-- RIGHT: POMODORO + RESCHEDULE MODE + PROGRESS -->
-      <div class="right-stack">
-        <!-- POMODORO TIMER -->
-        <div class="panel" aria-labelledby="pomo-heading">
+      <div class="stack-col">
+        <!-- 45-Minute Focus Timer -->
+        <article class="panel" aria-labelledby="timer-heading">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title" id="pomo-heading">Focus Timer</h2>
-              <p class="panel-subtitle tabular" id="pomo-completed-label">0 sessions completed today</p>
+              <h2 id="timer-heading" class="panel-title">Deep Focus Timer</h2>
+              <p id="pomodoro-count" class="panel-meta tabular">0 sessions (45m) completed today</p>
             </div>
-            <div class="segmented" role="group" aria-label="Timer mode">
-              <button type="button" id="pomo-mode-focus" class="is-active">Focus 25:00</button>
-              <button type="button" id="pomo-mode-break">Break 05:00</button>
-            </div>
-          </div>
-          <div class="pomo-display">
-            <div class="pomo-time tabular" id="pomo-time">25:00</div>
-            <div class="pomo-controls">
-              <button type="button" class="btn-primary btn-sm" id="pomo-start-pause">Start</button>
-              <button type="button" class="btn-secondary btn-sm" id="pomo-reset">Reset</button>
-              <button type="button" class="btn-ghost btn-sm" id="pomo-sound-toggle" aria-pressed="true">Sound: On</button>
+            <div class="mode-pills" role="group" aria-label="Timer mode">
+              <button type="button" class="mode-pill" id="mode-focus-btn" aria-pressed="true">Focus 45:00</button>
+              <button type="button" class="mode-pill" id="mode-break-btn" aria-pressed="false">Break 10:00</button>
             </div>
           </div>
-        </div>
+          <div class="timer-row">
+            <div id="timer-display" class="timer-display tabular" aria-live="off">45:00</div>
+            <div class="timer-controls">
+              <button type="button" id="timer-toggle-btn" class="btn-primary">Start</button>
+              <button type="button" id="timer-reset-btn" class="btn-secondary">Reset</button>
+              <button type="button" id="timer-sound-btn" class="btn-ghost" aria-pressed="true">Sound: On</button>
+            </div>
+          </div>
+        </article>
 
-        <!-- RESCHEDULE MODE -->
-        <div class="panel" aria-labelledby="reschedule-heading">
+        <!-- Missed Task Rescheduling Engine -->
+        <article class="panel" aria-labelledby="engine-heading">
           <div class="panel-header">
-            <h2 class="panel-title" id="reschedule-heading">Missed Task Engine</h2>
-            <div class="segmented" role="group" aria-label="Reschedule mode">
-              <button type="button" id="mode-buffer-first" class="is-active">Buffer-First</button>
-              <button type="button" id="mode-push-forward">Push-Forward</button>
+            <h2 id="engine-heading" class="panel-title">Missed Task Engine</h2>
+            <div class="mode-pills" role="group" aria-label="Reschedule strategy">
+              <button type="button" class="mode-pill" id="engine-buffer-btn" aria-pressed="true">Buffer-First</button>
+              <button type="button" class="mode-pill" id="engine-push-btn" aria-pressed="false">Push-Forward</button>
             </div>
           </div>
-          <p class="mode-desc" id="reschedule-mode-desc">
-            Moves missed tasks to the next designated buffer or weekend slot without shifting your other dates.
+          <p id="engine-desc" class="panel-meta">
+            Moves missed tasks to the next open buffer or weekend catch-up slot without shifting your other dates.
           </p>
-        </div>
+        </article>
 
-        <!-- OVERALL PROGRESS & SUBJECT BREAKDOWN -->
-        <div class="panel" aria-labelledby="progress-heading">
+        <!-- Tutor Progress Line -->
+        <article class="panel" aria-labelledby="tutor-line-heading">
           <div class="panel-header">
-            <h2 class="panel-title" id="progress-heading">Syllabus Progress</h2>
-            <span class="panel-subtitle tabular" id="overall-progress-label">0 / 0 (0%)</span>
+            <div>
+              <h2 id="tutor-line-heading" class="panel-title">Tutor Progress Line</h2>
+              <p class="panel-meta">Paste into a fresh chat to resume with zero quota bloat.</p>
+            </div>
+            <button type="button" id="copy-line-btn" class="btn-secondary">Copy Progress Line</button>
           </div>
-          <div class="progress-track" aria-hidden="true">
-            <div class="progress-fill" id="overall-progress-bar" style="width: 0%;"></div>
+          <pre id="tutor-progress-code" class="progress-code-box">Done: None yet. Weak: None. Next: Loading…</pre>
+          <div class="weak-row">
+            <label for="weak-note-input" style="position:absolute;left:-9999px;">Weak spot note</label>
+            <input type="text" id="weak-note-input" class="field-input" autocomplete="off" placeholder="Optional weak spot note (e.g. River-boat angle, Titration)…" />
           </div>
-          <div class="subject-grid" id="subject-breakdown"></div>
-        </div>
+        </article>
       </div>
     </section>
 
-    <!-- COPY-PASTE TUTOR PROGRESS LINE -->
-    <section class="panel" aria-labelledby="progress-line-heading">
-      <div class="panel-header">
-        <div>
-          <h2 class="panel-title" id="progress-line-heading">Tutor Progress Line</h2>
-          <p class="panel-subtitle">Copy this line into a fresh chat to resume with zero context bloat.</p>
-        </div>
-        <button type="button" class="btn-primary btn-sm" id="btn-copy-progress">Copy Progress Line</button>
-      </div>
-
-      <div class="progress-line-controls">
-        <div class="field-group">
-          <label for="weak-spot-input">Weak Spot Note</label>
-          <input type="text" id="weak-spot-input" name="weakSpot" autocomplete="off" placeholder="e.g., River-boat angle, Projectile time of flight…">
-        </div>
-      </div>
-
-      <div class="code-block">
-        <code id="progress-line-code" translate="no">Done: None yet. Weak: None. Next: Loading…</code>
-      </div>
-    </section>
-
-    <!-- SCHEDULE FILTER BAR -->
-    <section aria-label="Schedule filters">
+    <!-- Full 35-Day Schedule Section -->
+    <section aria-labelledby="schedule-section-heading">
       <div class="filter-bar">
-        <div class="filter-tabs" role="tablist" aria-label="Filter tasks by status">
-          <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button type="button" class="filter-tab" data-filter="pending" role="tab" aria-selected="false">Pending</button>
-          <button type="button" class="filter-tab" data-filter="done" role="tab" aria-selected="false">Done</button>
-          <button type="button" class="filter-tab" data-filter="missed" role="tab" aria-selected="false">Missed &amp; Rescheduled</button>
-          <button type="button" class="filter-tab" data-filter="catchup" id="btn-catchup-queue" role="tab" aria-selected="false" style="display: none;">Catch-Up Queue (0)</button>
+        <div class="filter-tabs" role="group" aria-label="Filter tasks by status">
+          <button type="button" class="filter-tab" data-status="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-tab" data-status="pending" aria-pressed="false">Pending</button>
+          <button type="button" class="filter-tab" data-status="done" aria-pressed="false">Done</button>
+          <button type="button" class="filter-tab" data-status="rescheduled" aria-pressed="false">Missed &amp; Rescheduled</button>
+          <button type="button" class="filter-tab" data-status="catchup" aria-pressed="false">Catch-Up Queue (<span id="catchup-count">0</span>)</button>
         </div>
 
-        <div class="filter-inputs">
-          <label for="filter-subject" class="sr-only">Filter by subject</label>
-          <select id="filter-subject" name="subjectFilter">
+        <div class="filter-controls">
+          <label for="subject-filter" style="position:absolute;left:-9999px;">Filter by subject</label>
+          <select id="subject-filter" class="field-select" aria-label="Filter by subject">
             <option value="all">All Subjects</option>
+            <option value="Science Project">Science Project</option>
             <option value="Physics">Physics</option>
             <option value="Chemistry">Chemistry</option>
             <option value="Higher Math">Higher Math</option>
             <option value="Biology">Biology</option>
             <option value="ICT">ICT</option>
             <option value="Bangla / Eng">Bangla / Eng</option>
-            <option value="Buffer">Buffer</option>
+            <option value="Buffer">Buffer / Mock</option>
           </select>
 
-          <label for="filter-search" class="sr-only">Search chapters or topics</label>
-          <input type="search" id="filter-search" name="search" autocomplete="off" placeholder="Search chapter or topic…">
+          <label for="search-input" style="position:absolute;left:-9999px;">Search chapters or topics</label>
+          <input type="search" id="search-input" class="field-input" autocomplete="off" placeholder="Search chapters or topics…" />
         </div>
       </div>
-    </section>
 
-    <!-- FULL 39-DAY SCHEDULE -->
-    <section id="schedule-container" aria-label="39-Day Study Schedule"></section>
+      <h2 id="schedule-section-heading" style="position:absolute;left:-9999px;">Daily Target Schedule (Dec 11, 2026 – Jan 14, 2027)</h2>
+      <div id="schedule-container" class="schedule-list" style="margin-top: 16px;"></div>
+    </section>
   </main>
 
-  <!-- ADD / EDIT TASK MODAL -->
-  <div class="modal-backdrop" id="task-modal" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h2 class="panel-title" id="task-modal-title">Add Task</h2>
-        <button type="button" class="btn-ghost btn-icon" id="btn-close-task-modal" aria-label="Close modal">&times;</button>
-      </div>
-      <form class="modal-form" id="task-form" novalidate>
-        <input type="hidden" id="task-edit-id">
-        <div class="field-group">
-          <label for="task-date">Date</label>
-          <input type="date" id="task-date" name="date" required>
-        </div>
-        <div class="field-group">
-          <label for="task-track">Track</label>
-          <select id="task-track" name="track">
-            <option value="pcm">Main PCM Target</option>
-            <option value="safety">Safety / Secondary Target</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label for="task-subject">Subject</label>
-          <select id="task-subject" name="subject">
-            <option value="Physics">Physics</option>
-            <option value="Chemistry">Chemistry</option>
-            <option value="Higher Math">Higher Math</option>
-            <option value="Biology">Biology</option>
-            <option value="ICT">ICT</option>
-            <option value="Bangla / Eng">Bangla / Eng</option>
-            <option value="Buffer">Buffer</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label for="task-title-input">Chapter &amp; Topic</label>
-          <input type="text" id="task-title-input" name="title" autocomplete="off" required placeholder="e.g., Phy 1st Ch. 2: River-Boat &amp; Rain-Umbrella…">
-        </div>
-        <div class="form-error" id="task-form-error" role="alert"></div>
-        <div class="modal-actions">
-          <button type="button" class="btn-danger-outline" id="btn-delete-task" style="margin-right: auto; display: none;">Delete</button>
-          <button type="button" class="btn-secondary" id="btn-cancel-task-modal">Cancel</button>
-          <button type="submit" class="btn-primary" id="btn-save-task">Save Task</button>
-        </div>
-      </form>
+  <!-- Add / Edit Task Modal -->
+  <dialog id="task-modal" aria-labelledby="task-modal-title">
+    <div class="modal-header">
+      <h2 id="task-modal-title" class="modal-title">Add Task</h2>
+      <button type="button" id="close-task-modal-btn" class="btn-ghost" aria-label="Close modal">&times;</button>
     </div>
-  </div>
+    <form id="task-form" class="form-grid">
+      <input type="hidden" id="edit-task-id" />
+      <label class="field-label">
+        Date
+        <input type="date" id="task-date-input" class="field-input" min="2026-12-10" max="2027-01-14" required />
+      </label>
+      <label class="field-label">
+        Track
+        <select id="task-track-input" class="field-select">
+          <option value="Science Project (3h)">Science Project (3h)</option>
+          <option value="Main PCM Target" selected>Main PCM Target</option>
+          <option value="Safety / Secondary Target">Safety / Secondary Target</option>
+        </select>
+      </label>
+      <label class="field-label">
+        Subject
+        <select id="task-subject-input" class="field-select">
+          <option value="Science Project">Science Project</option>
+          <option value="Physics">Physics</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Higher Math">Higher Math</option>
+          <option value="Biology">Biology</option>
+          <option value="ICT">ICT</option>
+          <option value="Bangla / Eng">Bangla / Eng</option>
+          <option value="Buffer">Buffer / Mock</option>
+        </select>
+      </label>
+      <label class="field-label">
+        Chapter &amp; Topic
+        <input type="text" id="task-text-input" class="field-input" autocomplete="off" placeholder="e.g. Phy 1st Ch. 2: River-Boat &amp; Rain-Umbrella…" required />
+      </label>
+      <div class="modal-footer">
+        <button type="button" id="delete-task-btn" class="btn-danger" hidden>Delete</button>
+        <button type="button" id="cancel-task-btn" class="btn-secondary">Cancel</button>
+        <button type="submit" class="btn-primary">Save Task</button>
+      </div>
+    </form>
+  </dialog>
 
-  <!-- RESET CONFIRMATION MODAL -->
-  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h2 class="panel-title" id="reset-modal-title">Reset Study Plan</h2>
-        <button type="button" class="btn-ghost btn-icon" id="btn-close-reset-modal" aria-label="Close modal">&times;</button>
-      </div>
-      <p class="mode-desc">
-        This will restore the default 39-day schedule (Dec 3, 2026 – Jan 10, 2027) and clear all completed, missed, and custom tasks. Export a JSON backup first if you want to keep your current state.
-      </p>
-      <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="btn-cancel-reset">Cancel</button>
-        <button type="button" class="btn-danger-solid" id="btn-confirm-reset">Reset Plan</button>
-      </div>
+  <!-- Reset Confirmation Modal -->
+  <dialog id="reset-modal" aria-labelledby="reset-modal-title">
+    <div class="modal-header">
+      <h2 id="reset-modal-title" class="modal-title">Reset Study Plan</h2>
+      <button type="button" id="close-reset-modal-btn" class="btn-ghost" aria-label="Close modal">&times;</button>
     </div>
-  </div>
+    <p class="panel-meta" style="color: var(--ink-muted); line-height: 1.55;">
+      This restores the default 35-day plan (Dec 11, 2026 – Jan 14, 2027) and clears all completed, missed, and custom tasks. Export a JSON backup first if you want to keep your current state.
+    </p>
+    <div class="modal-footer">
+      <button type="button" id="cancel-reset-btn" class="btn-secondary">Cancel</button>
+      <button type="button" id="confirm-reset-btn" class="btn-danger">Reset Plan</button>
+    </div>
+  </dialog>
 
-  <!-- LIVE TOAST REGION -->
-  <div class="toast-region" aria-live="polite" aria-atomic="true">
-    <div class="toast toast-hidden" id="toast-box">
-      <span id="toast-message"></span>
-      <button type="button" class="btn-secondary btn-sm" id="toast-undo-btn" style="display: none;">Undo</button>
-    </div>
+  <!-- Undo & Status Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-msg"></span>
+    <button type="button" id="toast-undo-btn" class="btn-secondary" style="min-height: 28px; padding: 4px 10px; font-size: 12px;" hidden>Undo</button>
   </div>
 
   <script>
     (function () {
-      'use strict';
-
-      /* ========================================================================
-         CONSTANTS & SEED DATA (ALL 39 DAYS: DEC 3, 2026 – JAN 10, 2027)
-         ======================================================================== */
-      const STORAGE_KEY = 'hsc2027_tracker_v1';
+      const STORAGE_KEY = 'hsc2027_tracker_v2';
       const TEST_EXAM_DATE = '2027-01-15';
       const HSC_EXAM_DATE = '2027-06-06';
-      const BUFFER_DATES = new Set(['2026-12-14', '2026-12-15', '2027-01-09']);
-      const HOLIDAY_DATES = new Set(['2026-12-16']);
-      const SLEEP_OPTIONS = [
-        { label: '10:00 PM', hour: 22, minute: 0 },
-        { label: '10:30 PM', hour: 22, minute: 30 },
-        { label: '11:00 PM', hour: 23, minute: 0 }
+
+      const DEFAULT_TASKS = [
+        // PHASE 1: Dec 11 - Dec 15 (College 8 AM - 2 PM + 3h Science Project + Light Study)
+        { id: 't-1211-a', date: '2026-12-11', track: 'Science Project (3h)', subject: 'Science Project', text: 'Science Project (3h): Assemble core prototype hardware/sensor pipeline & local test run', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1211-b', date: '2026-12-11', track: 'Safety / Secondary Target', subject: 'Physics', text: 'Phy 1st Ch. 2 (Vector): Parallelogram Law, Resolution & Calculus Mini-Kit Pt. 1 (Diff.)', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1212-a', date: '2026-12-12', track: 'Science Project (3h)', subject: 'Science Project', text: 'Science Project (3h): End-to-end offline demo stress test, latency tuning & bug fixes', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1212-b', date: '2026-12-12', track: 'Safety / Secondary Target', subject: 'Physics', text: 'Phy 1st Ch. 2 (Vector): River-Boat, Rain-Umbrella, Dot/Cross + Calculus Mini-Kit Pt. 2', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1213-a', date: '2026-12-13', track: 'Science Project (3h)', subject: 'Science Project', text: 'Science Project (3h): Finalize presentation slides, poster layout & judge Q&A prep', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1213-b', date: '2026-12-13', track: 'Safety / Secondary Target', subject: 'Higher Math', text: 'Twin Sweep -> HM 1st Ch. 2 (Vector) + ICT Ch. 3 Pt. 1 (Number System conversions)', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1214-a', date: '2026-12-14', track: 'Science Project (3h)', subject: 'Science Project', text: 'Science Project (3h): Final dress rehearsal, offline backup check & packing for fair', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1214-b', date: '2026-12-14', track: 'Safety / Secondary Target', subject: 'Higher Math', text: 'HM 1st Ch. 1 Pt. 1 (Matrix Algebra & Inverse) + Bio 1st Ch. 1 Pt. 1 (Cell Organelles)', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1215-a', date: '2026-12-15', track: 'Science Project (3h)', subject: 'Science Project', text: 'Science Fair Day (8 AM–2 PM) + Travel Home & Set Up Study Desk', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1215-b', date: '2026-12-15', track: 'Safety / Secondary Target', subject: 'Higher Math', text: 'HM 1st Ch. 1 Pt. 2 (Determinants & Cramer’s Rule) + Bio 1st Ch. 1 Pt. 2 (DNA/RNA)', done: false, rescheduledCount: 0, catchUp: false },
+
+        // PHASE 2: Dec 16 - Jan 14 (Full-Throttle 30-Day Sprint at Home)
+        { id: 't-1216-a', date: '2026-12-16', track: 'Main PCM Target', subject: 'Physics', text: 'Phy 1st Ch. 3 (Dynamics / গতিবিদ্যা): Motion equations, graphs & Projectile motion (প্রাস)', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1216-b', date: '2026-12-16', track: 'Safety / Secondary Target', subject: 'ICT', text: 'ICT Ch. 3 Pt. 2: Logic Gates & Truth Tables (also unlocks Phy 2nd Ch. 10)', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1217-a', date: '2026-12-17', track: 'Main PCM Target', subject: 'Physics', text: 'Phy 1st Ch. 4 (Newtonian): Momentum, Collisions, Torque, Moment of Inertia & Banking', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1217-b', date: '2026-12-17', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 1st Ch. 2: Cell Division (Mitosis, Meiosis & Crossing Over) + Board MCQs', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1218-a', date: '2026-12-18', track: 'Main PCM Target', subject: 'Higher Math', text: 'Twin Sweep -> HM 2nd Ch. 8 (Statics / স্থিতিবিদ্যা): Force resolution, Lami’s Theorem & Equilibrium', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1218-b', date: '2026-12-18', track: 'Safety / Secondary Target', subject: 'Bangla / Eng', text: 'Eng 2nd Grammar Set 1: Prepositions, Special Phrases, Modifiers & Right Form of Verbs', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1219-a', date: '2026-12-19', track: 'Main PCM Target', subject: 'Higher Math', text: 'Twin Sweep -> HM 2nd Ch. 9 (Motion in a Plane): Straight-line & Projectile CQs + Phy Ch. 3–4 CQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1219-b', date: '2026-12-19', track: 'Safety / Secondary Target', subject: 'Buffer', text: 'Weekly Mini-Test 1: 2 timed CQs + 25 MCQs (Vector, Dynamics, Matrix, Statics)', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1220-a', date: '2026-12-20', track: 'Main PCM Target', subject: 'Physics', text: 'Phy 1st Ch. 5 (Work, Energy & Power): Well/Pump math, Power, Conservation & Board CQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1220-b', date: '2026-12-20', track: 'Safety / Secondary Target', subject: 'ICT', text: 'ICT Ch. 4: HTML structure, tags, tables, hyperlinks & board CQs', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1221-a', date: '2026-12-21', track: 'Main PCM Target', subject: 'Physics', text: 'Cluster 2 -> Phy 1st Ch. 10 (Ideal Gas): Gas laws, PV=nRT, RMS velocity, Dew point & Humidity', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1221-b', date: '2026-12-21', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 1st Ch. 7: Gymnosperm & Angiosperm (Poaceae & Malvaceae floral formula)', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1222-a', date: '2026-12-22', track: 'Main PCM Target', subject: 'Chemistry', text: 'Twin Sweep -> Chem 2nd Ch. 1 (Environmental Chem): Gas laws, Graham’s law, Acid-Base & BOD/COD/DO', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1222-b', date: '2026-12-22', track: 'Safety / Secondary Target', subject: 'Bangla / Eng', text: 'Bangla 1st & 2nd: Top 3 Prose/Poems + Formal Application (আবেদনপত্র) & Report format', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1223-a', date: '2026-12-23', track: 'Main PCM Target', subject: 'Physics', text: 'Phy 2nd Ch. 1 (Thermodynamics): 1st Law, Isothermal/Adiabatic work, Carnot Engine & Entropy', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1223-b', date: '2026-12-23', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 1st Ch. 9: Plant Physiology (Photosynthesis & Respiration / Krebs cycle)', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1224-a', date: '2026-12-24', track: 'Main PCM Target', subject: 'Chemistry', text: 'Twin Sweep -> Chem 1st Ch. 4 (Chemical Change): Kp, Kc, Ostwald’s law, pH, Buffer & Hess’s Law', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1224-b', date: '2026-12-24', track: 'Safety / Secondary Target', subject: 'Bangla / Eng', text: 'Eng 1st Reading & Writing: Seen passage Flowchart, Summary & Graph/Chart format', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1225-a', date: '2026-12-25', track: 'Main PCM Target', subject: 'Higher Math', text: 'HM 1st Ch. 3 (Straight Lines): Slope, line equations, perpendicular distance & Board CQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1225-b', date: '2026-12-25', track: 'Safety / Secondary Target', subject: 'ICT', text: 'ICT Ch. 5 Pt. 1: Algorithms, Flowcharts & C Programming basics (I/O, operators)', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1226-a', date: '2026-12-26', track: 'Main PCM Target', subject: 'Higher Math', text: 'HM 1st Ch. 4 (Circle): Circle equations, tangents, chord math & Board CQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1226-b', date: '2026-12-26', track: 'Safety / Secondary Target', subject: 'Buffer', text: 'Weekly Mini-Test 2: 2 timed CQs + 25 MCQs (Gas Laws, Thermo, Chem Ch. 4, Straight Line/Circle)', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1227-a', date: '2026-12-27', track: 'Main PCM Target', subject: 'Chemistry', text: 'Cluster 3 -> Chem 1st Ch. 2 (Qualitative Chem): Bohr model, Rydberg spectra, Quantum numbers & Ksp/Kip', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1227-b', date: '2026-12-27', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 2nd Ch. 1: Animal Diversity (Major phyla & Vertebrate classes MCQ table)', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1228-a', date: '2026-12-28', track: 'Main PCM Target', subject: 'Physics', text: 'Twin Sweep -> Phy 2nd Ch. 9 (Atomic & Nuclear): Bohr math, Radioactivity, Half-life & Binding energy', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1228-b', date: '2026-12-28', track: 'Safety / Secondary Target', subject: 'ICT', text: 'ICT Ch. 5 Pt. 2: C if-else & Loops (for, while) + Board CQs', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1229-a', date: '2026-12-29', track: 'Main PCM Target', subject: 'Physics', text: 'Twin Sweep -> Phy 2nd Ch. 8 (Modern Physics): Relativity (Time/Length/Mass), Photoelectric & de Broglie', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1229-b', date: '2026-12-29', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 2nd Ch. 3: Human Digestion, Enzymes & Absorption', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1230-a', date: '2026-12-30', track: 'Main PCM Target', subject: 'Chemistry', text: 'Chem 1st Ch. 3 (Periodic & Bonding): Periodic trends, Fajans’ rules, Hybridization & VSEPR', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1230-b', date: '2026-12-30', track: 'Safety / Secondary Target', subject: 'Bangla / Eng', text: 'Bangla 1st & 2nd: Top 3 Poems/Prose + Grammar (উচ্চারণ, বানান, সমাস)', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-1231-a', date: '2026-12-31', track: 'Main PCM Target', subject: 'Physics', text: 'Bonus Twin -> Phy 1st Ch. 6 (Gravitation): g variation, Escape velocity, Satellites & Potential', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1231-b', date: '2026-12-31', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 2nd Ch. 4: Blood composition, Clotting, Heart & Cardiac Cycle', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-0101-a', date: '2027-01-01', track: 'Main PCM Target', subject: 'Physics', text: 'Twin Sweep -> Phy 2nd Ch. 2 (Static Electricity): Coulomb’s law, Field, Potential, Gauss & Capacitors', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0101-b', date: '2027-01-01', track: 'Safety / Secondary Target', subject: 'ICT', text: 'ICT Ch. 6: Database keys, RDBMS & basic SQL + Ch. 1–2 quick MCQs', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-0102-a', date: '2027-01-02', track: 'Main PCM Target', subject: 'Physics', text: 'Phy 2nd Ch. 3 (Current Electricity): Ohm’s law, Shunt, Kirchhoff’s laws, Wheatstone Bridge & CQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0102-b', date: '2027-01-02', track: 'Safety / Secondary Target', subject: 'Buffer', text: 'Weekly Mini-Test 3: 2 timed CQs + 25 MCQs (Atomic/Modern, Bonding, Electricity)', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-0103-a', date: '2027-01-03', track: 'Main PCM Target', subject: 'Chemistry', text: 'Cluster 5 -> Chem 2nd Ch. 3 (Quantitative Chem): Molarity, Titration, Limiting Reactant & Redox balancing', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0103-b', date: '2027-01-03', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 2nd Ch. 5: Breathing mechanism & O2/CO2 gas transport', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-0104-a', date: '2027-01-04', track: 'Main PCM Target', subject: 'Chemistry', text: 'Twin Sweep -> Chem 2nd Ch. 4 (Electrochemistry): Faraday’s laws (W=ZIt), Nernst Eq. & Cell EMF', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0104-b', date: '2027-01-04', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 2nd Ch. 11: Genetics (Mendel’s laws, Sex-linked traits & Blood groups)', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-0105-a', date: '2027-01-05', track: 'Main PCM Target', subject: 'Higher Math', text: 'HM 2nd Ch. 3 & Ch. 4: Complex Numbers (Modulus, Argument, Cube roots) & Polynomials', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0105-b', date: '2027-01-05', track: 'Safety / Secondary Target', subject: 'Bangla / Eng', text: 'Eng 2nd Grammar Set 2 & Writing: Narration, Connectors, Completing Sentences + Formal Letter', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-0106-a', date: '2027-01-06', track: 'Main PCM Target', subject: 'Higher Math', text: 'HM 1st Ch. 9 & Ch. 10: Differentiation (Maxima/Minima, Tangents) & Integration (Area CQs)', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0106-b', date: '2027-01-06', track: 'Safety / Secondary Target', subject: 'Bangla / Eng', text: 'Bangla 1st & 2nd: Novel/Drama (লালসালু / সিরাজউদ্দৌলা) + সারাংশ ও ভাবসম্প্রসারণ', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-0107-a', date: '2027-01-07', track: 'Main PCM Target', subject: 'Higher Math', text: 'HM 2nd Ch. 10 (Probability) + Ch. 6 (Conics Basics): Probability CQs & Parabola/Ellipse essentials', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0107-b', date: '2027-01-07', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 1st Ch. 11: Biotechnology (Tissue culture, Recombinant DNA & PCR)', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-0108-a', date: '2027-01-08', track: 'Main PCM Target', subject: 'Chemistry', text: 'Chem 2nd Ch. 2 (Organic Essentials): Top 12 Named Reactions, Conversions & Identification tests', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0108-b', date: '2027-01-08', track: 'Safety / Secondary Target', subject: 'Physics', text: 'Bonus Twin -> Phy 2nd Ch. 10 (Semiconductor): Diode, Rectifier, Transistor & Logic Gates', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-0109-a', date: '2027-01-09', track: 'Main PCM Target', subject: 'Buffer', text: 'Catch-Up Buffer & Suggestion Sync: Clear any missed items + align with college suggestion list', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0109-b', date: '2027-01-09', track: 'Safety / Secondary Target', subject: 'Buffer', text: 'Full Timed Mock 1: Write 1 complete 3-hour Physics or Chemistry past paper', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-0110-a', date: '2027-01-10', track: 'Main PCM Target', subject: 'Physics', text: 'Lockdown Day 1 — Physics 1st & 2nd Paper: Top 5 years’ Board CQs + 100 Board MCQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0110-b', date: '2027-01-10', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 1st Paper: Full 5-chapter diagram & MCQ revision', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-0111-a', date: '2027-01-11', track: 'Main PCM Target', subject: 'Chemistry', text: 'Lockdown Day 2 — Chemistry 1st & 2nd Paper: Top 5 years’ Board CQs + 100 Board MCQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0111-b', date: '2027-01-11', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 2nd Paper: Full 5-chapter diagram & MCQ revision', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-0112-a', date: '2027-01-12', track: 'Main PCM Target', subject: 'Higher Math', text: 'Lockdown Day 3 — Higher Math 1st & 2nd Paper: Top 5 years’ Board CQs + 100 Board MCQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0112-b', date: '2027-01-12', track: 'Safety / Secondary Target', subject: 'ICT', text: 'ICT Full Sweep: Ch. 3–6 CQs + Ch. 1–6 Board MCQs', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-0113-a', date: '2027-01-13', track: 'Main PCM Target', subject: 'Buffer', text: 'Formula & Weak-Spot Audit: Re-solve every missed/flagged problem across all 6 PCM papers', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0113-b', date: '2027-01-13', track: 'Safety / Secondary Target', subject: 'Bangla / Eng', text: 'Bangla 1st & 2nd Lockdown: Full CQ/Grammar format drill + Board MCQs', done: false, rescheduledCount: 0, catchUp: false },
+
+        { id: 't-0114-a', date: '2027-01-14', track: 'Main PCM Target', subject: 'Buffer', text: 'Light Formula & Definition Skim: Zero heavy math—skim NCTB bold lines & formula sheets', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0114-b', date: '2027-01-14', track: 'Safety / Secondary Target', subject: 'Bangla / Eng', text: 'English 1st & 2nd Lockdown + Early Sleep: Grammar rules & formats, lights out 10:30 PM', done: false, rescheduledCount: 0, catchUp: false }
       ];
-      const TRACKED_SUBJECTS = ['Physics', 'Chemistry', 'Higher Math', 'Biology', 'ICT', 'Bangla / Eng'];
 
-      const WEEKS = [
-        { id: 1, title: 'Week 1 — Launchpad: Vector, Calculus Kit & Dynamics', start: '2026-12-03', end: '2026-12-12' },
-        { id: 2, title: 'Week 2 — Mechanics Sweep & Gas Laws Cluster', start: '2026-12-13', end: '2026-12-19' },
-        { id: 3, title: 'Week 3 — Heat, Chemical Change & Atomic Cluster', start: '2026-12-20', end: '2026-12-26' },
-        { id: 4, title: 'Week 4 — Modern Physics, Bonding & Electricity Cluster', start: '2026-12-27', end: '2027-01-02' },
-        { id: 5, title: 'Week 5 — Electrochemistry, Coordinate Geometry & Checkpoint', start: '2027-01-03', end: '2027-01-10' }
-      ];
+      const BUFFER_DATES = ['2026-12-15', '2026-12-19', '2026-12-26', '2027-01-02', '2027-01-09', '2027-01-13', '2027-01-14'];
 
-      const SEED_DAYS = [
-        // Week 1
-        { date: '2026-12-03', dayType: 'College', pcm: ['Physics', 'Phy 1st Ch. 2 (Vector): Lesson 1 set + Lesson 2 (River-Boat & Rain-Umbrella)'], safety: ['Higher Math', 'Calculus Mini-Kit Pt. 1: Basic differentiation rules'] },
-        { date: '2026-12-04', dayType: 'Weekend', pcm: ['Physics', 'Phy 1st Ch. 2 (Vector): Dot & Cross product, Gradient/Divergence/Curl'], safety: ['Higher Math', 'Calculus Mini-Kit Pt. 2: Basic integration rules'] },
-        { date: '2026-12-05', dayType: 'Weekend', pcm: ['Higher Math', 'Twin Sweep -> HM 1st Ch. 2 (Vector) + Phy Vector Board CQs'], safety: ['ICT', 'ICT Ch. 3 Pt. 1: Number System conversions'] },
-        { date: '2026-12-06', dayType: 'College', pcm: ['Physics', 'Phy 1st Ch. 3 (Dynamics): Motion equations & velocity-time graphs'], safety: ['Biology', 'Bio 1st Ch. 1: Cell & organelles Pt. 1'] },
-        { date: '2026-12-07', dayType: 'College', pcm: ['Physics', 'Phy 1st Ch. 3 (Dynamics): Projectile motion'], safety: ['ICT', 'ICT Ch. 3 Pt. 2: Logic Gates (unlocks Phy 2nd Ch. 10)'] },
-        { date: '2026-12-08', dayType: 'College', pcm: ['Higher Math', 'HM 1st Ch. 1 (Matrix & Det.): Matrix algebra & Inverse Matrix'], safety: ['Biology', 'Bio 1st Ch. 1: DNA, RNA & Transcription'] },
-        { date: '2026-12-09', dayType: 'College', pcm: ['Higher Math', 'HM 1st Ch. 1: Determinants & Cramer\'s Rule'], safety: ['Bangla / Eng', 'Bangla 1st / Eng: 2 prose pieces + Modifiers'] },
-        { date: '2026-12-10', dayType: 'College', pcm: ['Physics', 'Phy 1st Ch. 4 (Newtonian): Momentum, Impulse & Collisions'], safety: ['Biology', 'Bio 1st Ch. 2: Cell Division (Mitosis & Meiosis)'] },
-        { date: '2026-12-11', dayType: 'Weekend', pcm: ['Physics', 'Phy 1st Ch. 4: Torque, Moment of Inertia, Banking of Roads + Ch. 3-4 Board CQs'], safety: ['Biology', 'Bio 1st Ch. 2: Crossing over & MCQ skim'] },
-        { date: '2026-12-12', dayType: 'Weekend', pcm: ['Higher Math', 'Twin Sweep -> HM 2nd Ch. 8 (Statics): Force resolution & Lami\'s Theorem'], safety: ['Physics', 'Mini-Test: 2 timed CQs + 25 MCQs from Week 1'] },
+      function localTodayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
 
-        // Week 2
-        { date: '2026-12-13', dayType: 'College', pcm: ['Higher Math', 'HM 2nd Ch. 8 (Statics): Parallel forces & equilibrium'], safety: ['ICT', 'ICT Ch. 4: HTML structure, tags & tables'] },
-        { date: '2026-12-14', dayType: 'College', buffer: true, pcm: ['Higher Math', 'Twin Sweep -> HM 2nd Ch. 9 (Motion in a Plane): Straight-line & vertical motion'], safety: ['Buffer', 'Light day / Catch-up buffer slot'] },
-        { date: '2026-12-15', dayType: 'College', buffer: true, pcm: ['Higher Math', 'HM 2nd Ch. 9: Projectile motion math (uses Phy Ch. 3)'], safety: ['Buffer', 'Light day / Catch-up buffer slot'] },
-        { date: '2026-12-16', dayType: 'Holiday', pcm: ['Physics', 'Phy 1st Ch. 5 (Work, Energy & Power): Full chapter + Board CQs'], safety: ['ICT', 'ICT Ch. 4: Hyperlinks, images & board CQs'] },
-        { date: '2026-12-17', dayType: 'College', pcm: ['Physics', 'Phy 1st Ch. 10 (Ideal Gas): Gas laws, PV=nRT, c_rms & kinetic energy'], safety: ['Biology', 'Bio 1st Ch. 7: Gymnosperm & Angiosperm (Poaceae/Malvaceae)'] },
-        { date: '2026-12-18', dayType: 'Weekend', pcm: ['Physics', 'Phy 1st Ch. 10: Dew point & Humidity + Twin Sweep -> Chem 2nd Ch. 1 Pt. 1'], safety: ['Biology', 'Bio 1st Ch. 7: Floral formula & diagrams'] },
-        { date: '2026-12-19', dayType: 'Weekend', pcm: ['Chemistry', 'Chem 2nd Ch. 1 (Environmental): Acid-Base, BOD/COD/DO + Gas Board CQs'], safety: ['Bangla / Eng', 'Bangla / Eng: Summary & Application formats'] },
+      function clampPlanDate(iso) {
+        if (iso < '2026-12-11') return '2026-12-11';
+        if (iso > '2027-01-14') return '2027-01-14';
+        return iso;
+      }
 
-        // Week 3
-        { date: '2026-12-20', dayType: 'College', pcm: ['Physics', 'Phy 2nd Ch. 1 (Thermodynamics): 1st Law, Isothermal & Adiabatic work'], safety: ['Biology', 'Bio 1st Ch. 9: Plant Physiology (Photosynthesis Pt. 1)'] },
-        { date: '2026-12-21', dayType: 'College', pcm: ['Physics', 'Phy 2nd Ch. 1: Carnot Engine, Efficiency & Entropy'], safety: ['ICT', 'ICT Ch. 5 Pt. 1: Algorithms, Flowcharts & C basics'] },
-        { date: '2026-12-22', dayType: 'College', pcm: ['Chemistry', 'Twin Sweep -> Chem 1st Ch. 4 (Chemical Change): Kp, Kc, Ostwald & Le Chatelier'], safety: ['Biology', 'Bio 1st Ch. 9: Respiration & Glycolysis/Krebs'] },
-        { date: '2026-12-23', dayType: 'College', pcm: ['Chemistry', 'Chem 1st Ch. 4: pH, Buffer & Thermochemistry (Hess\'s Law)'], safety: ['Bangla / Eng', 'Eng Grammar: Right form of verbs & Connectors'] },
-        { date: '2026-12-24', dayType: 'College', pcm: ['Chemistry', 'Chem 1st Ch. 2 (Qualitative Chem): Bohr Model, Rydberg & Hydrogen Spectrum'], safety: ['Biology', 'Bio 2nd Ch. 1: Animal Diversity (Major phyla)'] },
-        { date: '2026-12-25', dayType: 'Weekend', pcm: ['Chemistry', 'Chem 1st Ch. 2: Quantum numbers, Ksp, Kip & precipitation math'], safety: ['Biology', 'Bio 2nd Ch. 1: Vertebrate classes & MCQ table'] },
-        { date: '2026-12-26', dayType: 'Weekend', pcm: ['Physics', 'Twin Sweep -> Phy 2nd Ch. 9 (Atomic & Nuclear): Bohr math + Radioactivity/Half-life'], safety: ['Chemistry', 'Mini-Test: 2 timed CQs + 25 MCQs (Gas, Thermo, Chem Ch. 4)'] },
-
-        // Week 4
-        { date: '2026-12-27', dayType: 'College', pcm: ['Physics', 'Twin Sweep -> Phy 2nd Ch. 8 (Modern Physics): Relativity (Time, Length, Mass)'], safety: ['ICT', 'ICT Ch. 5 Pt. 2: C if-else & Loops (for, while)'] },
-        { date: '2026-12-28', dayType: 'College', pcm: ['Physics', 'Phy 2nd Ch. 8: Photoelectric Effect, Compton & de Broglie'], safety: ['Biology', 'Bio 2nd Ch. 3: Human Digestion & Enzymes'] },
-        { date: '2026-12-29', dayType: 'College', pcm: ['Chemistry', 'Chem 1st Ch. 3 (Periodic & Bonding): Periodic trends & Fajans\' Rules'], safety: ['Biology', 'Bio 2nd Ch. 4: Blood composition & clotting'] },
-        { date: '2026-12-30', dayType: 'College', pcm: ['Chemistry', 'Chem 1st Ch. 3: Hybridization, VSEPR & H-bonding'], safety: ['Bangla / Eng', 'Bangla 1st / Eng: 2 poems + Completing sentences'] },
-        { date: '2026-12-31', dayType: 'College', pcm: ['Physics', 'Bonus Twin -> Phy 1st Ch. 6 (Gravitation): g variation, Escape Velocity & Satellites'], safety: ['Biology', 'Bio 2nd Ch. 4: Heart & Cardiac Cycle'] },
-        { date: '2027-01-01', dayType: 'Weekend', pcm: ['Physics', 'Twin Sweep -> Phy 2nd Ch. 2 (Static Electricity): Coulomb, Field, Potential, Gauss & Capacitors'], safety: ['ICT', 'ICT Ch. 1: Quick MCQ skim (AI, VR, Robotics, Cryosurgery)'] },
-        { date: '2027-01-02', dayType: 'Weekend', pcm: ['Physics', 'Phy 2nd Ch. 3 (Current Electricity): Ohm, Shunt, Kirchhoff & Wheatstone + Ch. 2-3 Board CQs'], safety: ['ICT', 'ICT Ch. 2: Networking topologies, Media & Protocols'] },
-
-        // Week 5
-        { date: '2027-01-03', dayType: 'College', pcm: ['Chemistry', 'Chem 2nd Ch. 3 (Quantitative Chem): Molarity, Titration & Limiting Reactant'], safety: ['Biology', 'Bio 2nd Ch. 5: Breathing mechanism & Gas transport'] },
-        { date: '2027-01-04', dayType: 'College', pcm: ['Chemistry', 'Chem 2nd Ch. 3: Redox balancing & Iodometry/Permanganometry'], safety: ['Biology', 'Bio 2nd Ch. 11: Mendel\'s 1st & 2nd Law + Ratios'] },
-        { date: '2027-01-05', dayType: 'College', pcm: ['Chemistry', 'Twin Sweep -> Chem 2nd Ch. 4 (Electrochemistry): Faraday\'s 1st & 2nd Laws'], safety: ['Biology', 'Bio 2nd Ch. 11: Sex-linked traits & Blood groups'] },
-        { date: '2027-01-06', dayType: 'College', pcm: ['Chemistry', 'Chem 2nd Ch. 4: Nernst Equation, Cell EMF & Spontaneity'], safety: ['Bangla / Eng', 'Bangla 2nd: Spelling/Pronunciation rules + Report writing'] },
-        { date: '2027-01-07', dayType: 'College', pcm: ['Higher Math', 'HM 1st Ch. 3 (Straight Lines): Slope, Line equations & Perpendicular distance'], safety: ['ICT', 'ICT Ch. 6: Database keys, RDBMS & basic SQL'] },
-        { date: '2027-01-08', dayType: 'Weekend', pcm: ['Higher Math', 'HM 1st Ch. 4 (Circle): Equations, Tangents & Chord math + HM Ch. 3 Board CQs'], safety: ['Bangla / Eng', 'Bangla / Eng: Timed Paragraph & Letter practice'] },
-        { date: '2027-01-09', dayType: 'Weekend', buffer: true, pcm: ['Physics', 'Bonus Twin -> Phy 2nd Ch. 10 (Semiconductor): Diode, Transistor & Logic Gates'], safety: ['Buffer', 'Catch-Up Buffer: Finish any skipped topics from Weeks 1-5'] },
-        { date: '2027-01-10', dayType: 'College', pcm: ['Buffer', 'Phase 1 Checkpoint: Cross-check finished chapters with college Test Exam suggestion list (4 days left to Jan 15 Test Exam)'], safety: ['Buffer', 'Full Timed Test: Write 1 complete 3-hour past board paper (Physics 1st or Chem 1st)'] }
-      ];
-
-      /* ========================================================================
-         DATE & FORMAT UTILITIES (Intl.*)
-         ======================================================================== */
-      const dateFmtShort = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-      const dateFmtFull = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
-      const numFmt = new Intl.NumberFormat('en-US');
-
-      function parseIsoDate(iso) {
+      function addDaysISO(iso, delta) {
         const [y, m, d] = iso.split('-').map(Number);
-        return new Date(y, m - 1, d);
+        const dt = new Date(y, m - 1, d + delta);
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
       }
 
-      function toIsoDate(dateObj) {
-        const y = dateObj.getFullYear();
-        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-        const d = String(dateObj.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
-      }
-
-      function addDaysIso(iso, days) {
-        const dt = parseIsoDate(iso);
-        dt.setDate(dt.getDate() + days);
-        return toIsoDate(dt);
-      }
-
-      function getTodayIso() {
-        return toIsoDate(new Date());
-      }
-
-      function formatShortDate(iso) {
-        return dateFmtShort.format(parseIsoDate(iso));
-      }
-
-      function formatFullDate(iso) {
-        return dateFmtFull.format(parseIsoDate(iso));
-      }
-
-      function getDayType(iso) {
-        if (HOLIDAY_DATES.has(iso)) return 'Holiday';
-        const day = parseIsoDate(iso).getDay(); // 5 = Fri, 6 = Sat
-        if (day === 5 || day === 6) return 'Weekend';
-        return 'College';
-      }
-
-      function generateId(prefix) {
-        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
-      }
-
-      /* ========================================================================
-         STATE MANAGEMENT
-         ======================================================================== */
-      function buildDefaultTasks() {
-        const tasks = [];
-        SEED_DAYS.forEach((d, idx) => {
-          tasks.push({
-            id: `seed_${idx}_pcm`,
-            originalDate: d.date,
-            currentDate: d.date,
-            track: 'pcm',
-            subject: d.pcm[0],
-            title: d.pcm[1],
-            status: 'pending',
-            rescheduledFrom: null,
-            movedToDate: null,
-            linkedCloneId: null,
-            sourceMissedId: null
-          });
-          tasks.push({
-            id: `seed_${idx}_safety`,
-            originalDate: d.date,
-            currentDate: d.date,
-            track: 'safety',
-            subject: d.safety[0],
-            title: d.safety[1],
-            status: 'pending',
-            rescheduledFrom: null,
-            movedToDate: null,
-            linkedCloneId: null,
-            sourceMissedId: null
-          });
-        });
-        return tasks;
-      }
-
-      function defaultActiveDate() {
-        const today = getTodayIso();
-        if (today >= '2026-12-03' && today <= '2027-01-10') return today;
-        return '2026-12-03';
-      }
-
-      function createDefaultState() {
-        return {
-          version: 1,
-          tasks: buildDefaultTasks(),
-          rescheduleMode: 'buffer-first', // 'buffer-first' | 'push-forward'
-          weakSpotNote: '',
-          sleepCutoffIndex: 2, // 11:00 PM
-          pomodoroDate: getTodayIso(),
-          pomodoroCount: 0,
-          pomodoroSound: true
-        };
+      function formatHumanDate(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        return new Intl.DateTimeFormat('en-US', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        }).format(dt);
       }
 
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return createDefaultState();
-          const parsed = JSON.parse(raw);
-          if (!parsed || !Array.isArray(parsed.tasks)) return createDefaultState();
-          const base = createDefaultState();
-          const merged = { ...base, ...parsed };
-          if (merged.pomodoroDate !== getTodayIso()) {
-            merged.pomodoroDate = getTodayIso();
-            merged.pomodoroCount = 0;
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.tasks)) {
+              return {
+                tasks: parsed.tasks,
+                engineMode: parsed.engineMode || 'buffer',
+                sleepCutoff: parsed.sleepCutoff || '23:00',
+                weakNote: parsed.weakNote || '',
+                pomodorosDate: parsed.pomodorosDate || localTodayISO(),
+                pomodorosCount: Number(parsed.pomodorosCount) || 0,
+                soundOn: parsed.soundOn !== false
+              };
+            }
           }
-          return merged;
-        } catch (err) {
-          return createDefaultState();
+        } catch (e) {
+          // fallback to default
         }
+        return {
+          tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
+          engineMode: 'buffer',
+          sleepCutoff: '23:00',
+          weakNote: '',
+          pomodorosDate: localTodayISO(),
+          pomodorosCount: 0,
+          soundOn: true
+        };
       }
 
       let state = loadState();
-      let activeDate = defaultActiveDate();
-      let filterStatus = 'all';
-      let filterSubject = 'all';
-      let filterSearch = '';
+      if (state.pomodorosDate !== localTodayISO()) {
+        state.pomodorosDate = localTodayISO();
+        state.pomodorosCount = 0;
+      }
+
+      let activeDate = clampPlanDate(localTodayISO());
+      let statusFilter = 'all';
+      let subjectFilter = 'all';
+      let searchQuery = '';
       let undoSnapshot = null;
       let toastTimer = null;
 
+      // Timer state (45 min Focus / 10 min Break)
+      const FOCUS_SECONDS = 45 * 60;
+      const BREAK_SECONDS = 10 * 60;
+      let timerMode = 'focus';
+      let remainingSeconds = FOCUS_SECONDS;
+      let timerInterval = null;
+
       function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          showToast('Could not save to localStorage. Storage may be full.', false);
-        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       }
 
-      /* ========================================================================
-         TOAST & UNDO
-         ======================================================================== */
-      const toastBox = document.getElementById('toast-box');
-      const toastMsg = document.getElementById('toast-message');
-      const toastUndoBtn = document.getElementById('toast-undo-btn');
-
-      function showToast(message, allowUndo) {
-        toastMsg.textContent = message;
-        toastUndoBtn.style.display = allowUndo && undoSnapshot ? 'inline-flex' : 'none';
-        toastBox.classList.remove('toast-hidden');
+      function showToast(msg, canUndo) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+        const undoBtn = document.getElementById('toast-undo-btn');
+        toastMsg.textContent = msg;
+        undoBtn.hidden = !canUndo;
+        toast.hidden = false;
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
-          toastBox.classList.add('toast-hidden');
+          toast.hidden = true;
         }, 6500);
       }
 
-      toastUndoBtn.addEventListener('click', () => {
-        if (!undoSnapshot) return;
-        state = JSON.parse(undoSnapshot);
-        undoSnapshot = null;
-        saveState();
-        renderAll();
-        showToast('Previous state restored.', false);
-      });
-
-      /* ========================================================================
-         AUTO-RESCHEDULING ENGINE (BUFFER-FIRST & PUSH-FORWARD)
-         ======================================================================== */
-      function getAllCandidateDates(afterIso) {
-        const dates = [];
-        let cursor = addDaysIso(afterIso, 1);
-        const limit = '2027-01-20';
-        while (cursor <= limit) {
-          dates.push(cursor);
-          cursor = addDaysIso(cursor, 1);
-        }
-        return dates;
+      function snapshotForUndo() {
+        undoSnapshot = JSON.parse(JSON.stringify(state.tasks));
       }
 
-      function countRescheduledOnDate(iso) {
-        return state.tasks.filter(t => t.currentDate === iso && t.rescheduledFrom && t.status !== 'missed').length;
-      }
-
-      function findBufferFirstTarget(afterIso) {
-        const candidates = getAllCandidateDates(afterIso);
-        const cap = 2;
-
-        // Priority 1: Designated buffer days
-        for (const d of candidates) {
-          if (BUFFER_DATES.has(d) && countRescheduledOnDate(d) < cap) return d;
-        }
-        // Priority 2: Weekends & Holidays
-        for (const d of candidates) {
-          const type = getDayType(d);
-          if ((type === 'Weekend' || type === 'Holiday') && countRescheduledOnDate(d) < cap) return d;
-        }
-        // Priority 3: Any future day with fewest rescheduled tasks (< cap)
-        const open = candidates
-          .map(d => ({ date: d, count: countRescheduledOnDate(d) }))
-          .filter(x => x.count < cap)
-          .sort((a, b) => a.count - b.count || a.date.localeCompare(b.date));
-        if (open.length > 0) return open[0].date;
-
-        // Fallback: Jan 20
-        return '2027-01-20';
-      }
-
-      function handleMissTask(taskId) {
-        const task = state.tasks.find(t => t.id === taskId);
-        if (!task || task.status === 'missed') return;
-
-        undoSnapshot = JSON.stringify(state);
-
-        if (state.rescheduleMode === 'buffer-first') {
-          const targetDate = findBufferFirstTarget(task.currentDate);
-          const cloneId = generateId('resched');
-
-          task.status = 'missed';
-          task.movedToDate = targetDate;
-          task.linkedCloneId = cloneId;
-
-          state.tasks.push({
-            id: cloneId,
-            originalDate: task.originalDate,
-            currentDate: targetDate,
-            track: task.track,
-            subject: task.subject,
-            title: task.title,
-            status: 'pending',
-            rescheduledFrom: task.currentDate,
-            movedToDate: null,
-            linkedCloneId: null,
-            sourceMissedId: task.id
-          });
-
-          saveState();
-          renderAll();
-          showToast(`Missed task moved to ${formatShortDate(targetDate)} (Buffer-First).`, true);
-        } else {
-          // Push-Forward: mark current slot missed, cascade this task and subsequent pending tasks on same track by +1 day
-          const track = task.track;
-          const startDate = task.currentDate;
-          const nextDate = addDaysIso(startDate, 1);
-
-          // Collect all pending tasks on this track strictly after startDate, sorted descending so dates shift cleanly
-          const subsequent = state.tasks
-            .filter(t => t.track === track && t.status === 'pending' && t.currentDate > startDate && t.id !== task.id)
-            .sort((a, b) => b.currentDate.localeCompare(a.currentDate));
-
-          subsequent.forEach(t => {
-            t.currentDate = addDaysIso(t.currentDate, 1);
-          });
-
-          const cloneId = generateId('push');
-          task.status = 'missed';
-          task.movedToDate = nextDate;
-          task.linkedCloneId = cloneId;
-
-          state.tasks.push({
-            id: cloneId,
-            originalDate: task.originalDate,
-            currentDate: nextDate,
-            track: task.track,
-            subject: task.subject,
-            title: task.title,
-            status: 'pending',
-            rescheduledFrom: startDate,
-            movedToDate: null,
-            linkedCloneId: null,
-            sourceMissedId: task.id
-          });
-
-          saveState();
-          renderAll();
-          showToast(`Pushed forward to ${formatShortDate(nextDate)} (+1 day cascade).`, true);
+      function playChime() {
+        if (!state.soundOn) return;
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+          osc.frequency.setValueAtTime(880, ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.55);
+        } catch (e) {
+          // ignore audio block
         }
       }
 
-      function handleToggleDone(taskId) {
-        const task = state.tasks.find(t => t.id === taskId);
-        if (!task) return;
-
-        undoSnapshot = JSON.stringify(state);
-
-        if (task.status === 'done') {
-          task.status = 'pending';
-        } else {
-          // If restoring from missed directly to done, remove linked clone cleanly
-          if (task.status === 'missed' && task.linkedCloneId) {
-            state.tasks = state.tasks.filter(t => t.id !== task.linkedCloneId);
-            task.linkedCloneId = null;
-            task.movedToDate = null;
-          }
-          task.status = 'done';
-        }
-
-        saveState();
-        renderAll();
-      }
-
-      function handleRestoreMissed(taskId) {
-        const task = state.tasks.find(t => t.id === taskId);
-        if (!task || task.status !== 'missed') return;
-
-        undoSnapshot = JSON.stringify(state);
-
-        if (task.linkedCloneId) {
-          state.tasks = state.tasks.filter(t => t.id !== task.linkedCloneId);
-          task.linkedCloneId = null;
-        }
-        task.movedToDate = null;
-        task.status = 'pending';
-
-        saveState();
-        renderAll();
-        showToast(`Restored task to ${formatShortDate(task.currentDate)}.`, true);
-      }
-
-      function handleManualMove(taskId, newDate) {
-        const task = state.tasks.find(t => t.id === taskId);
-        if (!task || !newDate || task.currentDate === newDate) return;
-
-        undoSnapshot = JSON.stringify(state);
-        task.currentDate = newDate;
-
-        // Keep source missed task's movedToDate in sync
-        if (task.sourceMissedId) {
-          const src = state.tasks.find(t => t.id === task.sourceMissedId);
-          if (src) src.movedToDate = newDate;
-        }
-
-        saveState();
-        renderAll();
-        showToast(`Moved catch-up task to ${formatShortDate(newDate)}.`, true);
-      }
-
-      /* ========================================================================
-         COUNTDOWNS (HEADER)
-         ======================================================================== */
+      // Countdowns & Phase Header
       function updateCountdowns() {
         const now = new Date();
-        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-        const testDate = parseIsoDate(TEST_EXAM_DATE);
-        const hscDate = parseIsoDate(HSC_EXAM_DATE);
+        const [ty, tm, td] = TEST_EXAM_DATE.split('-').map(Number);
+        const testDays = Math.max(0, Math.ceil((new Date(ty, tm - 1, td) - todayMidnight) / 86400000));
+        document.getElementById('test-countdown').textContent = `${testDays}d`;
 
-        const daysToTest = Math.max(0, Math.ceil((testDate - todayStart) / 86400000));
-        const daysToHsc = Math.max(0, Math.ceil((hscDate - todayStart) / 86400000));
+        const [hy, hm, hd] = HSC_EXAM_DATE.split('-').map(Number);
+        const hscDays = Math.max(0, Math.ceil((new Date(hy, hm - 1, hd) - todayMidnight) / 86400000));
+        document.getElementById('hsc-countdown').textContent = `${hscDays}d`;
 
-        document.getElementById('countdown-test').textContent = `${numFmt.format(daysToTest)}d`;
-        document.getElementById('countdown-hsc').textContent = `${numFmt.format(daysToHsc)}d`;
-
-        const sleepCfg = SLEEP_OPTIONS[state.sleepCutoffIndex] || SLEEP_OPTIONS[2];
-        document.getElementById('btn-sleep-toggle').textContent = sleepCfg.label;
-
-        const targetSleep = new Date(now.getFullYear(), now.getMonth(), now.getDate(), sleepCfg.hour, sleepCfg.minute, 0);
-        const sleepEl = document.getElementById('countdown-sleep');
-        if (now >= targetSleep) {
+        const [sh, sm] = state.sleepCutoff.split(':').map(Number);
+        const sleepTarget = new Date(now.getFullYear(), now.getMonth(), now.getDate(), sh, sm, 0);
+        const diffMs = sleepTarget - now;
+        const sleepEl = document.getElementById('sleep-countdown');
+        if (diffMs <= 0) {
           sleepEl.textContent = 'Past cutoff';
+          sleepEl.style.color = 'var(--warn)';
         } else {
-          const diffMs = targetSleep - now;
           const hrs = Math.floor(diffMs / 3600000);
           const mins = Math.floor((diffMs % 3600000) / 60000);
           sleepEl.textContent = `${hrs}h ${String(mins).padStart(2, '0')}m`;
+          sleepEl.style.color = 'var(--ink)';
+        }
+
+        const todayIso = localTodayISO();
+        const phasePill = document.getElementById('phase-indicator');
+        if (todayIso <= '2026-12-15') {
+          phasePill.textContent = 'Phase 1: Science Fair + College (8 AM–2 PM)';
+        } else {
+          phasePill.textContent = 'Phase 2: Full-Throttle Sprint (At Home)';
         }
       }
 
-      function renderPomodoro() {
-        const mins = Math.floor(pomoSecondsLeft / 60);
-        const secs = pomoSecondsLeft % 60;
-        document.getElementById('pomo-time').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-        document.getElementById('pomo-start-pause').textContent = pomoInterval ? 'Pause' : 'Start';
-        document.getElementById('pomo-mode-focus').classList.toggle('is-active', pomoMode === 'focus');
-        document.getElementById('pomo-mode-break').classList.toggle('is-active', pomoMode === 'break');
-        document.getElementById('pomo-completed-label').textContent =
-          `${numFmt.format(state.pomodoroCount)} ${state.pomodoroCount === 1 ? 'session' : 'sessions'} completed today`;
-        const soundBtn = document.getElementById('pomo-sound-toggle');
-        soundBtn.textContent = state.pomodoroSound ? 'Sound: On' : 'Sound: Off';
-        soundBtn.setAttribute('aria-pressed', String(state.pomodoroSound));
+      // Timer Logic
+      function renderTimer() {
+        const mins = Math.floor(remainingSeconds / 60);
+        const secs = remainingSeconds % 60;
+        document.getElementById('timer-display').textContent =
+          `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        document.getElementById('pomodoro-count').textContent =
+          `${state.pomodorosCount} session${state.pomodorosCount === 1 ? '' : 's'} (45m) completed today`;
+        document.getElementById('timer-toggle-btn').textContent = timerInterval ? 'Pause' : 'Start';
+        document.getElementById('mode-focus-btn').setAttribute('aria-pressed', String(timerMode === 'focus'));
+        document.getElementById('mode-break-btn').setAttribute('aria-pressed', String(timerMode === 'break'));
+        const soundBtn = document.getElementById('timer-sound-btn');
+        soundBtn.setAttribute('aria-pressed', String(state.soundOn));
+        soundBtn.textContent = `Sound: ${state.soundOn ? 'On' : 'Off'}`;
       }
 
-      function stopPomodoro() {
-        if (pomoInterval) {
-          clearInterval(pomoInterval);
-          pomoInterval = null;
-        }
-      }
-
-      document.getElementById('pomo-start-pause').addEventListener('click', () => {
-        if (pomoInterval) {
-          stopPomodoro();
-          renderPomodoro();
+      function toggleTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          renderTimer();
           return;
         }
-        pomoInterval = setInterval(() => {
-          pomoSecondsLeft -= 1;
-          if (pomoSecondsLeft <= 0) {
-            stopPomodoro();
-            playBeep();
-            if (pomoMode === 'focus') {
-              state.pomodoroCount += 1;
-              state.pomodoroDate = getTodayIso();
+        timerInterval = setInterval(() => {
+          remainingSeconds -= 1;
+          if (remainingSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            playChime();
+            if (timerMode === 'focus') {
+              state.pomodorosDate = localTodayISO();
+              state.pomodorosCount += 1;
               saveState();
-              showToast('Focus session complete. Take a 5-minute break.', false);
-              pomoMode = 'break';
-              pomoSecondsLeft = 5 * 60;
+              timerMode = 'break';
+              remainingSeconds = BREAK_SECONDS;
+              showToast('45-minute focus block complete. Take a 10-minute break.', false);
             } else {
-              showToast('Break finished. Ready for the next focus block.', false);
-              pomoMode = 'focus';
-              pomoSecondsLeft = 25 * 60;
+              timerMode = 'focus';
+              remainingSeconds = FOCUS_SECONDS;
+              showToast('Break complete. Ready for the next 45-minute block.', false);
             }
           }
-          renderPomodoro();
+          renderTimer();
         }, 1000);
-        renderPomodoro();
-      });
+        renderTimer();
+      }
 
-      document.getElementById('pomo-reset').addEventListener('click', () => {
-        stopPomodoro();
-        pomoSecondsLeft = pomoMode === 'focus' ? 25 * 60 : 5 * 60;
-        renderPomodoro();
-      });
+      function resetTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        remainingSeconds = timerMode === 'focus' ? FOCUS_SECONDS : BREAK_SECONDS;
+        renderTimer();
+      }
 
-      document.getElementById('pomo-mode-focus').addEventListener('click', () => {
-        stopPomodoro();
-        pomoMode = 'focus';
-        pomoSecondsLeft = 25 * 60;
-        renderPomodoro();
-      });
+      // Missed Task Rescheduling
+      function missTask(taskId) {
+        const idx = state.tasks.findIndex((t) => t.id === taskId);
+        if (idx === -1) return;
+        snapshotForUndo();
+        const task = state.tasks[idx];
+        const oldDate = task.date;
 
-      document.getElementById('pomo-mode-break').addEventListener('click', () => {
-        stopPomodoro();
-        pomoMode = 'break';
-        pomoSecondsLeft = 5 * 60;
-        renderPomodoro();
-      });
+        if (state.engineMode === 'buffer') {
+          let targetDate = BUFFER_DATES.find((d) => d > oldDate);
+          if (!targetDate) {
+            const nextDay = addDaysISO(oldDate, 1);
+            targetDate = nextDay <= '2027-01-14' ? nextDay : '2027-01-14';
+          }
+          if (oldDate === '2027-01-14') {
+            task.catchUp = true;
+            task.rescheduledCount += 1;
+            saveState();
+            renderAll();
+            showToast('Moved to Catch-Up Queue (final sprint day reached).', true);
+            return;
+          }
+          task.date = targetDate;
+          task.done = false;
+          task.catchUp = true;
+          task.rescheduledCount += 1;
+          saveState();
+          renderAll();
+          showToast(`Rescheduled to ${formatHumanDate(targetDate)} (Buffer-First).`, true);
+        } else {
+          // Push-Forward: move missed task +1 day and shift future tasks on same track down by 1 day
+          const track = task.track;
+          const sameTrackFuture = state.tasks
+            .filter((t) => t.track === track && t.date >= oldDate && !t.done)
+            .sort((a, b) => a.date.localeCompare(b.date));
 
-      document.getElementById('pomo-sound-toggle').addEventListener('click', () => {
-        state.pomodoroSound = !state.pomodoroSound;
+          sameTrackFuture.forEach((t) => {
+            const next = addDaysISO(t.date, 1);
+            if (next <= '2027-01-14') {
+              t.date = next;
+            } else {
+              t.date = '2027-01-14';
+              t.catchUp = true;
+            }
+          });
+          task.done = false;
+          task.catchUp = true;
+          task.rescheduledCount += 1;
+          saveState();
+          renderAll();
+          showToast(`Pushed forward from ${formatHumanDate(oldDate)} (+1 day).`, true);
+        }
+      }
+
+      function toggleDone(taskId) {
+        const task = state.tasks.find((t) => t.id === taskId);
+        if (!task) return;
+        snapshotForUndo();
+        task.done = !task.done;
+        if (task.done) task.catchUp = false;
         saveState();
-        renderPomodoro();
-      });
+        renderAll();
+        showToast(task.done ? 'Marked complete.' : 'Reopened task.', true);
+      }
 
-      /* ========================================================================
-         RENDER HELPERS
-         ======================================================================== */
-      function createTaskCard(task) {
-        const card = document.createElement('article');
-        card.className = `task-card${task.status === 'done' ? ' is-done' : ''}${task.status === 'missed' ? ' is-missed' : ''}`;
+      function moveTaskToDate(taskId, newDate) {
+        const task = state.tasks.find((t) => t.id === taskId);
+        if (!task || !newDate || task.date === newDate) return;
+        snapshotForUndo();
+        task.date = newDate;
+        task.rescheduledCount += 1;
+        saveState();
+        renderAll();
+        showToast(`Moved to ${formatHumanDate(newDate)}.`, true);
+      }
 
-        const top = document.createElement('div');
-        top.className = 'task-top';
+      // Render Helpers
+      function getUniqueDates() {
+        const set = new Set(state.tasks.map((t) => t.date));
+        set.add(activeDate);
+        return Array.from(set).sort();
+      }
 
-        const info = document.createElement('div');
-        info.className = 'task-info';
+      function createTaskElement(task, showMoveDropdown) {
+        const card = document.createElement('div');
+        card.className = `task-card${task.done ? ' is-done' : ''}`;
+
+        const main = document.createElement('div');
+        main.className = 'task-main';
 
         const badges = document.createElement('div');
         badges.className = 'task-badges';
 
-        const dot = document.createElement('span');
-        dot.className = `status-dot ${task.status}`;
-        dot.setAttribute('aria-hidden', 'true');
-        badges.appendChild(dot);
+        const trackBadge = document.createElement('span');
+        trackBadge.className = `badge${task.subject === 'Science Project' ? ' badge-project' : ''}`;
+        trackBadge.textContent = task.track;
+        badges.appendChild(trackBadge);
 
-        const trackChip = document.createElement('span');
-        trackChip.className = `chip${task.track === 'pcm' ? ' chip-primary' : ''}`;
-        trackChip.textContent = task.track === 'pcm' ? 'Main PCM' : 'Safety';
-        badges.appendChild(trackChip);
+        const subjBadge = document.createElement('span');
+        subjBadge.className = 'badge';
+        subjBadge.textContent = task.subject;
+        badges.appendChild(subjBadge);
 
-        const subjChip = document.createElement('span');
-        subjChip.className = 'chip';
-        subjChip.textContent = task.subject;
-        badges.appendChild(subjChip);
-
-        if (task.rescheduledFrom) {
-          const reschedChip = document.createElement('span');
-          reschedChip.className = 'chip chip-danger';
-          reschedChip.textContent = `Rescheduled from ${formatShortDate(task.rescheduledFrom)}`;
-          badges.appendChild(reschedChip);
+        if (task.rescheduledCount > 0 && !task.done) {
+          const rBadge = document.createElement('span');
+          rBadge.className = 'badge badge-rescheduled';
+          rBadge.textContent = `Rescheduled ×${task.rescheduledCount}`;
+          badges.appendChild(rBadge);
         }
 
-        const titleEl = document.createElement('p');
-        titleEl.className = 'task-title';
-        titleEl.textContent = task.title;
-
-        info.appendChild(badges);
-        info.appendChild(titleEl);
-
-        if (task.status === 'missed' && task.movedToDate) {
-          const note = document.createElement('p');
-          note.className = 'task-note';
-          note.textContent = `Moved to ${formatShortDate(task.movedToDate)}`;
-          info.appendChild(note);
+        if (task.done) {
+          const dBadge = document.createElement('span');
+          dBadge.className = 'badge badge-done';
+          dBadge.textContent = 'Done';
+          badges.appendChild(dBadge);
         }
 
-        top.appendChild(info);
-        card.appendChild(top);
+        const p = document.createElement('p');
+        p.className = 'task-text';
+        p.textContent = task.text;
 
-        // Actions row
+        main.appendChild(badges);
+        main.appendChild(p);
+
         const actions = document.createElement('div');
         actions.className = 'task-actions';
 
-        const btnGroup = document.createElement('div');
-        btnGroup.className = 'task-btn-group';
-
         const doneBtn = document.createElement('button');
         doneBtn.type = 'button';
-        doneBtn.className = `btn-success${task.status === 'done' ? ' is-active' : ''}`;
-        doneBtn.textContent = task.status === 'done' ? 'Done' : 'Mark Done';
-        doneBtn.addEventListener('click', () => handleToggleDone(task.id));
-        btnGroup.appendChild(doneBtn);
+        doneBtn.className = 'btn-check';
+        doneBtn.setAttribute('aria-pressed', String(task.done));
+        doneBtn.textContent = task.done ? 'Done' : 'Mark Done';
+        doneBtn.addEventListener('click', () => toggleDone(task.id));
+        actions.appendChild(doneBtn);
 
-        if (task.status === 'missed') {
-          const restoreBtn = document.createElement('button');
-          restoreBtn.type = 'button';
-          restoreBtn.className = 'btn-secondary btn-sm';
-          restoreBtn.textContent = 'Restore';
-          restoreBtn.addEventListener('click', () => handleRestoreMissed(task.id));
-          btnGroup.appendChild(restoreBtn);
-        } else if (task.status === 'pending') {
+        if (!task.done) {
           const missBtn = document.createElement('button');
           missBtn.type = 'button';
-          missBtn.className = 'btn-danger-outline';
+          missBtn.className = 'btn-miss';
           missBtn.textContent = 'Miss';
-          missBtn.addEventListener('click', () => handleMissTask(task.id));
-          btnGroup.appendChild(missBtn);
+          missBtn.addEventListener('click', () => missTask(task.id));
+          actions.appendChild(missBtn);
+        }
+
+        if (showMoveDropdown && task.rescheduledCount > 0 && !task.done) {
+          const sel = document.createElement('select');
+          sel.className = 'move-select';
+          sel.setAttribute('aria-label', 'Move rescheduled task to another date');
+          BUFFER_DATES.forEach((bd) => {
+            const opt = document.createElement('option');
+            opt.value = bd;
+            opt.textContent = `Move: ${bd.slice(5)}`;
+            if (bd === task.date) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          sel.addEventListener('change', (e) => moveTaskToDate(task.id, e.target.value));
+          actions.appendChild(sel);
         }
 
         const editBtn = document.createElement('button');
         editBtn.type = 'button';
-        editBtn.className = 'btn-ghost btn-sm';
+        editBtn.className = 'btn-ghost';
         editBtn.textContent = 'Edit';
-        editBtn.addEventListener('click', () => openTaskModal(task));
-        btnGroup.appendChild(editBtn);
+        editBtn.addEventListener('click', () => openEditModal(task));
+        actions.appendChild(editBtn);
 
-        actions.appendChild(btnGroup);
-
-        // Manual date selector for rescheduled tasks
-        if (task.rescheduledFrom && task.status === 'pending') {
-          const moveWrap = document.createElement('div');
-          moveWrap.className = 'manual-move-wrap';
-
-          const moveLabel = document.createElement('label');
-          const selectId = `move_${task.id}`;
-          moveLabel.htmlFor = selectId;
-          moveLabel.textContent = 'Move to';
-
-          const moveSelect = document.createElement('select');
-          moveSelect.id = selectId;
-          const allDates = getAllCandidateDates('2026-12-02');
-          allDates.forEach(iso => {
-            const opt = document.createElement('option');
-            opt.value = iso;
-            opt.textContent = formatShortDate(iso);
-            if (iso === task.currentDate) opt.selected = true;
-            moveSelect.appendChild(opt);
-          });
-          moveSelect.addEventListener('change', (e) => handleManualMove(task.id, e.target.value));
-
-          moveWrap.appendChild(moveLabel);
-          moveWrap.appendChild(moveSelect);
-          actions.appendChild(moveWrap);
-        }
-
+        card.appendChild(main);
         card.appendChild(actions);
         return card;
       }
 
       function renderActiveDay() {
-        document.getElementById('active-day-subtitle').textContent = formatFullDate(activeDate);
-
-        const chipsWrap = document.getElementById('active-day-chips');
-        chipsWrap.innerHTML = '';
-
-        const typeChip = document.createElement('span');
-        typeChip.className = 'chip';
-        typeChip.textContent = getDayType(activeDate);
-        chipsWrap.appendChild(typeChip);
-
-        if (BUFFER_DATES.has(activeDate)) {
-          const bufChip = document.createElement('span');
-          bufChip.className = 'chip chip-primary';
-          bufChip.textContent = 'Catch-Up Buffer Day';
-          chipsWrap.appendChild(bufChip);
+        document.getElementById('active-date-title').textContent = formatHumanDate(activeDate);
+        const hintEl = document.getElementById('active-schedule-hint');
+        if (activeDate <= '2026-12-14') {
+          hintEl.textContent = 'College (8:00 AM–2:00 PM) + 3h Science Project at home + 1.5h Light Study before 11:00 PM sleep.';
+        } else if (activeDate === '2026-12-15') {
+          hintEl.textContent = 'Science Fair Exhibition + Travel Home. Unpack and prepare for Dec 16 full sprint.';
+        } else if (activeDate >= '2027-01-10') {
+          hintEl.textContent = 'Exam Lockdown Week: Past 5 years’ Board CQs, MCQs & formula audit.';
+        } else {
+          hintEl.textContent = 'Full Sprint at Home: 45m focus blocks across Main PCM + Safety subject, lights out 11:00 PM.';
         }
 
-        const dayTasks = state.tasks.filter(t => t.currentDate === activeDate);
-        const doneCount = dayTasks.filter(t => t.status === 'done').length;
-        const countChip = document.createElement('span');
-        countChip.className = 'chip tabular';
-        countChip.textContent = `${doneCount} / ${dayTasks.length} Done`;
-        chipsWrap.appendChild(countChip);
-
-        const listEl = document.getElementById('active-day-tasks');
-        listEl.innerHTML = '';
-
+        const container = document.getElementById('active-day-tasks');
+        container.innerHTML = '';
+        const dayTasks = state.tasks.filter((t) => t.date === activeDate);
         if (dayTasks.length === 0) {
-          const empty = document.createElement('div');
-          empty.className = 'empty-state';
-          empty.textContent = 'No tasks scheduled for this date. Use Add Task to assign one.';
-          listEl.appendChild(empty);
+          const empty = document.createElement('p');
+          empty.className = 'panel-meta';
+          empty.textContent = 'No tasks scheduled for this date. Use Add Task to insert a custom target.';
+          container.appendChild(empty);
           return;
         }
-
-        // Order: Main PCM first, Safety second, Rescheduled catch-ups after
-        const ordered = [...dayTasks].sort((a, b) => {
-          const aR = a.rescheduledFrom ? 1 : 0;
-          const bR = b.rescheduledFrom ? 1 : 0;
-          if (aR !== bR) return aR - bR;
-          if (a.track !== b.track) return a.track === 'pcm' ? -1 : 1;
-          return 0;
+        dayTasks.forEach((task) => {
+          container.appendChild(createTaskElement(task, true));
         });
-
-        ordered.forEach(t => listEl.appendChild(createTaskCard(t)));
-      }
-
-      function renderRescheduleMode() {
-        const isBuffer = state.rescheduleMode === 'buffer-first';
-        document.getElementById('mode-buffer-first').classList.toggle('is-active', isBuffer);
-        document.getElementById('mode-push-forward').classList.toggle('is-active', !isBuffer);
-        document.getElementById('reschedule-mode-desc').textContent = isBuffer
-          ? 'Moves missed tasks to the next designated buffer or weekend slot without shifting your other dates.'
-          : 'Moves the missed task to tomorrow and shifts subsequent pending tasks on the same track forward by 1 day.';
       }
 
       function renderProgress() {
-        // Count active tasks (exclude missed originals that have a rescheduled clone so totals stay accurate)
-        const activeTasks = state.tasks.filter(t => t.status !== 'missed');
-        const doneTasks = activeTasks.filter(t => t.status === 'done');
-        const total = activeTasks.length;
-        const done = doneTasks.length;
-        const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+        const total = state.tasks.length;
+        const completed = state.tasks.filter((t) => t.done).length;
+        const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
 
-        document.getElementById('overall-progress-label').textContent =
-          `${numFmt.format(done)} / ${numFmt.format(total)} (${pct}%)`;
-        const bar = document.getElementById('overall-progress-bar');
-        bar.style.width = `${pct}%`;
-        bar.classList.toggle('is-complete', pct === 100 && total > 0);
+        document.getElementById('progress-summary').textContent = `${completed} / ${total} (${pct}%)`;
+        const bar = document.getElementById('progress-bar');
+        bar.setAttribute('aria-valuenow', String(pct));
+        document.getElementById('progress-fill').style.width = `${pct}%`;
 
-        const grid = document.getElementById('subject-breakdown');
-        grid.innerHTML = '';
+        const catchupCount = state.tasks.filter((t) => t.catchUp && !t.done).length;
+        document.getElementById('catchup-count').textContent = String(catchupCount);
 
-        TRACKED_SUBJECTS.forEach(subj => {
-          const subjTasks = activeTasks.filter(t => t.subject === subj);
-          const subjDone = subjTasks.filter(t => t.status === 'done').length;
-          const subjTotal = subjTasks.length;
-          const subjPct = subjTotal === 0 ? 0 : Math.round((subjDone / subjTotal) * 100);
-
-          const row = document.createElement('div');
-          row.className = 'subject-row';
-
-          const head = document.createElement('div');
-          head.className = 'subject-row-head';
-          const nameSpan = document.createElement('span');
-          nameSpan.textContent = subj;
-          const statSpan = document.createElement('span');
-          statSpan.className = 'tabular';
-          statSpan.textContent = `${subjDone} / ${subjTotal}`;
-          head.appendChild(nameSpan);
-          head.appendChild(statSpan);
-
-          const track = document.createElement('div');
-          track.className = 'subject-track';
-          const fill = document.createElement('div');
-          fill.className = 'subject-fill';
-          fill.style.width = `${subjPct}%`;
-          track.appendChild(fill);
-
-          row.appendChild(head);
-          row.appendChild(track);
-          grid.appendChild(row);
+        const subjects = ['Science Project', 'Physics', 'Chemistry', 'Higher Math', 'Biology', 'ICT', 'Bangla / Eng'];
+        const breakdownEl = document.getElementById('subject-breakdown');
+        breakdownEl.innerHTML = '';
+        subjects.forEach((subj) => {
+          const list = state.tasks.filter((t) => t.subject === subj);
+          if (list.length === 0) return;
+          const doneCount = list.filter((t) => t.done).length;
+          const chip = document.createElement('span');
+          chip.className = 'mini-stat';
+          chip.textContent = `${subj}: ${doneCount}/${list.length}`;
+          breakdownEl.appendChild(chip);
         });
       }
 
-      function renderProgressLine() {
-        const doneTasks = state.tasks
-          .filter(t => t.status === 'done')
-          .sort((a, b) => b.currentDate.localeCompare(a.currentDate))
-          .slice(0, 3);
+      function renderTutorLine() {
+        const doneTasks = state.tasks.filter((t) => t.done);
+        const recentDone = doneTasks
+          .slice(-3)
+          .map((t) => t.text.split(':')[0].trim())
+          .join('; ');
+        const nextTask = state.tasks.find((t) => !t.done);
+        const weakText = state.weakNote.trim() || 'None';
+        const doneText = recentDone || 'None yet';
+        const nextText = nextTask ? `${nextTask.text} (${nextTask.date})` : 'All sprint targets complete';
 
-        const doneText = doneTasks.length > 0
-          ? doneTasks.map(t => `${t.subject}: ${t.title.split(':')[0]}`).join('; ')
-          : 'None yet';
-
-        const missedTasks = state.tasks.filter(t => t.status === 'missed');
-        const autoWeak = missedTasks.length > 0
-          ? missedTasks.slice(-2).map(t => t.title.split(':')[0]).join(', ')
-          : 'None';
-
-        const weakText = state.weakSpotNote.trim() ? state.weakSpotNote.trim() : autoWeak;
-
-        const nextPcm = state.tasks
-          .filter(t => t.track === 'pcm' && t.status === 'pending')
-          .sort((a, b) => a.currentDate.localeCompare(b.currentDate))[0];
-
-        const nextText = nextPcm
-          ? `${nextPcm.title} (${formatShortDate(nextPcm.currentDate)})`
-          : 'All PCM tasks completed';
-
-        const line = `Done: ${doneText}. Weak: ${weakText}. Next: ${nextText}.`;
-        document.getElementById('progress-line-code').textContent = line;
+        document.getElementById('tutor-progress-code').textContent =
+          `Done: ${doneText}. Weak: ${weakText}. Next: ${nextText}.`;
       }
 
-      function renderSchedule() {
-        const catchUpCount = state.tasks.filter(t => t.rescheduledFrom && t.status === 'pending').length;
-        const catchUpBtn = document.getElementById('btn-catchup-queue');
-        if (catchUpCount > 0) {
-          catchUpBtn.style.display = 'inline-flex';
-          catchUpBtn.textContent = `Catch-Up Queue (${catchUpCount})`;
-        } else {
-          catchUpBtn.style.display = 'none';
-          if (filterStatus === 'catchup') {
-            filterStatus = 'all';
-            syncFilterTabs();
-          }
-        }
-
+      function renderScheduleList() {
         const container = document.getElementById('schedule-container');
         container.innerHTML = '';
+        const q = searchQuery.trim().toLowerCase();
 
-        const query = filterSearch.trim().toLowerCase();
-        const filteredTasks = state.tasks.filter(t => {
-          if (filterStatus === 'pending' && t.status !== 'pending') return false;
-          if (filterStatus === 'done' && t.status !== 'done') return false;
-          if (filterStatus === 'missed' && !(t.status === 'missed' || t.rescheduledFrom)) return false;
-          if (filterStatus === 'catchup' && !(t.rescheduledFrom && t.status === 'pending')) return false;
-          if (filterSubject !== 'all' && t.subject !== filterSubject) return false;
-          if (query && !(`${t.title} ${t.subject} ${t.currentDate}`.toLowerCase().includes(query))) return false;
+        const filtered = state.tasks.filter((t) => {
+          if (statusFilter === 'pending' && t.done) return false;
+          if (statusFilter === 'done' && !t.done) return false;
+          if (statusFilter === 'rescheduled' && t.rescheduledCount === 0) return false;
+          if (statusFilter === 'catchup' && (!t.catchUp || t.done)) return false;
+          if (subjectFilter !== 'all' && t.subject !== subjectFilter) return false;
+          if (q && !t.text.toLowerCase().includes(q) && !t.subject.toLowerCase().includes(q)) return false;
           return true;
         });
 
-        if (filteredTasks.length === 0) {
+        if (filtered.length === 0) {
           const empty = document.createElement('div');
           empty.className = 'empty-state';
-          empty.textContent = 'No tasks match your current filters.';
+          empty.textContent = 'No tasks match your current filter. Clear the search or switch filter tabs.';
           container.appendChild(empty);
           return;
         }
 
-        // Group by date
-        const byDate = new Map();
-        filteredTasks.forEach(t => {
-          if (!byDate.has(t.currentDate)) byDate.set(t.currentDate, []);
-          byDate.get(t.currentDate).push(t);
+        const groups = new Map();
+        filtered.forEach((t) => {
+          if (!groups.has(t.date)) groups.set(t.date, []);
+          groups.get(t.date).push(t);
         });
 
-        const allDatesSorted = Array.from(byDate.keys()).sort();
+        const todayIso = localTodayISO();
+        Array.from(groups.keys())
+          .sort()
+          .forEach((dateIso) => {
+            const section = document.createElement('section');
+            section.className = `day-group${dateIso === todayIso ? ' is-today' : ''}`;
 
-        // Build Week groups + optional Extended Catch-Up Week (Jan 11+)
-        const groups = WEEKS.map(w => ({
-          title: w.title,
-          dates: allDatesSorted.filter(d => d >= w.start && d <= w.end)
-        }));
+            const header = document.createElement('div');
+            header.className = 'day-group-header';
 
-        const overflowDates = allDatesSorted.filter(d => d > '2027-01-10' || d < '2026-12-03');
-        if (overflowDates.length > 0) {
-          groups.push({
-            title: 'Extended Catch-Up & Custom Dates',
-            dates: overflowDates
-          });
-        }
+            const title = document.createElement('h3');
+            title.className = 'day-group-title tabular';
+            title.textContent = formatHumanDate(dateIso);
 
-        groups.forEach(g => {
-          if (g.dates.length === 0) return;
-
-          const sec = document.createElement('section');
-          sec.className = 'week-section';
-
-          const wTasks = g.dates.flatMap(d => byDate.get(d)).filter(t => t.status !== 'missed');
-          const wDone = wTasks.filter(t => t.status === 'done').length;
-
-          const header = document.createElement('div');
-          header.className = 'week-header';
-          const h3 = document.createElement('h3');
-          h3.className = 'week-title';
-          h3.textContent = g.title;
-          const stats = document.createElement('span');
-          stats.className = 'week-stats tabular';
-          stats.textContent = `${wDone} / ${wTasks.length} completed`;
-          header.appendChild(h3);
-          header.appendChild(stats);
-          sec.appendChild(header);
-
-          const rowsWrap = document.createElement('div');
-          rowsWrap.className = 'day-rows';
-
-          g.dates.forEach(iso => {
-            const row = document.createElement('div');
-            row.className = `day-row${iso === activeDate ? ' is-active-day' : ''}`;
-
-            const dateCol = document.createElement('div');
-            dateCol.className = 'day-row-date';
-
-            const dateBtn = document.createElement('button');
-            dateBtn.type = 'button';
-            dateBtn.className = 'day-date-btn tabular';
-            dateBtn.textContent = formatShortDate(iso);
-            dateBtn.addEventListener('click', () => {
-              activeDate = iso;
-              renderAll();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-            dateCol.appendChild(dateBtn);
-
-            const chipWrap = document.createElement('div');
-            chipWrap.className = 'day-meta-row';
-            const typeChip = document.createElement('span');
-            typeChip.className = 'chip';
-            typeChip.textContent = getDayType(iso);
-            chipWrap.appendChild(typeChip);
-
-            if (BUFFER_DATES.has(iso)) {
-              const bChip = document.createElement('span');
-              bChip.className = 'chip chip-primary';
-              bChip.textContent = 'Buffer';
-              chipWrap.appendChild(bChip);
+            if (dateIso === todayIso) {
+              const badge = document.createElement('span');
+              badge.className = 'today-tag';
+              badge.textContent = 'Today';
+              title.appendChild(badge);
             }
-            dateCol.appendChild(chipWrap);
 
-            const tasksCol = document.createElement('div');
-            tasksCol.className = 'day-row-tasks';
-            const dayTasks = byDate.get(iso).sort((a, b) => {
-              const aR = a.rescheduledFrom ? 1 : 0;
-              const bR = b.rescheduledFrom ? 1 : 0;
-              if (aR !== bR) return aR - bR;
-              return a.track === 'pcm' ? -1 : 1;
+            const phaseBadge = document.createElement('span');
+            phaseBadge.className = 'phase-tag';
+            if (dateIso <= '2026-12-15') {
+              phaseBadge.textContent = 'Science Fair + College';
+            } else if (dateIso >= '2027-01-10') {
+              phaseBadge.textContent = 'Exam Lockdown';
+            } else {
+              phaseBadge.textContent = 'Full Sprint';
+            }
+
+            header.appendChild(title);
+            header.appendChild(phaseBadge);
+
+            const items = document.createElement('div');
+            items.className = 'task-items';
+            groups.get(dateIso).forEach((task) => {
+              items.appendChild(createTaskElement(task, true));
             });
-            dayTasks.forEach(t => tasksCol.appendChild(createTaskCard(t)));
 
-            row.appendChild(dateCol);
-            row.appendChild(tasksCol);
-            rowsWrap.appendChild(row);
+            section.appendChild(header);
+            section.appendChild(items);
+            container.appendChild(section);
           });
-
-          sec.appendChild(rowsWrap);
-          container.appendChild(sec);
-        });
       }
 
-      function syncFilterTabs() {
-        document.querySelectorAll('.filter-tab').forEach(btn => {
-          const active = btn.dataset.filter === filterStatus;
-          btn.classList.toggle('is-active', active);
-          btn.setAttribute('aria-selected', String(active));
-        });
+      function renderEngineControls() {
+        const isBuffer = state.engineMode === 'buffer';
+        document.getElementById('engine-buffer-btn').setAttribute('aria-pressed', String(isBuffer));
+        document.getElementById('engine-push-btn').setAttribute('aria-pressed', String(!isBuffer));
+        document.getElementById('engine-desc').textContent = isBuffer
+          ? 'Moves missed tasks to the next open buffer or weekend catch-up slot without shifting your other dates.'
+          : 'Moves missed tasks to tomorrow and shifts subsequent tasks on that same track forward by 1 day.';
       }
 
       function renderAll() {
-        updateCountdowns();
+        renderEngineControls();
         renderActiveDay();
-        renderPomodoro();
-        renderRescheduleMode();
         renderProgress();
-        renderProgressLine();
-        renderSchedule();
+        renderTutorLine();
+        renderScheduleList();
       }
 
-      /* ========================================================================
-         EVENT LISTENERS — NAVIGATION, FILTERS, COPY, SLEEP
-         ======================================================================== */
-      document.getElementById('btn-prev-day').addEventListener('click', () => {
-        activeDate = addDaysIso(activeDate, -1);
-        renderAll();
-      });
-
-      document.getElementById('btn-next-day').addEventListener('click', () => {
-        activeDate = addDaysIso(activeDate, 1);
-        renderAll();
-      });
-
-      document.getElementById('btn-jump-today').addEventListener('click', () => {
-        activeDate = defaultActiveDate();
-        renderAll();
-      });
-
-      document.getElementById('btn-sleep-toggle').addEventListener('click', () => {
-        state.sleepCutoffIndex = (state.sleepCutoffIndex + 1) % SLEEP_OPTIONS.length;
-        saveState();
-        updateCountdowns();
-      });
-
-      document.getElementById('mode-buffer-first').addEventListener('click', () => {
-        state.rescheduleMode = 'buffer-first';
-        saveState();
-        renderRescheduleMode();
-      });
-
-      document.getElementById('mode-push-forward').addEventListener('click', () => {
-        state.rescheduleMode = 'push-forward';
-        saveState();
-        renderRescheduleMode();
-      });
-
-      const weakInput = document.getElementById('weak-spot-input');
-      weakInput.value = state.weakSpotNote || '';
-      weakInput.addEventListener('input', (e) => {
-        state.weakSpotNote = e.target.value;
-        saveState();
-        renderProgressLine();
-      });
-
-      document.getElementById('btn-copy-progress').addEventListener('click', () => {
-        const text = document.getElementById('progress-line-code').textContent;
-        const copyFallback = () => {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            document.execCommand('copy');
-            showToast('Progress Line copied to clipboard.', false);
-          } catch (err) {
-            showToast('Copy failed. Select the code block manually.', false);
-          }
-          document.body.removeChild(ta);
-        };
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text)
-            .then(() => showToast('Progress Line copied to clipboard.', false))
-            .catch(copyFallback);
-        } else {
-          copyFallback();
-        }
-      });
-
-      document.querySelectorAll('.filter-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          filterStatus = btn.dataset.filter;
-          syncFilterTabs();
-          renderSchedule();
-        });
-      });
-
-      document.getElementById('filter-subject').addEventListener('change', (e) => {
-        filterSubject = e.target.value;
-        renderSchedule();
-      });
-
-      document.getElementById('filter-search').addEventListener('input', (e) => {
-        filterSearch = e.target.value;
-        renderSchedule();
-      });
-
-      /* ========================================================================
-         MODALS: ADD / EDIT TASK & RESET CONFIRMATION
-         ======================================================================== */
+      // Modals
       const taskModal = document.getElementById('task-modal');
-      const taskForm = document.getElementById('task-form');
-      const taskError = document.getElementById('task-form-error');
-      const deleteTaskBtn = document.getElementById('btn-delete-task');
+      const resetModal = document.getElementById('reset-modal');
 
-      function openTaskModal(existingTask) {
-        taskError.textContent = '';
-        if (existingTask) {
-          document.getElementById('task-modal-title').textContent = 'Edit Task';
-          document.getElementById('task-edit-id').value = existingTask.id;
-          document.getElementById('task-date').value = existingTask.currentDate;
-          document.getElementById('task-track').value = existingTask.track;
-          document.getElementById('task-subject').value = existingTask.subject;
-          document.getElementById('task-title-input').value = existingTask.title;
-          deleteTaskBtn.style.display = 'inline-flex';
-        } else {
-          document.getElementById('task-modal-title').textContent = 'Add Task';
-          document.getElementById('task-edit-id').value = '';
-          document.getElementById('task-date').value = activeDate;
-          document.getElementById('task-track').value = 'pcm';
-          document.getElementById('task-subject').value = 'Physics';
-          document.getElementById('task-title-input').value = '';
-          deleteTaskBtn.style.display = 'none';
-        }
-        taskModal.classList.add('is-open');
-        document.getElementById('task-title-input').focus();
+      function openAddModal() {
+        document.getElementById('task-modal-title').textContent = 'Add Task';
+        document.getElementById('edit-task-id').value = '';
+        document.getElementById('task-date-input').value = activeDate;
+        document.getElementById('task-track-input').value = activeDate <= '2026-12-15' ? 'Science Project (3h)' : 'Main PCM Target';
+        document.getElementById('task-subject-input').value = activeDate <= '2026-12-15' ? 'Science Project' : 'Physics';
+        document.getElementById('task-text-input').value = '';
+        document.getElementById('delete-task-btn').hidden = true;
+        taskModal.showModal();
       }
 
-      function closeTaskModal() {
-        taskModal.classList.remove('is-open');
+      function openEditModal(task) {
+        document.getElementById('task-modal-title').textContent = 'Edit Task';
+        document.getElementById('edit-task-id').value = task.id;
+        document.getElementById('task-date-input').value = task.date;
+        document.getElementById('task-track-input').value = task.track;
+        document.getElementById('task-subject-input').value = task.subject;
+        document.getElementById('task-text-input').value = task.text;
+        document.getElementById('delete-task-btn').hidden = false;
+        taskModal.showModal();
       }
 
-      document.getElementById('btn-open-add').addEventListener('click', () => openTaskModal(null));
-      document.getElementById('btn-close-task-modal').addEventListener('click', closeTaskModal);
-      document.getElementById('btn-cancel-task-modal').addEventListener('click', closeTaskModal);
+      document.getElementById('open-add-btn').addEventListener('click', openAddModal);
+      document.getElementById('close-task-modal-btn').addEventListener('click', () => taskModal.close());
+      document.getElementById('cancel-task-btn').addEventListener('click', () => taskModal.close());
 
-      deleteTaskBtn.addEventListener('click', () => {
-        const editId = document.getElementById('task-edit-id').value;
-        if (!editId) return;
-        undoSnapshot = JSON.stringify(state);
-        state.tasks = state.tasks.filter(t => t.id !== editId);
-        saveState();
-        closeTaskModal();
-        renderAll();
-        showToast('Task deleted.', true);
-      });
-
-      taskForm.addEventListener('submit', (e) => {
+      document.getElementById('task-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        const editId = document.getElementById('task-edit-id').value;
-        const dateVal = document.getElementById('task-date').value;
-        const trackVal = document.getElementById('task-track').value;
-        const subjVal = document.getElementById('task-subject').value;
-        const titleVal = document.getElementById('task-title-input').value.trim();
+        const id = document.getElementById('edit-task-id').value;
+        const date = document.getElementById('task-date-input').value;
+        const track = document.getElementById('task-track-input').value;
+        const subject = document.getElementById('task-subject-input').value;
+        const text = document.getElementById('task-text-input').value.trim();
+        if (!text || !date) return;
 
-        if (!dateVal) {
-          taskError.textContent = 'Select a valid date.';
-          return;
-        }
-        if (!titleVal) {
-          taskError.textContent = 'Enter a chapter or topic description.';
-          return;
-        }
-
-        undoSnapshot = JSON.stringify(state);
-
-        if (editId) {
-          const target = state.tasks.find(t => t.id === editId);
-          if (target) {
-            target.currentDate = dateVal;
-            target.track = trackVal;
-            target.subject = subjVal;
-            target.title = titleVal;
+        snapshotForUndo();
+        if (id) {
+          const existing = state.tasks.find((t) => t.id === id);
+          if (existing) {
+            existing.date = date;
+            existing.track = track;
+            existing.subject = subject;
+            existing.text = text;
           }
           showToast('Task updated.', true);
         } else {
           state.tasks.push({
-            id: generateId('custom'),
-            originalDate: dateVal,
-            currentDate: dateVal,
-            track: trackVal,
-            subject: subjVal,
-            title: titleVal,
-            status: 'pending',
-            rescheduledFrom: null,
-            movedToDate: null,
-            linkedCloneId: null,
-            sourceMissedId: null
+            id: `custom-${Date.now()}`,
+            date,
+            track,
+            subject,
+            text,
+            done: false,
+            rescheduledCount: 0,
+            catchUp: false
           });
-          showToast(`Task added to ${formatShortDate(dateVal)}.`, true);
+          showToast('New task added.', true);
         }
-
         saveState();
-        closeTaskModal();
+        taskModal.close();
         renderAll();
+      });
+
+      document.getElementById('delete-task-btn').addEventListener('click', () => {
+        const id = document.getElementById('edit-task-id').value;
+        if (!id) return;
+        snapshotForUndo();
+        state.tasks = state.tasks.filter((t) => t.id !== id);
+        saveState();
+        taskModal.close();
+        renderAll();
+        showToast('Task deleted.', true);
       });
 
       // Reset Modal
-      const resetModal = document.getElementById('reset-modal');
-      function openResetModal() { resetModal.classList.add('is-open'); }
-      function closeResetModal() { resetModal.classList.remove('is-open'); }
-
-      document.getElementById('btn-open-reset').addEventListener('click', openResetModal);
-      document.getElementById('btn-close-reset-modal').addEventListener('click', closeResetModal);
-      document.getElementById('btn-cancel-reset').addEventListener('click', closeResetModal);
-      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
-        undoSnapshot = JSON.stringify(state);
-        state = createDefaultState();
-        weakInput.value = '';
+      document.getElementById('open-reset-btn').addEventListener('click', () => resetModal.showModal());
+      document.getElementById('close-reset-modal-btn').addEventListener('click', () => resetModal.close());
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => resetModal.close());
+      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+        snapshotForUndo();
+        state.tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
         saveState();
-        closeResetModal();
+        resetModal.close();
         renderAll();
-        showToast('Study plan reset to default 39-day schedule.', true);
+        showToast('Study plan reset to default 35-day schedule.', true);
       });
 
-      // Close modals on Escape or backdrop click
-      [taskModal, resetModal].forEach(modal => {
-        modal.addEventListener('click', (e) => {
-          if (e.target === modal) modal.classList.remove('is-open');
-        });
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          closeTaskModal();
-          closeResetModal();
-        }
-      });
-
-      /* ========================================================================
-         EXPORT & IMPORT JSON
-         ======================================================================== */
-      document.getElementById('btn-export').addEventListener('click', () => {
+      // Export & Import JSON
+      document.getElementById('export-btn').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `hsc-2027-tracker-${getTodayIso()}.json`;
-        document.body.appendChild(a);
+        a.download = `hsc-2027-tracker-${localTodayISO()}.json`;
         a.click();
-        document.body.removeChild(a);
         URL.revokeObjectURL(url);
         showToast('JSON backup exported.', false);
       });
 
-      const importInput = document.getElementById('import-file-input');
-      document.getElementById('btn-import').addEventListener('click', () => {
-        importInput.value = '';
-        importInput.click();
+      document.getElementById('import-btn').addEventListener('click', () => {
+        document.getElementById('import-file').click();
       });
 
-      importInput.addEventListener('change', (e) => {
+      document.getElementById('import-file').addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
           try {
             const parsed = JSON.parse(String(reader.result));
-            if (!parsed || !Array.isArray(parsed.tasks)) {
-              showToast('Invalid backup file: missing tasks array.', false);
-              return;
-            }
-            undoSnapshot = JSON.stringify(state);
-            state = { ...createDefaultState(), ...parsed };
-            weakInput.value = state.weakSpotNote || '';
+            if (!Array.isArray(parsed.tasks)) throw new Error('Invalid format');
+            snapshotForUndo();
+            state.tasks = parsed.tasks;
+            if (parsed.engineMode) state.engineMode = parsed.engineMode;
+            if (parsed.sleepCutoff) state.sleepCutoff = parsed.sleepCutoff;
+            if (typeof parsed.weakNote === 'string') state.weakNote = parsed.weakNote;
             saveState();
             renderAll();
-            showToast('Backup imported successfully.', true);
+            showToast('Backup restored from JSON.', true);
           } catch (err) {
-            showToast('Could not parse JSON file. Check file format.', false);
+            showToast('Invalid JSON file. Could not import.', false);
           }
+          e.target.value = '';
         };
         reader.readAsText(file);
       });
 
-      /* ========================================================================
-         INITIALIZE
-         ======================================================================== */
-      renderAll();
+      // Event Listeners
+      document.getElementById('prev-day-btn').addEventListener('click', () => {
+        const dates = getUniqueDates();
+        const idx = dates.indexOf(activeDate);
+        if (idx > 0) {
+          activeDate = dates[idx - 1];
+          renderActiveDay();
+        }
+      });
+
+      document.getElementById('next-day-btn').addEventListener('click', () => {
+        const dates = getUniqueDates();
+        const idx = dates.indexOf(activeDate);
+        if (idx !== -1 && idx < dates.length - 1) {
+          activeDate = dates[idx + 1];
+          renderActiveDay();
+        }
+      });
+
+      document.getElementById('today-day-btn').addEventListener('click', () => {
+        activeDate = clampPlanDate(localTodayISO());
+        renderActiveDay();
+      });
+
+      document.getElementById('mode-focus-btn').addEventListener('click', () => {
+        timerMode = 'focus';
+        resetTimer();
+      });
+
+      document.getElementById('mode-break-btn').addEventListener('click', () => {
+        timerMode = 'break';
+        resetTimer();
+      });
+
+      document.getElementById('timer-toggle-btn').addEventListener('click', toggleTimer);
+      document.getElementById('timer-reset-btn').addEventListener('click', resetTimer);
+      document.getElementById('timer-sound-btn').addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        saveState();
+        renderTimer();
+      });
+
+      document.getElementById('engine-buffer-btn').addEventListener('click', () => {
+        state.engineMode = 'buffer';
+        saveState();
+        renderEngineControls();
+      });
+
+      document.getElementById('engine-push-btn').addEventListener('click', () => {
+        state.engineMode = 'push';
+        saveState();
+        renderEngineControls();
+      });
+
+      const sleepSelect = document.getElementById('sleep-time-select');
+      sleepSelect.value = state.sleepCutoff;
+      sleepSelect.addEventListener('change', (e) => {
+        state.sleepCutoff = e.target.value;
+        saveState();
+        updateCountdowns();
+      });
+
+      const weakInput = document.getElementById('weak-note-input');
+      weakInput.value = state.weakNote;
+      weakInput.addEventListener('input', (e) => {
+        state.weakNote = e.target.value;
+        saveState();
+        renderTutorLine();
+      });
+
+      document.getElementById('copy-line-btn').addEventListener('click', async () => {
+        const text = document.getElementById('tutor-progress-code').textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Progress line copied to clipboard.', false);
+        } catch (err) {
+          showToast('Copy failed—select the code box manually.', false);
+        }
+      });
+
+      document.querySelectorAll('.filter-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          statusFilter = btn.dataset.status;
+          document.querySelectorAll('.filter-tab').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderScheduleList();
+        });
+      });
+
+      document.getElementById('subject-filter').addEventListener('change', (e) => {
+        subjectFilter = e.target.value;
+        renderScheduleList();
+      });
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderScheduleList();
+      });
+
+      document.getElementById('toast-undo-btn').addEventListener('click', () => {
+        if (!undoSnapshot) return;
+        state.tasks = undoSnapshot;
+        undoSnapshot = null;
+        saveState();
+        renderAll();
+        document.getElementById('toast').hidden = true;
+      });
+
+      // Init
+      updateCountdowns();
       setInterval(updateCountdowns, 30000);
+      renderTimer();
+      renderAll();
     })();
   </script>
 </body>
