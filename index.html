@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#010102" />
-  <title>HSC 2027 Study Tracker</title>
+  <title>HSC 2027 PCMB Sprint Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -67,11 +67,23 @@
       overflow-x: hidden;
     }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     .skip-link {
       position: absolute;
       left: -9999px;
       top: 8px;
-      background: var(--primary);
+      background-color: var(--primary);
       color: var(--on-primary);
       padding: 8px 14px;
       border-radius: var(--r-md);
@@ -162,7 +174,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Top Bar */
+    /* Sticky Top Navigation */
     .top-bar {
       position: sticky;
       top: 0;
@@ -179,7 +191,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .brand-group {
@@ -207,7 +219,6 @@
     .phase-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       padding: 3px 10px;
       border-radius: var(--r-pill);
       background-color: var(--surface-2);
@@ -221,7 +232,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
+      gap: 10px;
     }
 
     .stat-chip {
@@ -266,7 +277,7 @@
       gap: 8px;
     }
 
-    /* Main Layout */
+    /* Main Workspace */
     .container {
       max-width: 1280px;
       margin: 0 auto;
@@ -278,7 +289,7 @@
 
     .dashboard-grid {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: 1.4fr 1fr;
       gap: 16px;
       align-items: start;
     }
@@ -343,21 +354,88 @@
       color: var(--ink);
     }
 
+    .active-date-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
     .active-date-heading {
       font-size: 20px;
       font-weight: 600;
       letter-spacing: -0.3px;
-      margin: 0 0 4px 0;
+      margin: 0;
       color: var(--ink);
+    }
+
+    .daily-hours-pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      background-color: var(--surface-2);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink-muted);
     }
 
     .active-schedule-note {
       font-size: 13px;
       color: var(--ink-subtle);
-      margin: 0 0 16px 0;
+      margin: 0 0 14px 0;
     }
 
-    /* Focus Timer */
+    .daily-bar-wrap {
+      margin-bottom: 16px;
+    }
+
+    /* Progress Bars */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-3);
+      border-radius: var(--r-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      border-radius: var(--r-pill);
+      width: 0%;
+      transition: width 220ms ease;
+    }
+
+    .progress-fill-success {
+      background-color: var(--success);
+    }
+
+    .subject-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .mini-stat {
+      font-size: 12px;
+      color: var(--ink-subtle);
+      background-color: var(--surface-2);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-xs);
+      padding: 3px 8px;
+    }
+
+    /* 45-Minute Deep Focus Timer */
     .timer-row {
       display: flex;
       flex-wrap: wrap;
@@ -403,47 +481,6 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-top: 14px;
-    }
-
-    /* Progress Bar */
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 10px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background-color: var(--surface-3);
-      border-radius: var(--r-pill);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background-color: var(--primary);
-      border-radius: var(--r-pill);
-      width: 0%;
-      transition: width 220ms ease;
-    }
-
-    .subject-breakdown {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .mini-stat {
-      font-size: 12px;
-      color: var(--ink-subtle);
-      background-color: var(--surface-2);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-xs);
-      padding: 3px 8px;
     }
 
     /* Tutor Progress Line */
@@ -462,13 +499,7 @@
       word-break: break-word;
     }
 
-    .weak-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    /* Inputs & Filters */
+    /* Inputs & Filter Bar */
     .field-input, .field-select {
       background-color: var(--surface-2);
       color: var(--ink);
@@ -533,11 +564,12 @@
       min-width: 220px;
     }
 
-    /* Task Cards & Schedule */
+    /* Schedule & Task Cards */
     .schedule-list {
       display: flex;
       flex-direction: column;
       gap: 16px;
+      margin-top: 16px;
     }
 
     .day-group {
@@ -567,6 +599,12 @@
       font-size: 15px;
       font-weight: 600;
       color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .day-group-meta {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -646,6 +684,11 @@
       background-color: var(--surface-4);
       border: 1px solid var(--hairline-strong);
       color: var(--ink-muted);
+    }
+
+    .badge-hours {
+      color: var(--ink);
+      border-color: var(--hairline-tertiary);
     }
 
     .badge-project {
@@ -735,7 +778,7 @@
     }
 
     dialog::backdrop {
-      background-color: rgba(0, 0, 0, 0.75);
+      background-color: rgba(0, 0, 0, 0.78);
     }
 
     .modal-header {
@@ -755,6 +798,12 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
     .field-label {
@@ -818,6 +867,9 @@
       .timer-display {
         font-size: 32px;
       }
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
       .filter-controls .field-input,
       .filter-controls .field-select {
         width: 100%;
@@ -832,15 +884,15 @@
     <div class="top-bar-inner">
       <div class="brand-group">
         <span class="brand-mark" aria-hidden="true"></span>
-        <h1 class="app-title">HSC 2027 Tracker</h1>
-        <span id="phase-indicator" class="phase-pill">Phase 1: Science Fair + College</span>
+        <h1 class="app-title">HSC 2027 PCMB Sprint</h1>
+        <span id="phase-indicator" class="phase-pill">Phase 1: Science Fair + Launch</span>
       </div>
 
       <div class="countdown-strip tabular" aria-label="Exam and sleep countdowns">
         <div class="stat-chip">
           <span class="stat-label">Test Exam</span>
           <span id="test-countdown" class="stat-val">--</span>
-          <span class="stat-sub">Jan 15, 2027</span>
+          <span class="stat-sub">Jan 3, 2027</span>
         </div>
         <div class="stat-chip">
           <span class="stat-label">HSC Board</span>
@@ -850,7 +902,7 @@
         <div class="stat-chip">
           <span class="stat-label">Sleep Cutoff</span>
           <span id="sleep-countdown" class="stat-val">--</span>
-          <label for="sleep-time-select" class="sr-only" style="position:absolute;left:-9999px;">Sleep cutoff time</label>
+          <label for="sleep-time-select" class="sr-only">Sleep cutoff time</label>
           <select id="sleep-time-select" class="sleep-select" aria-label="Sleep cutoff time">
             <option value="22:00">10:00 PM</option>
             <option value="22:30">10:30 PM</option>
@@ -872,28 +924,36 @@
   <main id="main-content" class="container">
     <section class="dashboard-grid" aria-label="Daily focus and study controls">
       <div class="stack-col">
-        <!-- Active Day Focus -->
+        <!-- Active Day 5-Hour Focus -->
         <article class="panel" aria-labelledby="active-day-heading">
           <div class="panel-header">
-            <h2 id="active-day-heading" class="panel-title">Active Day Focus</h2>
+            <h2 id="active-day-heading" class="panel-title">Daily 5-Hour Task Focus</h2>
             <div class="day-nav" role="group" aria-label="Navigate days">
               <button type="button" id="prev-day-btn" aria-label="Previous day">&larr;</button>
               <button type="button" id="today-day-btn">Today</button>
               <button type="button" id="next-day-btn" aria-label="Next day">&rarr;</button>
             </div>
           </div>
-          <h3 id="active-date-title" class="active-date-heading tabular">Loading…</h3>
+          <div class="active-date-row">
+            <h3 id="active-date-title" class="active-date-heading tabular">Loading…</h3>
+            <span id="active-day-hours" class="daily-hours-pill tabular">0.0h / 5.0h done</span>
+          </div>
           <p id="active-schedule-hint" class="active-schedule-note"></p>
+          <div class="daily-bar-wrap">
+            <div class="progress-track" role="progressbar" aria-label="Today's 5-hour completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="daily-progress-bar">
+              <div id="daily-progress-fill" class="progress-fill progress-fill-success"></div>
+            </div>
+          </div>
           <div id="active-day-tasks" class="task-items"></div>
         </article>
 
-        <!-- Syllabus Progress -->
+        <!-- 21-Day PCMB Progress -->
         <article class="panel" aria-labelledby="progress-heading">
           <div class="progress-header">
-            <h2 id="progress-heading" class="panel-title">Test Exam Sprint Progress</h2>
+            <h2 id="progress-heading" class="panel-title">21-Day PCMB Survival Progress</h2>
             <span id="progress-summary" class="stat-val tabular">0 / 0 (0%)</span>
           </div>
-          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+          <div class="progress-track" role="progressbar" aria-label="Overall sprint progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
             <div id="progress-fill" class="progress-fill"></div>
           </div>
           <div id="subject-breakdown" class="subject-breakdown tabular"></div>
@@ -901,7 +961,7 @@
       </div>
 
       <div class="stack-col">
-        <!-- 45-Minute Focus Timer -->
+        <!-- 45-Minute Deep Focus Timer -->
         <article class="panel" aria-labelledby="timer-heading">
           <div class="panel-header">
             <div>
@@ -923,7 +983,7 @@
           </div>
         </article>
 
-        <!-- Missed Task Rescheduling Engine -->
+        <!-- Missed Task Auto-Rescheduler -->
         <article class="panel" aria-labelledby="engine-heading">
           <div class="panel-header">
             <h2 id="engine-heading" class="panel-title">Missed Task Engine</h2>
@@ -933,7 +993,7 @@
             </div>
           </div>
           <p id="engine-desc" class="panel-meta">
-            Moves missed tasks to the next open buffer or weekend catch-up slot without shifting your other dates.
+            Routes missed tasks into the next designated buffer or weekend catch-up slot without shifting other dates.
           </p>
         </article>
 
@@ -944,18 +1004,16 @@
               <h2 id="tutor-line-heading" class="panel-title">Tutor Progress Line</h2>
               <p class="panel-meta">Paste into a fresh chat to resume with zero quota bloat.</p>
             </div>
-            <button type="button" id="copy-line-btn" class="btn-secondary">Copy Progress Line</button>
+            <button type="button" id="copy-line-btn" class="btn-secondary">Copy Line</button>
           </div>
           <pre id="tutor-progress-code" class="progress-code-box">Done: None yet. Weak: None. Next: Loading…</pre>
-          <div class="weak-row">
-            <label for="weak-note-input" style="position:absolute;left:-9999px;">Weak spot note</label>
-            <input type="text" id="weak-note-input" class="field-input" autocomplete="off" placeholder="Optional weak spot note (e.g. River-boat angle, Titration)…" />
-          </div>
+          <label for="weak-note-input" class="sr-only">Weak spot note</label>
+          <input type="text" id="weak-note-input" class="field-input" autocomplete="off" placeholder="Optional weak spot note (e.g. Ksp math, Differentiation)…" />
         </article>
       </div>
     </section>
 
-    <!-- Full 35-Day Schedule Section -->
+    <!-- Full 21-Day Task Schedule -->
     <section aria-labelledby="schedule-section-heading">
       <div class="filter-bar">
         <div class="filter-tabs" role="group" aria-label="Filter tasks by status">
@@ -967,7 +1025,7 @@
         </div>
 
         <div class="filter-controls">
-          <label for="subject-filter" style="position:absolute;left:-9999px;">Filter by subject</label>
+          <label for="subject-filter" class="sr-only">Filter by subject</label>
           <select id="subject-filter" class="field-select" aria-label="Filter by subject">
             <option value="all">All Subjects</option>
             <option value="Science Project">Science Project</option>
@@ -975,18 +1033,16 @@
             <option value="Chemistry">Chemistry</option>
             <option value="Higher Math">Higher Math</option>
             <option value="Biology">Biology</option>
-            <option value="ICT">ICT</option>
-            <option value="Bangla / Eng">Bangla / Eng</option>
             <option value="Buffer">Buffer / Mock</option>
           </select>
 
-          <label for="search-input" style="position:absolute;left:-9999px;">Search chapters or topics</label>
+          <label for="search-input" class="sr-only">Search chapters or topics</label>
           <input type="search" id="search-input" class="field-input" autocomplete="off" placeholder="Search chapters or topics…" />
         </div>
       </div>
 
-      <h2 id="schedule-section-heading" style="position:absolute;left:-9999px;">Daily Target Schedule (Dec 11, 2026 – Jan 14, 2027)</h2>
-      <div id="schedule-container" class="schedule-list" style="margin-top: 16px;"></div>
+      <h2 id="schedule-section-heading" class="sr-only">Daily 5-Hour PCMB Schedule (Dec 13, 2026 – Jan 2, 2027)</h2>
+      <div id="schedule-container" class="schedule-list"></div>
     </section>
   </main>
 
@@ -998,34 +1054,41 @@
     </div>
     <form id="task-form" class="form-grid">
       <input type="hidden" id="edit-task-id" />
+      <div class="form-row-2">
+        <label class="field-label">
+          Date
+          <input type="date" id="task-date-input" class="field-input" min="2026-12-13" max="2027-01-02" required />
+        </label>
+        <label class="field-label">
+          Duration (hours)
+          <input type="number" id="task-hours-input" class="field-input" min="0.5" max="5" step="0.5" value="2" required />
+        </label>
+      </div>
+      <div class="form-row-2">
+        <label class="field-label">
+          Block
+          <select id="task-track-input" class="field-select">
+            <option value="Science Project">Science Project</option>
+            <option value="Block 1: Core PCM" selected>Block 1: Core PCM</option>
+            <option value="Block 2: Twin / Bio">Block 2: Twin / Bio</option>
+            <option value="Block 3: MCQ Shield">Block 3: MCQ Shield</option>
+          </select>
+        </label>
+        <label class="field-label">
+          Subject
+          <select id="task-subject-input" class="field-select">
+            <option value="Science Project">Science Project</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Higher Math">Higher Math</option>
+            <option value="Biology">Biology</option>
+            <option value="Buffer">Buffer / Mock</option>
+          </select>
+        </label>
+      </div>
       <label class="field-label">
-        Date
-        <input type="date" id="task-date-input" class="field-input" min="2026-12-10" max="2027-01-14" required />
-      </label>
-      <label class="field-label">
-        Track
-        <select id="task-track-input" class="field-select">
-          <option value="Science Project (3h)">Science Project (3h)</option>
-          <option value="Main PCM Target" selected>Main PCM Target</option>
-          <option value="Safety / Secondary Target">Safety / Secondary Target</option>
-        </select>
-      </label>
-      <label class="field-label">
-        Subject
-        <select id="task-subject-input" class="field-select">
-          <option value="Science Project">Science Project</option>
-          <option value="Physics">Physics</option>
-          <option value="Chemistry">Chemistry</option>
-          <option value="Higher Math">Higher Math</option>
-          <option value="Biology">Biology</option>
-          <option value="ICT">ICT</option>
-          <option value="Bangla / Eng">Bangla / Eng</option>
-          <option value="Buffer">Buffer / Mock</option>
-        </select>
-      </label>
-      <label class="field-label">
-        Chapter &amp; Topic
-        <input type="text" id="task-text-input" class="field-input" autocomplete="off" placeholder="e.g. Phy 1st Ch. 2: River-Boat &amp; Rain-Umbrella…" required />
+        Chapter &amp; Task Target
+        <input type="text" id="task-text-input" class="field-input" autocomplete="off" placeholder="e.g. Phy 1st Ch. 5: Well/Pump math &amp; 2 past CQs…" required />
       </label>
       <div class="modal-footer">
         <button type="button" id="delete-task-btn" class="btn-danger" hidden>Delete</button>
@@ -1042,7 +1105,7 @@
       <button type="button" id="close-reset-modal-btn" class="btn-ghost" aria-label="Close modal">&times;</button>
     </div>
     <p class="panel-meta" style="color: var(--ink-muted); line-height: 1.55;">
-      This restores the default 35-day plan (Dec 11, 2026 – Jan 14, 2027) and clears all completed, missed, and custom tasks. Export a JSON backup first if you want to keep your current state.
+      This restores the default 21-day 5-hour PCMB plan (Dec 13, 2026 – Jan 2, 2027) and clears all completed, missed, and custom tasks. Export a JSON backup first if you want to keep your current state.
     </p>
     <div class="modal-footer">
       <button type="button" id="cancel-reset-btn" class="btn-secondary">Cancel</button>
@@ -1058,132 +1121,111 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'hsc2027_tracker_v2';
-      const TEST_EXAM_DATE = '2027-01-15';
+      const STORAGE_KEY = 'hsc2027_tracker_v3';
+      const TEST_EXAM_DATE = '2027-01-03';
       const HSC_EXAM_DATE = '2027-06-06';
+      const PLAN_START = '2026-12-13';
+      const PLAN_END = '2027-01-02';
 
       const DEFAULT_TASKS = [
-        // PHASE 1: Dec 11 - Dec 15 (College 8 AM - 2 PM + 3h Science Project + Light Study)
-        { id: 't-1211-a', date: '2026-12-11', track: 'Science Project (3h)', subject: 'Science Project', text: 'Science Project (3h): Assemble core prototype hardware/sensor pipeline & local test run', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1211-b', date: '2026-12-11', track: 'Safety / Secondary Target', subject: 'Physics', text: 'Phy 1st Ch. 2 (Vector): Parallelogram Law, Resolution & Calculus Mini-Kit Pt. 1 (Diff.)', done: false, rescheduledCount: 0, catchUp: false },
+        // PHASE 1: Dec 13 - Dec 15 (Science Fair 3h + Light PCM Launch 2h = 5h/day)
+        { id: 't-1213-1', date: '2026-12-13', hours: 3, track: 'Science Project', subject: 'Science Project', text: 'Science Project: Finalize prototype demo, presentation slides & judge Q&A prep', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1213-2', date: '2026-12-13', hours: 1.5, track: 'Block 1: Core PCM', subject: 'Physics', text: 'Phy 1st Ch. 2 (Vector): Parallelogram Law, Resolution, River-Boat & Dot/Cross', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1213-3', date: '2026-12-13', hours: 0.5, track: 'Block 3: MCQ Shield', subject: 'Physics', text: 'MCQ Shield: 25 past Board MCQs on Phy 1st Ch. 2 (Vector)', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1212-a', date: '2026-12-12', track: 'Science Project (3h)', subject: 'Science Project', text: 'Science Project (3h): End-to-end offline demo stress test, latency tuning & bug fixes', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1212-b', date: '2026-12-12', track: 'Safety / Secondary Target', subject: 'Physics', text: 'Phy 1st Ch. 2 (Vector): River-Boat, Rain-Umbrella, Dot/Cross + Calculus Mini-Kit Pt. 2', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1214-1', date: '2026-12-14', hours: 3, track: 'Science Project', subject: 'Science Project', text: 'Science Project: Full dress rehearsal, offline backup check & packing for fair', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1214-2', date: '2026-12-14', hours: 1.5, track: 'Block 1: Core PCM', subject: 'Higher Math', text: 'HM 1st Ch. 1 (Matrix & Det.): Matrix algebra, Inverse Matrix & Cramer’s Rule', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1214-3', date: '2026-12-14', hours: 0.5, track: 'Block 3: MCQ Shield', subject: 'Higher Math', text: 'MCQ Shield: 25 past Board MCQs on HM 1st Ch. 1 (Matrix)', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1213-a', date: '2026-12-13', track: 'Science Project (3h)', subject: 'Science Project', text: 'Science Project (3h): Finalize presentation slides, poster layout & judge Q&A prep', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1213-b', date: '2026-12-13', track: 'Safety / Secondary Target', subject: 'Higher Math', text: 'Twin Sweep -> HM 1st Ch. 2 (Vector) + ICT Ch. 3 Pt. 1 (Number System conversions)', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1215-1', date: '2026-12-15', hours: 3, track: 'Science Project', subject: 'Science Project', text: 'Science Fair Exhibition Day + Clear desk for Dec 16 PCMB sprint', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1215-2', date: '2026-12-15', hours: 1.5, track: 'Block 2: Twin / Bio', subject: 'Higher Math', text: 'Twin Sweep -> HM 1st Ch. 2 (Vector): Vector proofs & CQs using Phy Ch. 2', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1215-3', date: '2026-12-15', hours: 0.5, track: 'Block 3: MCQ Shield', subject: 'Higher Math', text: 'MCQ Shield: 25 past Board MCQs on HM 1st Ch. 2 (Vector)', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1214-a', date: '2026-12-14', track: 'Science Project (3h)', subject: 'Science Project', text: 'Science Project (3h): Final dress rehearsal, offline backup check & packing for fair', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1214-b', date: '2026-12-14', track: 'Safety / Secondary Target', subject: 'Higher Math', text: 'HM 1st Ch. 1 Pt. 1 (Matrix Algebra & Inverse) + Bio 1st Ch. 1 Pt. 1 (Cell Organelles)', done: false, rescheduledCount: 0, catchUp: false },
+        // PHASE 2: Dec 16 - Jan 2 (Full 5-Hour Task-Based PCMB Survival Sprint)
+        { id: 't-1216-1', date: '2026-12-16', hours: 2, track: 'Block 1: Core PCM', subject: 'Physics', text: 'Phy 1st Ch. 5 (Work, Energy & Power): Well/pump math, Power & Conservation CQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1216-2', date: '2026-12-16', hours: 2, track: 'Block 2: Twin / Bio', subject: 'Biology', text: 'Bio 1st Ch. 2 (Cell Division): Mitosis, Meiosis stages & Crossing Over diagrams', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1216-3', date: '2026-12-16', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Physics', text: 'MCQ Shield: 30 past Board MCQs (Phy 1st Ch. 5 + Bio 1st Ch. 2)', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1215-a', date: '2026-12-15', track: 'Science Project (3h)', subject: 'Science Project', text: 'Science Fair Day (8 AM–2 PM) + Travel Home & Set Up Study Desk', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1215-b', date: '2026-12-15', track: 'Safety / Secondary Target', subject: 'Higher Math', text: 'HM 1st Ch. 1 Pt. 2 (Determinants & Cramer’s Rule) + Bio 1st Ch. 1 Pt. 2 (DNA/RNA)', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1217-1', date: '2026-12-17', hours: 2, track: 'Block 1: Core PCM', subject: 'Physics', text: 'Phy 1st Ch. 10 (Ideal Gas): Gas laws, PV=nRT, RMS velocity, Dew point & Humidity', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1217-2', date: '2026-12-17', hours: 2, track: 'Block 2: Twin / Bio', subject: 'Biology', text: 'Bio 1st Ch. 1 (Cell & Structure): Organelles, Fluid Mosaic Model, DNA & RNA', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1217-3', date: '2026-12-17', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Physics', text: 'MCQ Shield: 30 past Board MCQs (Phy 1st full paper mix + Bio 1st Ch. 1)', done: false, rescheduledCount: 0, catchUp: false },
 
-        // PHASE 2: Dec 16 - Jan 14 (Full-Throttle 30-Day Sprint at Home)
-        { id: 't-1216-a', date: '2026-12-16', track: 'Main PCM Target', subject: 'Physics', text: 'Phy 1st Ch. 3 (Dynamics / গতিবিদ্যা): Motion equations, graphs & Projectile motion (প্রাস)', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1216-b', date: '2026-12-16', track: 'Safety / Secondary Target', subject: 'ICT', text: 'ICT Ch. 3 Pt. 2: Logic Gates & Truth Tables (also unlocks Phy 2nd Ch. 10)', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1218-1', date: '2026-12-18', hours: 2, track: 'Block 1: Core PCM', subject: 'Chemistry', text: 'Twin Sweep -> Chem 2nd Ch. 1 (Environmental): Gas laws, Graham’s law, Acid-Base & BOD/COD', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1218-2', date: '2026-12-18', hours: 2, track: 'Block 2: Twin / Bio', subject: 'Physics', text: 'Phy 2nd Ch. 1 (Thermodynamics): 1st Law, Isothermal/Adiabatic work, Carnot & Entropy', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1218-3', date: '2026-12-18', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Chemistry', text: 'MCQ Shield: 30 past Board MCQs (Chem 2nd Ch. 1 + Phy 2nd Ch. 1)', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1217-a', date: '2026-12-17', track: 'Main PCM Target', subject: 'Physics', text: 'Phy 1st Ch. 4 (Newtonian): Momentum, Collisions, Torque, Moment of Inertia & Banking', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1217-b', date: '2026-12-17', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 1st Ch. 2: Cell Division (Mitosis, Meiosis & Crossing Over) + Board MCQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1219-1', date: '2026-12-19', hours: 2, track: 'Block 1: Core PCM', subject: 'Chemistry', text: 'Twin Sweep -> Chem 1st Ch. 4 (Chemical Change): Kp/Kc, Ostwald’s law, pH, Buffer & Hess’s Law', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1219-2', date: '2026-12-19', hours: 2, track: 'Block 2: Twin / Bio', subject: 'Biology', text: 'Bio 1st Ch. 11 (Biotechnology): Tissue culture, Recombinant DNA & PCR steps', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1219-3', date: '2026-12-19', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Buffer', text: 'Buffer & Mini-Check: Solve 2 timed CQs from Week 1 + 25 Bio 1st Board MCQs', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1218-a', date: '2026-12-18', track: 'Main PCM Target', subject: 'Higher Math', text: 'Twin Sweep -> HM 2nd Ch. 8 (Statics / স্থিতিবিদ্যা): Force resolution, Lami’s Theorem & Equilibrium', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1218-b', date: '2026-12-18', track: 'Safety / Secondary Target', subject: 'Bangla / Eng', text: 'Eng 2nd Grammar Set 1: Prepositions, Special Phrases, Modifiers & Right Form of Verbs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1220-1', date: '2026-12-20', hours: 2, track: 'Block 1: Core PCM', subject: 'Chemistry', text: 'Chem 1st Ch. 2 (Qualitative Pt. 1): Bohr model, Rydberg equation & Hydrogen spectrum', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1220-2', date: '2026-12-20', hours: 2, track: 'Block 2: Twin / Bio', subject: 'Chemistry', text: 'Chem 1st Ch. 2 (Qualitative Pt. 2): Quantum numbers, Ksp/Kip & precipitation math', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1220-3', date: '2026-12-20', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Chemistry', text: 'MCQ Shield: 30 past Board MCQs on Chem 1st Ch. 2 & Ch. 4', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1219-a', date: '2026-12-19', track: 'Main PCM Target', subject: 'Higher Math', text: 'Twin Sweep -> HM 2nd Ch. 9 (Motion in a Plane): Straight-line & Projectile CQs + Phy Ch. 3–4 CQs', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1219-b', date: '2026-12-19', track: 'Safety / Secondary Target', subject: 'Buffer', text: 'Weekly Mini-Test 1: 2 timed CQs + 25 MCQs (Vector, Dynamics, Matrix, Statics)', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1221-1', date: '2026-12-21', hours: 2, track: 'Block 1: Core PCM', subject: 'Physics', text: 'Twin Sweep -> Phy 2nd Ch. 9 (Atomic & Nuclear): Bohr math, Radioactivity & Half-life CQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1221-2', date: '2026-12-21', hours: 2, track: 'Block 2: Twin / Bio', subject: 'Physics', text: 'Phy 2nd Ch. 10 (Semiconductor): Diode, Rectifier, Transistor (alpha/beta) & Logic Gates', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1221-3', date: '2026-12-21', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Physics', text: 'MCQ Shield: 30 past Board MCQs (Phy 2nd Ch. 9, Ch. 10 + Phy 2nd mix)', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1220-a', date: '2026-12-20', track: 'Main PCM Target', subject: 'Physics', text: 'Phy 1st Ch. 5 (Work, Energy & Power): Well/Pump math, Power, Conservation & Board CQs', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1220-b', date: '2026-12-20', track: 'Safety / Secondary Target', subject: 'ICT', text: 'ICT Ch. 4: HTML structure, tags, tables, hyperlinks & board CQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1222-1', date: '2026-12-22', hours: 2, track: 'Block 1: Core PCM', subject: 'Chemistry', text: 'Chem 1st Ch. 3 (Bonding Pt. 1): Periodic trends, Ionization energy & Fajans’ Rules', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1222-2', date: '2026-12-22', hours: 2, track: 'Block 2: Twin / Bio', subject: 'Chemistry', text: 'Chem 1st Ch. 3 (Bonding Pt. 2): Hybridization (সংকরায়ণ), VSEPR & H-bonding CQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1222-3', date: '2026-12-22', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Chemistry', text: 'MCQ Shield: 30 past Board MCQs on Chem 1st Ch. 3 + Ch. 5 quick MCQ skim', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1221-a', date: '2026-12-21', track: 'Main PCM Target', subject: 'Physics', text: 'Cluster 2 -> Phy 1st Ch. 10 (Ideal Gas): Gas laws, PV=nRT, RMS velocity, Dew point & Humidity', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1221-b', date: '2026-12-21', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 1st Ch. 7: Gymnosperm & Angiosperm (Poaceae & Malvaceae floral formula)', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1223-1', date: '2026-12-23', hours: 2, track: 'Block 1: Core PCM', subject: 'Higher Math', text: 'HM 1st Ch. 3 (Straight Lines): Slope, line equations, intersection & perpendicular distance', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1223-2', date: '2026-12-23', hours: 2, track: 'Block 2: Twin / Bio', subject: 'Biology', text: 'Bio 2nd Ch. 1 (Animal Diversity): Symmetry, Coelom, Major phyla & Vertebrate classes', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1223-3', date: '2026-12-23', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Higher Math', text: 'MCQ Shield: 30 past Board MCQs (HM 1st Ch. 3 + Bio 2nd Ch. 1)', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1222-a', date: '2026-12-22', track: 'Main PCM Target', subject: 'Chemistry', text: 'Twin Sweep -> Chem 2nd Ch. 1 (Environmental Chem): Gas laws, Graham’s law, Acid-Base & BOD/COD/DO', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1222-b', date: '2026-12-22', track: 'Safety / Secondary Target', subject: 'Bangla / Eng', text: 'Bangla 1st & 2nd: Top 3 Prose/Poems + Formal Application (আবেদনপত্র) & Report format', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1224-1', date: '2026-12-24', hours: 2, track: 'Block 1: Core PCM', subject: 'Higher Math', text: 'HM 1st Ch. 9 (Differentiation Pt. 1): Standard derivative rules, chain rule & implicit math', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1224-2', date: '2026-12-24', hours: 2, track: 'Block 2: Twin / Bio', subject: 'Higher Math', text: 'HM 1st Ch. 9 (Differentiation Pt. 2): Tangents, normals & Maxima/Minima board CQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1224-3', date: '2026-12-24', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Higher Math', text: 'MCQ Shield: 30 past Board MCQs (HM 1st Ch. 9 + HM 1st full paper mix)', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1223-a', date: '2026-12-23', track: 'Main PCM Target', subject: 'Physics', text: 'Phy 2nd Ch. 1 (Thermodynamics): 1st Law, Isothermal/Adiabatic work, Carnot Engine & Entropy', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1223-b', date: '2026-12-23', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 1st Ch. 9: Plant Physiology (Photosynthesis & Respiration / Krebs cycle)', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1225-1', date: '2026-12-25', hours: 2, track: 'Block 1: Core PCM', subject: 'Chemistry', text: 'Chem 2nd Ch. 3 (Quantitative): Molarity, Titration (V1S1e1=V2S2e2), Limiting Reactant & Redox', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1225-2', date: '2026-12-25', hours: 2, track: 'Block 2: Twin / Bio', subject: 'Biology', text: 'Bio 2nd Ch. 4 (Blood & Heart): Blood cells, Clotting, Heart structure & Cardiac Cycle', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1225-3', date: '2026-12-25', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Chemistry', text: 'MCQ Shield: 30 past Board MCQs (Chem 2nd Ch. 3 + Bio 2nd Ch. 4)', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1224-a', date: '2026-12-24', track: 'Main PCM Target', subject: 'Chemistry', text: 'Twin Sweep -> Chem 1st Ch. 4 (Chemical Change): Kp, Kc, Ostwald’s law, pH, Buffer & Hess’s Law', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1224-b', date: '2026-12-24', track: 'Safety / Secondary Target', subject: 'Bangla / Eng', text: 'Eng 1st Reading & Writing: Seen passage Flowchart, Summary & Graph/Chart format', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1226-1', date: '2026-12-26', hours: 2, track: 'Block 1: Core PCM', subject: 'Chemistry', text: 'Twin Sweep -> Chem 2nd Ch. 4 (Electrochem): Faraday’s laws (W=ZIt), Nernst Eq. & Cell EMF', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1226-2', date: '2026-12-26', hours: 2, track: 'Block 2: Twin / Bio', subject: 'Higher Math', text: 'HM 2nd Ch. 3 (Complex Numbers): Modulus, Argument, Cube roots of unity & Locus CQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1226-3', date: '2026-12-26', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Buffer', text: 'Buffer & MCQ Shield: Catch up 1 missed item + 25 Chem 2nd Board MCQs (incl. top Organic MCQs)', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1225-a', date: '2026-12-25', track: 'Main PCM Target', subject: 'Higher Math', text: 'HM 1st Ch. 3 (Straight Lines): Slope, line equations, perpendicular distance & Board CQs', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1225-b', date: '2026-12-25', track: 'Safety / Secondary Target', subject: 'ICT', text: 'ICT Ch. 5 Pt. 1: Algorithms, Flowcharts & C Programming basics (I/O, operators)', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1227-1', date: '2026-12-27', hours: 2, track: 'Block 1: Core PCM', subject: 'Higher Math', text: 'HM 2nd Ch. 4 (Polynomials): Root-coefficient relations, symmetric expressions & discriminant CQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1227-2', date: '2026-12-27', hours: 2, track: 'Block 2: Twin / Bio', subject: 'Biology', text: 'Bio 2nd Ch. 11 (Genetics): Mendel’s 1st & 2nd Law, Exceptions, Sex-linked traits & Blood groups', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1227-3', date: '2026-12-27', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Higher Math', text: 'MCQ Shield: 30 past Board MCQs (HM 2nd Ch. 3–4 + Bio 2nd Ch. 11)', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1226-a', date: '2026-12-26', track: 'Main PCM Target', subject: 'Higher Math', text: 'HM 1st Ch. 4 (Circle): Circle equations, tangents, chord math & Board CQs', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1226-b', date: '2026-12-26', track: 'Safety / Secondary Target', subject: 'Buffer', text: 'Weekly Mini-Test 2: 2 timed CQs + 25 MCQs (Gas Laws, Thermo, Chem Ch. 4, Straight Line/Circle)', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1228-1', date: '2026-12-28', hours: 2, track: 'Block 1: Core PCM', subject: 'Higher Math', text: 'HM 2nd Ch. 10 (Probability): Conditional probability, independent events & ball-draw CQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1228-2', date: '2026-12-28', hours: 2, track: 'Block 2: Twin / Bio', subject: 'Higher Math', text: 'Twin Backup -> HM 2nd Ch. 8 (Statics): Force resolution & Lami’s Theorem (uses Phy Vector)', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1228-3', date: '2026-12-28', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Higher Math', text: 'MCQ Shield: 30 past Board MCQs (HM 2nd full paper mix)', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1227-a', date: '2026-12-27', track: 'Main PCM Target', subject: 'Chemistry', text: 'Cluster 3 -> Chem 1st Ch. 2 (Qualitative Chem): Bohr model, Rydberg spectra, Quantum numbers & Ksp/Kip', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1227-b', date: '2026-12-27', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 2nd Ch. 1: Animal Diversity (Major phyla & Vertebrate classes MCQ table)', done: false, rescheduledCount: 0, catchUp: false },
+        // FINAL 5 DAYS: Dec 29 - Jan 2 (Catch-Up, Past Board CQ Drills & MCQ Pass Shield)
+        { id: 't-1229-1', date: '2026-12-29', hours: 2, track: 'Block 1: Core PCM', subject: 'Buffer', text: 'Catch-Up Buffer: Finish any 1–2 skipped or missed PCMB topics from Dec 13–28', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1229-2', date: '2026-12-29', hours: 2, track: 'Block 2: Twin / Bio', subject: 'Physics', text: 'Physics 1st & 2nd Drill: Solve 3 past Board CQs from your 6 target chapters', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1229-3', date: '2026-12-29', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Physics', text: 'MCQ Shield: 50 rapid-fire Physics 1st & 2nd Board MCQs', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1228-a', date: '2026-12-28', track: 'Main PCM Target', subject: 'Physics', text: 'Twin Sweep -> Phy 2nd Ch. 9 (Atomic & Nuclear): Bohr math, Radioactivity, Half-life & Binding energy', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1228-b', date: '2026-12-28', track: 'Safety / Secondary Target', subject: 'ICT', text: 'ICT Ch. 5 Pt. 2: C if-else & Loops (for, while) + Board CQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1230-1', date: '2026-12-30', hours: 2, track: 'Block 1: Core PCM', subject: 'Chemistry', text: 'Chemistry 1st & 2nd Drill: Solve 3 past Board CQs + top 15 Organic MCQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1230-2', date: '2026-12-30', hours: 2, track: 'Block 2: Twin / Bio', subject: 'Biology', text: 'Biology 1st & 2nd Drill: Diagram, table & definition sweep across all 6 target chapters', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1230-3', date: '2026-12-30', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Chemistry', text: 'MCQ Shield: 50 rapid-fire Chemistry 1st & 2nd Board MCQs', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1229-a', date: '2026-12-29', track: 'Main PCM Target', subject: 'Physics', text: 'Twin Sweep -> Phy 2nd Ch. 8 (Modern Physics): Relativity (Time/Length/Mass), Photoelectric & de Broglie', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1229-b', date: '2026-12-29', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 2nd Ch. 3: Human Digestion, Enzymes & Absorption', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1231-1', date: '2026-12-31', hours: 2, track: 'Block 1: Core PCM', subject: 'Higher Math', text: 'Higher Math 1st & 2nd Drill: Solve 4 past Board CQs (1 per Group A & B)', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1231-2', date: '2026-12-31', hours: 2, track: 'Block 2: Twin / Bio', subject: 'Biology', text: 'Biology MCQ Shield: 50 rapid-fire Bio 1st & 2nd Board MCQs + weak bold lines', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-1231-3', date: '2026-12-31', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Buffer', text: 'Formula Audit: Write all Physics & Higher Math core formulas from memory', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1230-a', date: '2026-12-30', track: 'Main PCM Target', subject: 'Chemistry', text: 'Chem 1st Ch. 3 (Periodic & Bonding): Periodic trends, Fajans’ rules, Hybridization & VSEPR', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1230-b', date: '2026-12-30', track: 'Safety / Secondary Target', subject: 'Bangla / Eng', text: 'Bangla 1st & 2nd: Top 3 Poems/Prose + Grammar (উচ্চারণ, বানান, সমাস)', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0101-1', date: '2027-01-01', hours: 2.5, track: 'Block 1: Core PCM', subject: 'Buffer', text: 'Timed Survival Mock: Write 3 full CQs + 25 MCQs for your weakest PCM paper', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0101-2', date: '2027-01-01', hours: 1.5, track: 'Block 2: Twin / Bio', subject: 'Buffer', text: 'Error Debug: Re-solve every missed calculation and patch weak formulas', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0101-3', date: '2027-01-01', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Higher Math', text: 'MCQ Shield: 50 rapid-fire Higher Math 1st & 2nd Board MCQs', done: false, rescheduledCount: 0, catchUp: false },
 
-        { id: 't-1231-a', date: '2026-12-31', track: 'Main PCM Target', subject: 'Physics', text: 'Bonus Twin -> Phy 1st Ch. 6 (Gravitation): g variation, Escape velocity, Satellites & Potential', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-1231-b', date: '2026-12-31', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 2nd Ch. 4: Blood composition, Clotting, Heart & Cardiac Cycle', done: false, rescheduledCount: 0, catchUp: false },
-
-        { id: 't-0101-a', date: '2027-01-01', track: 'Main PCM Target', subject: 'Physics', text: 'Twin Sweep -> Phy 2nd Ch. 2 (Static Electricity): Coulomb’s law, Field, Potential, Gauss & Capacitors', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-0101-b', date: '2027-01-01', track: 'Safety / Secondary Target', subject: 'ICT', text: 'ICT Ch. 6: Database keys, RDBMS & basic SQL + Ch. 1–2 quick MCQs', done: false, rescheduledCount: 0, catchUp: false },
-
-        { id: 't-0102-a', date: '2027-01-02', track: 'Main PCM Target', subject: 'Physics', text: 'Phy 2nd Ch. 3 (Current Electricity): Ohm’s law, Shunt, Kirchhoff’s laws, Wheatstone Bridge & CQs', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-0102-b', date: '2027-01-02', track: 'Safety / Secondary Target', subject: 'Buffer', text: 'Weekly Mini-Test 3: 2 timed CQs + 25 MCQs (Atomic/Modern, Bonding, Electricity)', done: false, rescheduledCount: 0, catchUp: false },
-
-        { id: 't-0103-a', date: '2027-01-03', track: 'Main PCM Target', subject: 'Chemistry', text: 'Cluster 5 -> Chem 2nd Ch. 3 (Quantitative Chem): Molarity, Titration, Limiting Reactant & Redox balancing', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-0103-b', date: '2027-01-03', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 2nd Ch. 5: Breathing mechanism & O2/CO2 gas transport', done: false, rescheduledCount: 0, catchUp: false },
-
-        { id: 't-0104-a', date: '2027-01-04', track: 'Main PCM Target', subject: 'Chemistry', text: 'Twin Sweep -> Chem 2nd Ch. 4 (Electrochemistry): Faraday’s laws (W=ZIt), Nernst Eq. & Cell EMF', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-0104-b', date: '2027-01-04', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 2nd Ch. 11: Genetics (Mendel’s laws, Sex-linked traits & Blood groups)', done: false, rescheduledCount: 0, catchUp: false },
-
-        { id: 't-0105-a', date: '2027-01-05', track: 'Main PCM Target', subject: 'Higher Math', text: 'HM 2nd Ch. 3 & Ch. 4: Complex Numbers (Modulus, Argument, Cube roots) & Polynomials', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-0105-b', date: '2027-01-05', track: 'Safety / Secondary Target', subject: 'Bangla / Eng', text: 'Eng 2nd Grammar Set 2 & Writing: Narration, Connectors, Completing Sentences + Formal Letter', done: false, rescheduledCount: 0, catchUp: false },
-
-        { id: 't-0106-a', date: '2027-01-06', track: 'Main PCM Target', subject: 'Higher Math', text: 'HM 1st Ch. 9 & Ch. 10: Differentiation (Maxima/Minima, Tangents) & Integration (Area CQs)', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-0106-b', date: '2027-01-06', track: 'Safety / Secondary Target', subject: 'Bangla / Eng', text: 'Bangla 1st & 2nd: Novel/Drama (লালসালু / সিরাজউদ্দৌলা) + সারাংশ ও ভাবসম্প্রসারণ', done: false, rescheduledCount: 0, catchUp: false },
-
-        { id: 't-0107-a', date: '2027-01-07', track: 'Main PCM Target', subject: 'Higher Math', text: 'HM 2nd Ch. 10 (Probability) + Ch. 6 (Conics Basics): Probability CQs & Parabola/Ellipse essentials', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-0107-b', date: '2027-01-07', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 1st Ch. 11: Biotechnology (Tissue culture, Recombinant DNA & PCR)', done: false, rescheduledCount: 0, catchUp: false },
-
-        { id: 't-0108-a', date: '2027-01-08', track: 'Main PCM Target', subject: 'Chemistry', text: 'Chem 2nd Ch. 2 (Organic Essentials): Top 12 Named Reactions, Conversions & Identification tests', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-0108-b', date: '2027-01-08', track: 'Safety / Secondary Target', subject: 'Physics', text: 'Bonus Twin -> Phy 2nd Ch. 10 (Semiconductor): Diode, Rectifier, Transistor & Logic Gates', done: false, rescheduledCount: 0, catchUp: false },
-
-        { id: 't-0109-a', date: '2027-01-09', track: 'Main PCM Target', subject: 'Buffer', text: 'Catch-Up Buffer & Suggestion Sync: Clear any missed items + align with college suggestion list', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-0109-b', date: '2027-01-09', track: 'Safety / Secondary Target', subject: 'Buffer', text: 'Full Timed Mock 1: Write 1 complete 3-hour Physics or Chemistry past paper', done: false, rescheduledCount: 0, catchUp: false },
-
-        { id: 't-0110-a', date: '2027-01-10', track: 'Main PCM Target', subject: 'Physics', text: 'Lockdown Day 1 — Physics 1st & 2nd Paper: Top 5 years’ Board CQs + 100 Board MCQs', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-0110-b', date: '2027-01-10', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 1st Paper: Full 5-chapter diagram & MCQ revision', done: false, rescheduledCount: 0, catchUp: false },
-
-        { id: 't-0111-a', date: '2027-01-11', track: 'Main PCM Target', subject: 'Chemistry', text: 'Lockdown Day 2 — Chemistry 1st & 2nd Paper: Top 5 years’ Board CQs + 100 Board MCQs', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-0111-b', date: '2027-01-11', track: 'Safety / Secondary Target', subject: 'Biology', text: 'Bio 2nd Paper: Full 5-chapter diagram & MCQ revision', done: false, rescheduledCount: 0, catchUp: false },
-
-        { id: 't-0112-a', date: '2027-01-12', track: 'Main PCM Target', subject: 'Higher Math', text: 'Lockdown Day 3 — Higher Math 1st & 2nd Paper: Top 5 years’ Board CQs + 100 Board MCQs', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-0112-b', date: '2027-01-12', track: 'Safety / Secondary Target', subject: 'ICT', text: 'ICT Full Sweep: Ch. 3–6 CQs + Ch. 1–6 Board MCQs', done: false, rescheduledCount: 0, catchUp: false },
-
-        { id: 't-0113-a', date: '2027-01-13', track: 'Main PCM Target', subject: 'Buffer', text: 'Formula & Weak-Spot Audit: Re-solve every missed/flagged problem across all 6 PCM papers', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-0113-b', date: '2027-01-13', track: 'Safety / Secondary Target', subject: 'Bangla / Eng', text: 'Bangla 1st & 2nd Lockdown: Full CQ/Grammar format drill + Board MCQs', done: false, rescheduledCount: 0, catchUp: false },
-
-        { id: 't-0114-a', date: '2027-01-14', track: 'Main PCM Target', subject: 'Buffer', text: 'Light Formula & Definition Skim: Zero heavy math—skim NCTB bold lines & formula sheets', done: false, rescheduledCount: 0, catchUp: false },
-        { id: 't-0114-b', date: '2027-01-14', track: 'Safety / Secondary Target', subject: 'Bangla / Eng', text: 'English 1st & 2nd Lockdown + Early Sleep: Grammar rules & formats, lights out 10:30 PM', done: false, rescheduledCount: 0, catchUp: false }
+        { id: 't-0102-1', date: '2027-01-02', hours: 2.5, track: 'Block 1: Core PCM', subject: 'Buffer', text: 'Jan 3 Paper Lockdown: Full revision of your 3 target CQ chapters + past 3 years’ CQs', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0102-2', date: '2027-01-02', hours: 1.5, track: 'Block 2: Twin / Bio', subject: 'Buffer', text: 'Jan 3 Paper MCQ Shield: 75 past Board MCQs to lock in 15+/25', done: false, rescheduledCount: 0, catchUp: false },
+        { id: 't-0102-3', date: '2027-01-02', hours: 1, track: 'Block 3: MCQ Shield', subject: 'Buffer', text: 'Light Formula Skim & Early Sleep: Pack calculator/pens, strict lights out 10:30 PM', done: false, rescheduledCount: 0, catchUp: false }
       ];
 
-      const BUFFER_DATES = ['2026-12-15', '2026-12-19', '2026-12-26', '2027-01-02', '2027-01-09', '2027-01-13', '2027-01-14'];
+      const BUFFER_DATES = ['2026-12-19', '2026-12-26', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02'];
 
       function localTodayISO() {
         const d = new Date();
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, '0');
-        const day = String(d.getDate()).padStart(2, '0');
-        return `${y}-${m}-${day}`;
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
 
       function clampPlanDate(iso) {
-        if (iso < '2026-12-11') return '2026-12-11';
-        if (iso > '2027-01-14') return '2027-01-14';
+        if (iso < PLAN_START) return PLAN_START;
+        if (iso > PLAN_END) return PLAN_END;
         return iso;
       }
 
@@ -1204,6 +1246,11 @@
         }).format(dt);
       }
 
+      function formatHours(h) {
+        const num = Number(h) || 0;
+        return Number.isInteger(num) ? `${num}h` : `${num.toFixed(1)}h`;
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -1211,7 +1258,7 @@
             const parsed = JSON.parse(raw);
             if (Array.isArray(parsed.tasks)) {
               return {
-                tasks: parsed.tasks,
+                tasks: parsed.tasks.map((t) => ({ ...t, hours: Number(t.hours) || 1 })),
                 engineMode: parsed.engineMode || 'buffer',
                 sleepCutoff: parsed.sleepCutoff || '23:00',
                 weakNote: parsed.weakNote || '',
@@ -1222,7 +1269,7 @@
             }
           }
         } catch (e) {
-          // fallback to default
+          // fallback to default state
         }
         return {
           tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
@@ -1248,7 +1295,7 @@
       let undoSnapshot = null;
       let toastTimer = null;
 
-      // Timer state (45 min Focus / 10 min Break)
+      // 45m Focus / 10m Break Timer
       const FOCUS_SECONDS = 45 * 60;
       const BREAK_SECONDS = 10 * 60;
       let timerMode = 'focus';
@@ -1292,11 +1339,11 @@
           osc.start();
           osc.stop(ctx.currentTime + 0.55);
         } catch (e) {
-          // ignore audio block
+          // ignore browser audio restriction
         }
       }
 
-      // Countdowns & Phase Header
+      // Countdowns & Phase Status
       function updateCountdowns() {
         const now = new Date();
         const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -1326,13 +1373,15 @@
         const todayIso = localTodayISO();
         const phasePill = document.getElementById('phase-indicator');
         if (todayIso <= '2026-12-15') {
-          phasePill.textContent = 'Phase 1: Science Fair + College (8 AM–2 PM)';
+          phasePill.textContent = 'Phase 1: Science Fair + Launch (5h/day)';
+        } else if (todayIso >= '2026-12-29') {
+          phasePill.textContent = 'Phase 3: Past CQ Drills & MCQ Lockdown';
         } else {
-          phasePill.textContent = 'Phase 2: Full-Throttle Sprint (At Home)';
+          phasePill.textContent = 'Phase 2: 5-Hour PCMB Survival Sprint';
         }
       }
 
-      // Timer Logic
+      // Timer Rendering
       function renderTimer() {
         const mins = Math.floor(remainingSeconds / 60);
         const secs = remainingSeconds % 60;
@@ -1400,9 +1449,9 @@
           let targetDate = BUFFER_DATES.find((d) => d > oldDate);
           if (!targetDate) {
             const nextDay = addDaysISO(oldDate, 1);
-            targetDate = nextDay <= '2027-01-14' ? nextDay : '2027-01-14';
+            targetDate = nextDay <= PLAN_END ? nextDay : PLAN_END;
           }
-          if (oldDate === '2027-01-14') {
+          if (oldDate === PLAN_END) {
             task.catchUp = true;
             task.rescheduledCount += 1;
             saveState();
@@ -1418,7 +1467,6 @@
           renderAll();
           showToast(`Rescheduled to ${formatHumanDate(targetDate)} (Buffer-First).`, true);
         } else {
-          // Push-Forward: move missed task +1 day and shift future tasks on same track down by 1 day
           const track = task.track;
           const sameTrackFuture = state.tasks
             .filter((t) => t.track === track && t.date >= oldDate && !t.done)
@@ -1426,10 +1474,10 @@
 
           sameTrackFuture.forEach((t) => {
             const next = addDaysISO(t.date, 1);
-            if (next <= '2027-01-14') {
+            if (next <= PLAN_END) {
               t.date = next;
             } else {
-              t.date = '2027-01-14';
+              t.date = PLAN_END;
               t.catchUp = true;
             }
           });
@@ -1480,6 +1528,11 @@
 
         const badges = document.createElement('div');
         badges.className = 'task-badges';
+
+        const hoursBadge = document.createElement('span');
+        hoursBadge.className = 'badge badge-hours tabular';
+        hoursBadge.textContent = formatHours(task.hours);
+        badges.appendChild(hoursBadge);
 
         const trackBadge = document.createElement('span');
         trackBadge.className = `badge${task.subject === 'Science Project' ? ' badge-project' : ''}`;
@@ -1535,7 +1588,7 @@
         if (showMoveDropdown && task.rescheduledCount > 0 && !task.done) {
           const sel = document.createElement('select');
           sel.className = 'move-select';
-          sel.setAttribute('aria-label', 'Move rescheduled task to another date');
+          sel.setAttribute('aria-label', 'Move rescheduled task to another buffer date');
           BUFFER_DATES.forEach((bd) => {
             const opt = document.createElement('option');
             opt.value = bd;
@@ -1563,22 +1616,30 @@
         document.getElementById('active-date-title').textContent = formatHumanDate(activeDate);
         const hintEl = document.getElementById('active-schedule-hint');
         if (activeDate <= '2026-12-14') {
-          hintEl.textContent = 'College (8:00 AM–2:00 PM) + 3h Science Project at home + 1.5h Light Study before 11:00 PM sleep.';
+          hintEl.textContent = '5-hour home split: 3h Science Project + 1.5h PCM starter + 30m MCQ Shield before 11:00 PM.';
         } else if (activeDate === '2026-12-15') {
-          hintEl.textContent = 'Science Fair Exhibition + Travel Home. Unpack and prepare for Dec 16 full sprint.';
-        } else if (activeDate >= '2027-01-10') {
-          hintEl.textContent = 'Exam Lockdown Week: Past 5 years’ Board CQs, MCQs & formula audit.';
+          hintEl.textContent = 'Science Fair Exhibition Day: Wrap up the fair, then clear 2h of HM Vector + MCQs.';
+        } else if (activeDate >= '2026-12-29') {
+          hintEl.textContent = 'Final 5-Day Lockdown: Past Board CQ drills, rapid-fire MCQ pass shield & Jan 3 paper focus.';
         } else {
-          hintEl.textContent = 'Full Sprint at Home: 45m focus blocks across Main PCM + Safety subject, lights out 11:00 PM.';
+          hintEl.textContent = '5-hour task-based split: Block 1 (2h PCM) + Block 2 (2h Twin/Bio) + Block 3 (1h MCQ Shield).';
         }
+
+        const dayTasks = state.tasks.filter((t) => t.date === activeDate);
+        const totalH = dayTasks.reduce((sum, t) => sum + (Number(t.hours) || 0), 0);
+        const doneH = dayTasks.filter((t) => t.done).reduce((sum, t) => sum + (Number(t.hours) || 0), 0);
+        const dayPct = totalH === 0 ? 0 : Math.min(100, Math.round((doneH / totalH) * 100));
+
+        document.getElementById('active-day-hours').textContent = `${doneH.toFixed(1)}h / ${totalH.toFixed(1)}h done`;
+        document.getElementById('daily-progress-bar').setAttribute('aria-valuenow', String(dayPct));
+        document.getElementById('daily-progress-fill').style.width = `${dayPct}%`;
 
         const container = document.getElementById('active-day-tasks');
         container.innerHTML = '';
-        const dayTasks = state.tasks.filter((t) => t.date === activeDate);
         if (dayTasks.length === 0) {
           const empty = document.createElement('p');
           empty.className = 'panel-meta';
-          empty.textContent = 'No tasks scheduled for this date. Use Add Task to insert a custom target.';
+          empty.textContent = 'No tasks scheduled for this date. Use Add Task to insert a target.';
           container.appendChild(empty);
           return;
         }
@@ -1593,14 +1654,13 @@
         const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
 
         document.getElementById('progress-summary').textContent = `${completed} / ${total} (${pct}%)`;
-        const bar = document.getElementById('progress-bar');
-        bar.setAttribute('aria-valuenow', String(pct));
+        document.getElementById('progress-bar').setAttribute('aria-valuenow', String(pct));
         document.getElementById('progress-fill').style.width = `${pct}%`;
 
         const catchupCount = state.tasks.filter((t) => t.catchUp && !t.done).length;
         document.getElementById('catchup-count').textContent = String(catchupCount);
 
-        const subjects = ['Science Project', 'Physics', 'Chemistry', 'Higher Math', 'Biology', 'ICT', 'Bangla / Eng'];
+        const subjects = ['Science Project', 'Physics', 'Chemistry', 'Higher Math', 'Biology', 'Buffer'];
         const breakdownEl = document.getElementById('subject-breakdown');
         breakdownEl.innerHTML = '';
         subjects.forEach((subj) => {
@@ -1620,10 +1680,10 @@
           .slice(-3)
           .map((t) => t.text.split(':')[0].trim())
           .join('; ');
-        const nextTask = state.tasks.find((t) => !t.done);
+        const nextTask = state.tasks.find((t) => !t.done && t.subject !== 'Science Project') || state.tasks.find((t) => !t.done);
         const weakText = state.weakNote.trim() || 'None';
         const doneText = recentDone || 'None yet';
-        const nextText = nextTask ? `${nextTask.text} (${nextTask.date})` : 'All sprint targets complete';
+        const nextText = nextTask ? `${nextTask.text} (${nextTask.date})` : 'All 21-day targets complete';
 
         document.getElementById('tutor-progress-code').textContent =
           `Done: ${doneText}. Weak: ${weakText}. Next: ${nextText}.`;
@@ -1662,6 +1722,10 @@
         Array.from(groups.keys())
           .sort()
           .forEach((dateIso) => {
+            const list = groups.get(dateIso);
+            const dayTotalH = list.reduce((s, t) => s + (Number(t.hours) || 0), 0);
+            const dayDoneH = list.filter((t) => t.done).reduce((s, t) => s + (Number(t.hours) || 0), 0);
+
             const section = document.createElement('section');
             section.className = `day-group${dateIso === todayIso ? ' is-today' : ''}`;
 
@@ -1679,22 +1743,31 @@
               title.appendChild(badge);
             }
 
+            const metaWrap = document.createElement('div');
+            metaWrap.className = 'day-group-meta';
+
+            const hoursTag = document.createElement('span');
+            hoursTag.className = 'phase-tag tabular';
+            hoursTag.textContent = `${dayDoneH.toFixed(1)}h / ${dayTotalH.toFixed(1)}h`;
+            metaWrap.appendChild(hoursTag);
+
             const phaseBadge = document.createElement('span');
             phaseBadge.className = 'phase-tag';
             if (dateIso <= '2026-12-15') {
-              phaseBadge.textContent = 'Science Fair + College';
-            } else if (dateIso >= '2027-01-10') {
+              phaseBadge.textContent = 'Science Fair + Launch';
+            } else if (dateIso >= '2026-12-29') {
               phaseBadge.textContent = 'Exam Lockdown';
             } else {
-              phaseBadge.textContent = 'Full Sprint';
+              phaseBadge.textContent = 'PCMB Sprint';
             }
+            metaWrap.appendChild(phaseBadge);
 
             header.appendChild(title);
-            header.appendChild(phaseBadge);
+            header.appendChild(metaWrap);
 
             const items = document.createElement('div');
             items.className = 'task-items';
-            groups.get(dateIso).forEach((task) => {
+            list.forEach((task) => {
               items.appendChild(createTaskElement(task, true));
             });
 
@@ -1709,8 +1782,8 @@
         document.getElementById('engine-buffer-btn').setAttribute('aria-pressed', String(isBuffer));
         document.getElementById('engine-push-btn').setAttribute('aria-pressed', String(!isBuffer));
         document.getElementById('engine-desc').textContent = isBuffer
-          ? 'Moves missed tasks to the next open buffer or weekend catch-up slot without shifting your other dates.'
-          : 'Moves missed tasks to tomorrow and shifts subsequent tasks on that same track forward by 1 day.';
+          ? 'Routes missed tasks into the next designated buffer or weekend catch-up slot without shifting other dates.'
+          : 'Moves missed tasks to tomorrow and shifts subsequent undone tasks in that same block forward by 1 day.';
       }
 
       function renderAll() {
@@ -1729,7 +1802,8 @@
         document.getElementById('task-modal-title').textContent = 'Add Task';
         document.getElementById('edit-task-id').value = '';
         document.getElementById('task-date-input').value = activeDate;
-        document.getElementById('task-track-input').value = activeDate <= '2026-12-15' ? 'Science Project (3h)' : 'Main PCM Target';
+        document.getElementById('task-hours-input').value = activeDate <= '2026-12-15' ? '1.5' : '2';
+        document.getElementById('task-track-input').value = activeDate <= '2026-12-15' ? 'Science Project' : 'Block 1: Core PCM';
         document.getElementById('task-subject-input').value = activeDate <= '2026-12-15' ? 'Science Project' : 'Physics';
         document.getElementById('task-text-input').value = '';
         document.getElementById('delete-task-btn').hidden = true;
@@ -1740,6 +1814,7 @@
         document.getElementById('task-modal-title').textContent = 'Edit Task';
         document.getElementById('edit-task-id').value = task.id;
         document.getElementById('task-date-input').value = task.date;
+        document.getElementById('task-hours-input').value = String(task.hours || 1);
         document.getElementById('task-track-input').value = task.track;
         document.getElementById('task-subject-input').value = task.subject;
         document.getElementById('task-text-input').value = task.text;
@@ -1755,6 +1830,7 @@
         e.preventDefault();
         const id = document.getElementById('edit-task-id').value;
         const date = document.getElementById('task-date-input').value;
+        const hours = Math.max(0.5, Number(document.getElementById('task-hours-input').value) || 1);
         const track = document.getElementById('task-track-input').value;
         const subject = document.getElementById('task-subject-input').value;
         const text = document.getElementById('task-text-input').value.trim();
@@ -1765,6 +1841,7 @@
           const existing = state.tasks.find((t) => t.id === id);
           if (existing) {
             existing.date = date;
+            existing.hours = hours;
             existing.track = track;
             existing.subject = subject;
             existing.text = text;
@@ -1774,6 +1851,7 @@
           state.tasks.push({
             id: `custom-${Date.now()}`,
             date,
+            hours,
             track,
             subject,
             text,
@@ -1809,7 +1887,7 @@
         saveState();
         resetModal.close();
         renderAll();
-        showToast('Study plan reset to default 35-day schedule.', true);
+        showToast('Plan reset to default 21-day PCMB schedule.', true);
       });
 
       // Export & Import JSON
@@ -1818,7 +1896,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `hsc-2027-tracker-${localTodayISO()}.json`;
+        a.download = `hsc-2027-pcmb-sprint-${localTodayISO()}.json`;
         a.click();
         URL.revokeObjectURL(url);
         showToast('JSON backup exported.', false);
@@ -1837,7 +1915,7 @@
             const parsed = JSON.parse(String(reader.result));
             if (!Array.isArray(parsed.tasks)) throw new Error('Invalid format');
             snapshotForUndo();
-            state.tasks = parsed.tasks;
+            state.tasks = parsed.tasks.map((t) => ({ ...t, hours: Number(t.hours) || 1 }));
             if (parsed.engineMode) state.engineMode = parsed.engineMode;
             if (parsed.sleepCutoff) state.sleepCutoff = parsed.sleepCutoff;
             if (typeof parsed.weakNote === 'string') state.weakNote = parsed.weakNote;
@@ -1852,7 +1930,7 @@
         reader.readAsText(file);
       });
 
-      // Event Listeners
+      // Navigation & Controls
       document.getElementById('prev-day-btn').addEventListener('click', () => {
         const dates = getUniqueDates();
         const idx = dates.indexOf(activeDate);
